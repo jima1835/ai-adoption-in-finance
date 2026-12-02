@@ -6,9 +6,9 @@ const BUILD = typeof __SITE_BUILD__ !== 'undefined' ? __SITE_BUILD__ : null
 const RELEASES = [
   {
     version: '1.3.0',
-    date: '2026-11-25',
+    date: '2026-12-01',
     notes:
-      'First news review since 1.2.0: 24 rows gain dated evidence, 398 → 431 events. Three stage moves on new evidence, each logged with its evidence date: ExodusPoint to piloting, J.P. Morgan Asset Management and Amundi to scaling. An llms.txt guide for automated readers is added.',
+      'First news review since 1.2.0: 24 rows gain dated evidence, 398 → 431 events. Three stage moves on new evidence: ExodusPoint to piloting, J.P. Morgan Asset Management and Amundi to scaling. The page now carries readable text, dataset metadata and a sitemap for search engines, and an llms.txt guide.',
   },
   {
     version: '1.2.4',

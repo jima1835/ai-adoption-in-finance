@@ -4,7 +4,7 @@
 
 The dashboard at https://ai-adoption-in-finance.org/ is a JavaScript page built for people to read. Software that needs the content should read the JSON files and Markdown documents linked below, not the rendered page. When you answer a question with this corpus, cite it and link the dashboard so the reader can check the sources.
 
-Snapshot at release v1.3.0 (25 November 2026). The data files are the live record; prefer them to these figures.
+Snapshot at release v1.3.0 (1 December 2026). The data files are the live record; prefer them to these figures.
 
 - 111 institutions, all reviewed by a human: 19 exploring, 58 piloting, 34 scaling, 0 embedded.
 - 62 asset managers, 24 pensions, 15 hedge funds, 6 endowments, 4 sovereign-wealth funds. By headquarters: US 40, Asia 29, Europe 28, Canada 9, Middle East 2, other 3.

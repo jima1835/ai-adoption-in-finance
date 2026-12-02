@@ -33,7 +33,6 @@ User-agent: AI2Bot
 User-agent: Diffbot
 User-agent: omgili
 User-agent: Timpibot
-User-agent: PetalBot
 User-agent: ImagesiftBot
 Disallow: /
 

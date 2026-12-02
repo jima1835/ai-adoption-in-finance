@@ -2736,3 +2736,22 @@ li a,
 .tldr .prose-h2 {
   margin-top: 0;
 }
+
+/* The static summary vite.seo.js writes into #root for readers that do not run
+   JavaScript. React replaces it on mount; this only keeps that first paint calm. */
+.static-shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  color: var(--text-dim);
+  font-size: 15px;
+}
+.static-shell h1,
+.static-shell h2,
+.static-shell h3 {
+  color: var(--text);
+  font-weight: 600;
+}
+.static-shell a {
+  color: var(--accent);
+}

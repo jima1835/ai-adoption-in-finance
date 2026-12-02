@@ -7,7 +7,7 @@ agreement figures are those of the release they sit under, not industry rates.
 
 ## [Unreleased]
 
-## [1.3.0] - 2026-11-25
+## [1.3.0] - 2026-12-01
 
 Corpus at this release: 111 human-reviewed institutions, 431 dated events, 19
 assessed-but-not-classified entries; stage agreement 95/100 at first review,
@@ -47,6 +47,22 @@ is still not declared.
 - **`llms.txt` at the site root**: a plain-text guide for answer engines and other
   automated readers. It says what the corpus measures and how to read it, links the
   data and method files, and gives a snapshot of the figures, pinned to this release.
+- **The page carries its own text for readers that do not run JavaScript.** Search
+  engines other than Google, link previews and most AI assistants read the HTML without
+  running the dashboard, and until now found an empty page. The build now writes into it,
+  from the data files: a summary of what the corpus measures, its headline figures with
+  their limits, every classified institution by stage, the data and method links and an
+  author line. The dashboard replaces this text when it loads. Every figure is computed
+  at build, so none goes stale.
+- **Dataset metadata and a sitemap.** A schema.org `Dataset` block in the page gives the
+  concept DOI, licence, version, author and the data files, for dataset search. A
+  `sitemap.xml` is built with the site and `robots.txt` points to it. Sharing tags (title,
+  description, image) and a favicon are added, and the About page links the author's
+  website and ORCID record.
+
+### Fixed
+- **`robots.txt` no longer lists PetalBot among AI-training crawlers.** PetalBot is the
+  crawler of the Petal search engine, and the file's rule is that search stays open.
 
 
 ## [1.2.4] - 2026-11-14

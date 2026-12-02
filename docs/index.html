@@ -7,13 +7,126 @@
       name="description"
       content="A public, sourced classification of how institutional investors are adopting AI — by stage."
     />
-    <title>AI Adoption in Finance</title>
+    <title>AI Adoption in Finance: how institutional investors use AI</title>
     <link rel="canonical" href="https://ai-adoption-in-finance.org/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0a0b0d" />
+    <meta name="author" content="Jiajun Ma" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI Adoption in Finance" />
     <meta property="og:url" content="https://ai-adoption-in-finance.org/" />
-    <script type="module" crossorigin src="/assets/index-Bd0IJFQT.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CCTajf16.css">
-  </head>
+    <meta property="og:title" content="AI Adoption in Finance" />
+    <meta
+      property="og:description"
+      content="Where pension funds, sovereign-wealth funds, endowments, asset managers and hedge funds sit on their own use of AI: four stages, public sources only, every row human-reviewed."
+    />
+    <meta
+      property="og:image"
+      content="https://ai-adoption-in-finance.org/og.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AI Adoption in Finance: institutional investors on a four-stage bar, exploring, piloting, scaling, embedded."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="/assets/index-ByG52oTP.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C2uS9rcK.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://ai-adoption-in-finance.org/#dataset",
+  "name": "AI Adoption in Finance: a human-reviewed, stage-classified corpus of institutional investors and its human-AI disagreement record",
+  "alternateName": "AI Adoption in Finance",
+  "description": "A public, human-reviewed classification of where named institutional investors (pension funds, sovereign-wealth funds, endowments, asset managers and hedge funds) sit on their own internal use of AI. Each institution is placed on a four-stage bar (exploring, piloting, scaling, embedded) from public sources only. An AI research agent drafts every row; a human checks every row against its cited sources before it publishes. Institutions assessed whose public record did not support a stage are published by name with the reason. Coverage is not a sample of any defined population, so every figure describes this corpus and none is an industry rate.",
+  "url": "https://ai-adoption-in-finance.org/",
+  "identifier": "https://doi.org/10.5281/zenodo.22247885",
+  "sameAs": [
+    "https://doi.org/10.5281/zenodo.22247885",
+    "https://github.com/jima1835/ai-adoption-in-finance"
+  ],
+  "version": "1.3.0",
+  "dateModified": "2026-12-02",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "keywords": [
+    "AI adoption",
+    "institutional investors",
+    "asset owners",
+    "pension funds",
+    "sovereign wealth funds",
+    "asset management",
+    "AI governance",
+    "human-AI agreement (anchored)",
+    "human-AI collaboration",
+    "open data"
+  ],
+  "creator": {
+    "@type": "Person",
+    "@id": "https://jiajunma.com/#person",
+    "name": "Jiajun Ma",
+    "url": "https://jiajunma.com/",
+    "sameAs": [
+      "https://orcid.org/0009-0003-7641-7443"
+    ]
+  },
+  "temporalCoverage": "2023-01-01/..",
+  "variableMeasured": [
+    "AI adoption stage (exploring, piloting, scaling, embedded)",
+    "Confidence in the public evidence (high, med, low)",
+    "Dated public AI-adoption events, each with one source URL"
+  ],
+  "measurementTechnique": "An AI research agent drafts each row from public sources against a published methodology; a human reviews every row against its cited sources before it publishes.",
+  "citation": "https://doi.org/10.1609/aaaiss.v10i1.43424",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "institutions.json",
+      "description": "The classified institutions.",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://ai-adoption-in-finance.org/data/institutions.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "not_classified.json",
+      "description": "Institutions assessed and not classified, with the reason.",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://ai-adoption-in-finance.org/data/not_classified.json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "transitions.jsonl",
+      "description": "Stage moves after first review, each dated by its evidence.",
+      "encodingFormat": "application/jsonl",
+      "contentUrl": "https://ai-adoption-in-finance.org/data/transitions.jsonl"
+    }
+  ]
+}
+</script>
+</head>
   <body>
-    <div id="root"></div>
+    <div id="root"><main class="static-shell">
+<h1>AI Adoption in Finance</h1>
+<p>A public, human-reviewed classification of where named institutional investors (pension funds, sovereign-wealth funds, endowments, asset managers and hedge funds) sit on their own internal use of AI. Each institution is placed on a four-stage bar (exploring, piloting, scaling, embedded) from public sources only. An AI research agent drafts every row; a human checks every row against its cited sources before it publishes.</p>
+<p>At release 1.3.0 (site built 2 December 2026): 111 institutions, 19 exploring, 58 piloting, 34 scaling, 0 embedded, backed by 431 dated public events from 2023 onward. A further 19 institutions were assessed and not classified; they are published by name, with the reason. These figures describe this corpus. It is not a random sample, and none of them is an industry adoption rate. No institution meets the embedded bar on the public record.</p>
+<p>It measures internal, operational use: tools staff use, and AI in a firm's own investment and operations work. It does not measure AI products sold to clients, AI as an investment theme, or AI in portfolio companies. Each row carries a confidence flag for the strength of its evidence and the date a human last confirmed it.</p>
+<h2>Classified institutions, by stage</h2>
+<h3>Scaling (34)</h3>
+<p>Amundi · AQR Capital Management · Ares Management · Balyasny Asset Management · BCI (British Columbia Investment Management Corporation) · BlackRock · Blackstone · BNP Paribas Asset Management · Bridgewater Associates · CDPQ (Caisse de dépôt et placement du Québec) · Citadel · CPP Investments · CSOP Asset Management · EQT · Franklin Templeton · GIC · High-Flyer (幻方量化) · Hudson River Trading · J.P. Morgan Asset Management · Jane Street · Man Group · Manulife Investment Management · Millennium Management · NBIM (Norges Bank Investment Management) · Nissay Asset Management · Partners Group · Pictet Asset Management · Schroders · T. Rowe Price · The Carlyle Group · Tianhong Asset Management · TPG Inc. · Two Sigma · XTX Markets</p>
+<h3>Piloting (58)</h3>
+<p>Aberdeen Group (abrdn) · AllianceBernstein · Ameriprise Financial · Amova Asset Management (formerly Nikko Asset Management) · ATP (Arbejdsmarkedets Tillægspension) · AustralianSuper · Azimut Holding · Bosera Asset Management · CalSTRS · Capital Group · China Asset Management (ChinaAMC) · China Europe Fund Management · China Merchants Fund Management · China Universal Asset Management · Colonial First State · Daiwa Asset Management · E Fund Management · Elo (Työeläkeyhtiö Elo) · ExodusPoint Capital Management · Fidelity Investments · Fullgoal Fund Management · GitLab Foundation · Guotai Fund Management · Hamilton Lane · Harvest Fund Management · HOOPP (Healthcare of Ontario Pension Plan) · Houston Endowment · ICBC Credit Suisse Fund Management · Invesco Great Wall Fund Management · Investcorp · KB Asset Management · KKR · KLP (Kommunal Landspensjonskasse) · Legal &amp; General · Liontrust Asset Management · Lynx Asset Management · M&amp;G · Maxwealth Fund Management · Morgan Stanley Investment Management · Neuberger · Northern Trust Asset Management · Nuveen · OMERS · Ontario Teachers' Pension Plan · Optiver · Permodalan Nasional Berhad (PNB) · PGGM · PGIM · Ping An Fund Management · PSP Investments · Quilter · State Street Investment Management (SSGA) · Sumitomo Mitsui DS Asset Management · Temasek · Texas Teacher Retirement System · Tokio Marine Asset Management · USS (Universities Superannuation Scheme) · Vanguard</p>
+<h3>Exploring (19)</h3>
+<p>ADIA (Abu Dhabi Investment Authority) · AP Pension · Aware Super · CalPERS · Dacheng Fund Management · DWS Group · Flow Traders · Gates Foundation · Ilmarinen · IMCO (Investment Management Corporation of Ontario) · Korea Teachers Pension · MacArthur Foundation · MassPRIM (Massachusetts Pension Reserves Investment Management Board) · National Pension Service (NPS) · Nest (National Employment Savings Trust) · Penghua Fund Management · UTIMCO · Victory Capital · Wellcome Trust</p>
+<h2>Data and method</h2>
+<ul>
+<li><a href="/data/institutions.json">institutions.json</a>: every classified row, with its rationale and dated events with source links</li>
+<li><a href="/data/not_classified.json">not_classified.json</a>: the institutions assessed and not classified</li>
+<li><a href="https://github.com/jima1835/ai-adoption-in-finance/blob/main/METHODOLOGY.md">Methodology</a> and <a href="https://github.com/jima1835/ai-adoption-in-finance/blob/main/SOURCES.md">source tiers</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.22247885">Versioned archive on Zenodo</a> (DOI 10.5281/zenodo.22247885) · <a href="https://github.com/jima1835/ai-adoption-in-finance">Source on GitHub</a> · <a href="/llms.txt">llms.txt</a></li>
+</ul>
+<p>By <a href="https://jiajunma.com/">Jiajun Ma</a> (<a href="https://orcid.org/0009-0003-7641-7443">ORCID 0009-0003-7641-7443</a>). A personal, non-commercial, open-source project. Code MIT, data CC BY 4.0. Nothing here is investment, legal or other professional advice.</p>
+</main></div>
   </body>
 </html>

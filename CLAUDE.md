@@ -258,6 +258,9 @@ Key from env (`ANTHROPIC_API_KEY`); repo secret in CI. Never hardcoded.
 - `AGENTS.md` — notice to crawlers and coding agents: take the licensed data files, cite them,
   send people to the live site; never write under `data/`. `public/robots.txt` — served at the
   site root (Vite copies `public/`); asks AI-training crawlers to stay out, search stays open.
+  `vite.seo.js` — build plugin: writes the static summary into `#root` (what non-JS readers
+  see; React clears it on mount), the schema.org `Dataset` JSON-LD and `sitemap.xml`, all
+  computed from `data/`. `public/og.png` (share image, no figures on it) and `favicon.svg`.
   `public/llms.txt` — served at the site root: plain-text guide for answer engines, reporters and
   data users (what the corpus measures, how to read it, data/method links, author + inquiries).
   Its snapshot figures are pinned to a release: update them with the version bump.

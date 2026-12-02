@@ -44,7 +44,18 @@ export default function About() {
       <p className="prose-lede">
         Built and maintained by <strong>Jiajun Ma</strong>, an investment
         professional working in institutional asset management, as independent
-        research outside of work.
+        research outside of work.{' '}
+        <a href="https://jiajunma.com/" target="_blank" rel="noreferrer">
+          jiajunma.com
+        </a>{' '}
+        ·{' '}
+        <a
+          href="https://orcid.org/0009-0003-7641-7443"
+          target="_blank"
+          rel="noreferrer"
+        >
+          ORCID
+        </a>
       </p>
 
       <section>
