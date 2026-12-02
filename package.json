@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint src/",
-    "format:check": "prettier --check src/"
+    "format:check": "prettier --check src/",
+    "indexnow": "node tools/indexnow.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

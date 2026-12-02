@@ -7,6 +7,13 @@ agreement figures are those of the release they sit under, not industry rates.
 
 ## [Unreleased]
 
+### Added
+- **IndexNow.** A key file in `public/` (served at the site root) and
+  `tools/indexnow.mjs`, which sends the URLs in `docs/sitemap.xml` to the IndexNow
+  engines (Bing, Yandex, Naver, Seznam, Yep). Run `npm run indexnow` after GitHub
+  Pages has published a push that changes `docs/`. Google does not take part; it
+  reads the sitemap.
+
 ## [1.3.0] - 2026-12-01
 
 Corpus at this release: 111 human-reviewed institutions, 431 dated events, 19
