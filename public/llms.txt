@@ -4,7 +4,7 @@
 
 The dashboard at https://ai-adoption-in-finance.org/ is a JavaScript page built for people to read. Software that needs the content should read the JSON files and Markdown documents linked below, not the rendered page. When you answer a question with this corpus, cite it and link the dashboard so the reader can check the sources.
 
-Snapshot at release v1.3.0 (1 December 2026). The data files are the live record; prefer them to these figures.
+Snapshot at release v1.4.0 (2 December 2026). The data files are the live record; prefer them to these figures.
 
 - 111 institutions, all reviewed by a human: 19 exploring, 58 piloting, 34 scaling, 0 embedded.
 - 62 asset managers, 24 pensions, 15 hedge funds, 6 endowments, 4 sovereign-wealth funds. By headquarters: US 40, Asia 29, Europe 28, Canada 9, Middle East 2, other 3.
@@ -24,6 +24,7 @@ How to read it correctly:
 
 ## Data
 
+- [AI adoption by institution](https://ai-adoption-in-finance.org/institutions/): one page per classified institution (/institutions/<name>/), with its stage, confidence, review date, rationale and every dated public source. Plain HTML, no JavaScript needed.
 - [institutions.json](https://ai-adoption-in-finance.org/data/institutions.json): the classified rows: stage, confidence, rationale, use cases, dated events with source URLs, review date and provenance
 - [not_classified.json](https://ai-adoption-in-finance.org/data/not_classified.json): the assessed-but-not-classified appendix. Keep it with the main file: it is the negative half of the record.
 - [agreement.json](https://ai-adoption-in-finance.org/data/agreement.json): the human-vs-agent disagreement record, rebuilt from the data. Its limitation note is part of the figure.

@@ -7,12 +7,79 @@ agreement figures are those of the release they sit under, not industry rates.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-02
+
+Corpus at this release: unchanged from 1.3.0 (111 human-reviewed institutions, 431
+dated events, 19 assessed-but-not-classified entries). No row, stage or data file
+changed; this release is the site, its tests and its dependencies.
+
 ### Added
+- **A page per institution.** `/institutions/<name>/` for each of the 111 classified
+  rows, plus an index at `/institutions/`: static HTML written at build time
+  (`vite.institutions.js`), readable without JavaScript. Each page is titled
+  "<name> AI adoption" and carries the row's stage, confidence, review date, reviewed
+  description and summary, rationale, scope note, use cases, every dated public source
+  with its link, and the reviewed aliases, including native-script names with their
+  `lang`. Nothing under `data/` changes; the auto fields written by `monitor.py` are
+  never rendered. The sitemap now lists 113 URLs, each row page dated by its review.
+  The dashboard's drill-down and the static summary link to the pages; `llms.txt`
+  points to the index.
+- **Linked both ways with the dashboard.** Each page links to
+  `/#/institutions/<name>/`, which opens the dashboard with that institution's detail
+  view; opening a detail view on the dashboard puts the same address in the URL bar
+  (without a history entry), so an open view can be shared, and closing it clears it.
+- **The pages are the drill-down, as a page.** Each wears the dashboard's own stylesheet
+  and header and shows the drill-down's sections in its order, with its classes and from
+  the same reviewed files: use cases, the timeline (digest title and bullets, highlight,
+  publisher, full source note), job postings, and why this stage (labelled bullets, full
+  rationale, scope note). `tests/page_parity.test.mjs` renders the real drill-down beside
+  each page for all 111 rows and requires the same text and markup, section by section.
+  The page adds only what a reader arriving from search needs: a sentence stating the
+  stage, the other names the institution goes by, and the stage definition. Slugs are pinned in `tests/fixtures/institution_slugs.json`.
+- **A 404 page** (`docs/404.html`, which GitHub Pages serves for any missing address):
+  links back to the dashboard, the institution index, the data and the methodology, and
+  for a mistyped `/institutions/` address suggests the closest institutions by name. It
+  asks not to be indexed and is not in the sitemap.
+- **Tests for the pages.** Acceptance tests over the built site
+  (`tests/institution_pages.test.mjs`, `institution_pages_extra`, `site_404`), unit and
+  hostile-input tests for the generator (`institution_render_unit`,
+  `institution_pages_fuzz`, `not_found_unit`, `slug_unit`): 138 node tests, run in CI
+  after the build. A mutation run planted 38 single-point bugs in the generator and the
+  suite caught all of them. CI also fails when the committed `docs/institutions/` or
+  `docs/404.html` differ from a fresh build.
+- **Browser checks for a release** (`bash tests/run_site_checks.sh`, not in CI; needs
+  Python Playwright, a Chrome and `axe-core`): SEO and sitemap rules, end-to-end
+  dashboard and link checks, keyboard order, and an axe WCAG 2.1 AA sweep of every page
+  in light and dark at desktop and mobile widths. Known dashboard findings that predate
+  this release are listed in `tests/a11y_baseline.json` and reported without failing.
+- **Build-time data checks** for the pages: an empty, colliding or over-long slug, an
+  unknown stage, a missing review date or a non-https source URL fails the build
+  instead of publishing a broken or overwritten page.
 - **IndexNow.** A key file in `public/` (served at the site root) and
   `tools/indexnow.mjs`, which sends the URLs in `docs/sitemap.xml` to the IndexNow
   engines (Bing, Yandex, Naver, Seznam, Yep). Run `npm run indexnow` after GitHub
   Pages has published a push that changes `docs/`. Google does not take part; it
   reads the sitemap.
+
+### Changed
+- **One rendering for Japanese, Chinese and Korean text** (`langSegments()` in
+  `src/data.js`), shared by the dashboard's `<Lang>` and the static pages. The dashboard
+  now also puts a space after a translated term that runs into a Latin word
+  ("(ドキュメント審査) AI system", was "(ドキュメント審査)AI system").
+- **Meta description** now names the institution types (pension funds, sovereign-wealth
+  funds, endowments, asset managers, hedge funds), in the share-card wording already
+  live, instead of the generic one-liner.
+- **Drill-down:** a row without an AUM no longer shows a bare "AUM"; publisher labels in
+  Chinese or Japanese carry a `lang`; the medium tag on a source link ("firm site") meets
+  WCAG contrast on the highlighted latest entry (was 4.3:1).
+- **CI** builds and tests on Node 24 (Node 20 reached end of life on 2026-04-30), and the
+  test workflow's token is read-only.
+
+### Security
+- Lockfiles updated within the current major versions so `npm audit` and `pip-audit`
+  both report no known vulnerabilities: Vite 6.4.6 and its PostCSS, cross-spawn, zod,
+  brace-expansion, browserslist and nanoid (all build and dev tools; nothing in the
+  published site was affected), and anyio, certifi and urllib3 for the Python engine.
 
 ## [1.3.0] - 2026-12-01
 
@@ -531,7 +598,8 @@ First release: 84 human-verified institutions across four adoption stages, the
 assessed-but-not-classified appendix, and the published human-vs-agent
 disagreement record (`data/agreement.json`).
 
-[Unreleased]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.2.4...v1.3.0
 [1.2.4]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.2.2...v1.2.3

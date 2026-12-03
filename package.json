@@ -1,14 +1,14 @@
 {
   "name": "ai-adoption-in-finance",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint src/",
-    "format:check": "prettier --check src/",
+    "format:check": "prettier --check src/ vite.institutions.js vite.seo.js tests/*.mjs",
     "indexnow": "node tools/indexnow.mjs"
   },
   "dependencies": {

@@ -62,7 +62,11 @@ test('homepage audit covers every institution and tracks verification provenance
     assert.ok(homepages[name], `${name} is not an institution homepage`)
   }
   for (const [name, homepage] of Object.entries(homepages)) {
-    assert.match(homepage.url, /^https:\/\//, `${name} has a non-HTTPS homepage`)
+    assert.match(
+      homepage.url,
+      /^https:\/\//,
+      `${name} has a non-HTTPS homepage`,
+    )
     if (!homepage.derived_from) {
       assert.ok(
         homepage.audit_note || homepage.basis,
@@ -96,11 +100,7 @@ test('every indexed job posting matches one reviewed timeline event', async () =
   const events = new Set(
     institutions.flatMap((institution) =>
       (institution.events || []).map((event) =>
-        JSON.stringify([
-          institution.name,
-          event.date,
-          event.source_url || '',
-        ]),
+        JSON.stringify([institution.name, event.date, event.source_url || '']),
       ),
     ),
   )
@@ -109,11 +109,7 @@ test('every indexed job posting matches one reviewed timeline event', async () =
   for (const posting of postings) {
     assert.ok(
       events.has(
-        JSON.stringify([
-          posting.institution,
-          posting.date,
-          posting.source_url,
-        ]),
+        JSON.stringify([posting.institution, posting.date, posting.source_url]),
       ),
       `${posting.institution} ${posting.date} does not match reviewed evidence`,
     )

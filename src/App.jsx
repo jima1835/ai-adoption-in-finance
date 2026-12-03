@@ -41,9 +41,12 @@ import { FILTER_TAGS } from './search.js'
 import { useDashboardView } from './useDashboardView.js'
 import MobileFindings from './components/MobileFindings.jsx'
 import MobileInstitutions from './components/MobileInstitutions.jsx'
+import { institutionSlug, slugFromHash } from './slug.js'
 
 // Minimal hash routing — no router dependency.
 // #/methodology, #/releases and #/about are pages; anything else is the dashboard.
+// #/institutions/<slug>/ is the dashboard with that institution's detail open:
+// the address each static page (/institutions/<slug>/) links back to.
 const ROUTES = ['methodology', 'releases', 'about']
 const DEFAULT_FILTERS = {
   stage: 'all',
@@ -88,7 +91,11 @@ export default function App() {
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [filters, setFilters] = useState(DEFAULT_FILTERS)
   const [query, setQuery] = useState('')
-  const [selected, setSelected] = useState(null)
+  // The open detail view, held as a slug so the address can carry it. It
+  // renders once the rows have loaded; an unknown slug opens nothing.
+  const [openSlug, setOpenSlug] = useState(() =>
+    slugFromHash(window.location.hash),
+  )
   const [stageDefs, setStageDefs] = useState(null)
   const [notClassified, setNotClassified] = useState(null)
   // Role events are a separate record with a separate unit of observation
@@ -139,10 +146,34 @@ export default function App() {
   }, [institutions])
 
   useEffect(() => {
-    const onHash = () => setRoute(routeFromHash())
+    const onHash = () => {
+      setRoute(routeFromHash())
+      setOpenSlug(slugFromHash(window.location.hash))
+    }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
+
+  // Opening or closing a detail view rewrites the address in place
+  // (replaceState: no history entry, no hashchange), so the back button
+  // behaves as before and an open view can be copied and shared.
+  function openInstitution(inst) {
+    const slug = institutionSlug(inst.name)
+    window.history.replaceState(null, '', `#/institutions/${slug}/`)
+    setOpenSlug(slug)
+  }
+
+  function closeInstitution() {
+    if (slugFromHash(window.location.hash)) {
+      const { pathname, search } = window.location
+      window.history.replaceState(null, '', pathname + search)
+    }
+    setOpenSlug(null)
+  }
+
+  const openInst = openSlug
+    ? institutions.find((i) => institutionSlug(i.name) === openSlug)
+    : null
 
   function navigate(next) {
     window.location.hash = ROUTES.includes(next) ? `/${next}` : '/'
@@ -613,13 +644,13 @@ export default function App() {
                 {view === 'computer' ? (
                   <PhaseGrid
                     institutions={filtered}
-                    onSelect={setSelected}
+                    onSelect={openInstitution}
                     defs={stageDefs}
                   />
                 ) : (
                   <MobileInstitutions
                     institutions={filtered}
-                    onSelect={setSelected}
+                    onSelect={openInstitution}
                   />
                 )}
 
@@ -687,7 +718,7 @@ export default function App() {
                     ) : (
                       <InstitutionTable
                         institutions={filtered}
-                        onSelect={setSelected}
+                        onSelect={openInstitution}
                       />
                     )}
                   </section>
@@ -700,12 +731,7 @@ export default function App() {
 
       <Footer />
 
-      {selected && (
-        <DrillDown
-          inst={institutions.find((i) => i.name === selected.name) || selected}
-          onClose={() => setSelected(null)}
-        />
-      )}
+      {openInst && <DrillDown inst={openInst} onClose={closeInstitution} />}
     </div>
   )
 }

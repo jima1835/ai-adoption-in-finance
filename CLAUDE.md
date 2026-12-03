@@ -260,7 +260,14 @@ Key from env (`ANTHROPIC_API_KEY`); repo secret in CI. Never hardcoded.
   site root (Vite copies `public/`); asks AI-training crawlers to stay out, search stays open.
   `vite.seo.js` — build plugin: writes the static summary into `#root` (what non-JS readers
   see; React clears it on mount), the schema.org `Dataset` JSON-LD and `sitemap.xml`, all
-  computed from `data/`. `public/og.png` (share image, no figures on it) and `favicon.svg`.
+  computed from `data/`. `vite.institutions.js` — the static page per institution
+  (`/institutions/<slug>/`, slug from `src/slug.js`, pinned in
+  `tests/fixtures/institution_slugs.json`) and the index page; reviewed fields only,
+  never the monitor's auto fields; `tests/institution_pages.test.mjs` checks the build. A page
+  is the drill-down as a page: it links the dashboard's built stylesheet and renders
+  `DrillDown.jsx`'s sections with the same classes and the pure lookups in `src/data.js`
+  (`highlightIn`, `publisherIn`, `jobPostingIn`); `tests/page_parity.test.mjs` fails on any
+  difference, so a change to the drill-down needs the same change in `vite.institutions.js`. `public/og.png` (share image, no figures on it) and `favicon.svg`.
   `public/llms.txt` — served at the site root: plain-text guide for answer engines, reporters and
   data users (what the corpus measures, how to read it, data/method links, author + inquiries).
   Its snapshot figures are pinned to a release: update them with the version bump.
@@ -279,7 +286,8 @@ Key from env (`ANTHROPIC_API_KEY`); repo secret in CI. Never hardcoded.
 - `src/` — React dashboard: `App.jsx`, `main.jsx`, `data.js`, `timeline.js`,
   `useInstitutions.js`, `styles.css`; `components/`: Header, Footer, InstitutionTable, PhaseGrid,
   StageBadge, FilterPills, DrillDown, Methodology, Releases, About. Hash routes:
-  `#/methodology`, `#/releases` (a hand-written table, one 30–50-word row per release, kept in
+  `#/institutions/<slug>/` (the dashboard with that row's drill-down open; each static
+  page links to it, `slugFromHash()` in `src/slug.js`), `#/methodology`, `#/releases` (a hand-written table, one 30–50-word row per release, kept in
   step with CHANGELOG.md at each release), `#/about`. `vite.config.js` bakes `__SITE_BUILD__` (build date,
   HEAD commit and its date) into the bundle; the footer's "Updated" stamp and the Releases page read it.
 - `tests/` — `test_monitor.py` (unit) · `test_review.py` (review-tool panel guard) · `test_gdelt_live.py` (live)
