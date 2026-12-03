@@ -9,6 +9,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   pytest:
     strategy:
@@ -42,7 +45,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -56,3 +59,21 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+      - name: Node tests (presentation layer and the built institution pages)
+        run: node --test tests/*.test.mjs
+
+      # GitHub Pages serves the committed docs/, not this build. The institution
+      # pages and the 404 page do not depend on the build date, so a fresh build
+      # must match what is committed; a difference means docs/ was not rebuilt.
+      # `git status` rather than `git diff`: a page the build creates but nobody
+      # committed (docs/ never rebuilt, or a new row) is untracked, and
+      # `git diff` does not see untracked files.
+      - name: Committed institution pages match a fresh build
+        run: |
+          stale="$(git status --porcelain -- docs/institutions docs/404.html)"
+          if [ -n "$stale" ]; then
+            echo "docs/ is stale: run npm run build and commit docs/. Differences:"
+            echo "$stale"
+            exit 1
+          fi

@@ -8,8 +8,20 @@
 //   - a schema.org Dataset block (what Google Dataset Search reads);
 //   - sitemap.xml in the output folder.
 // Every figure is computed here, never written by hand, so none goes stale.
-import { readFileSync, writeFileSync } from 'node:fs'
+//   - one page per classified institution and an index page under
+//     institutions/ (vite.institutions.js), listed in the sitemap.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { institutionPath } from './src/slug.js'
+import {
+  esc,
+  checkRows,
+  institutionIndex,
+  institutionPage,
+  loadPresentation,
+  nameHtml,
+  notFoundPage,
+} from './vite.institutions.js'
 
 const SITE = 'https://ai-adoption-in-finance.org/'
 const REPO = 'https://github.com/jima1835/ai-adoption-in-finance'
@@ -25,13 +37,6 @@ const AUTHOR = {
 const STAGES = ['exploring', 'piloting', 'scaling', 'embedded']
 const SUMMARY =
   'A public, human-reviewed classification of where named institutional investors (pension funds, sovereign-wealth funds, endowments, asset managers and hedge funds) sit on their own internal use of AI. Each institution is placed on a four-stage bar (exploring, piloting, scaling, embedded) from public sources only. An AI research agent drafts every row; a human checks every row against its cited sources before it publishes.'
-
-const esc = (s) =>
-  String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
 
 const longDate = (iso) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
@@ -66,7 +71,7 @@ function shell(c, built) {
     .reverse()
     .map(
       (s) =>
-        `<h3>${s[0].toUpperCase()}${s.slice(1)} (${c.byStage[s].length})</h3>\n<p>${c.byStage[s].map(esc).join(' · ')}</p>`,
+        `<h3>${s[0].toUpperCase()}${s.slice(1)} (${c.byStage[s].length})</h3>\n<p>${c.byStage[s].map((n) => `<a href="${institutionPath(n)}">${nameHtml(n)}</a>`).join(' · ')}</p>`,
     )
     .join('\n')
   const link = (href, text) => `<a href="${href}">${text}</a>`
@@ -79,6 +84,7 @@ function shell(c, built) {
 ${lists}
 <h2>Data and method</h2>
 <ul>
+<li>${link('/institutions/', 'AI adoption by institution')}: one page per institution, with its stage and every public source</li>
 <li>${link('/data/institutions.json', 'institutions.json')}: every classified row, with its rationale and dated events with source links</li>
 <li>${link('/data/not_classified.json', 'not_classified.json')}: the institutions assessed and not classified</li>
 <li>${link(`${REPO}/blob/main/METHODOLOGY.md`, 'Methodology')} and ${link(`${REPO}/blob/main/SOURCES.md`, 'source tiers')}</li>
@@ -166,13 +172,42 @@ export default function seo(rootDir, built) {
         )
     },
     closeBundle() {
-      // The site is one URL (hash routes are not separate pages to a crawler),
-      // so the sitemap is one entry, dated by the build.
+      // Hash routes are not separate pages to a crawler, so the dashboard is
+      // one URL. The institution pages are real files: each is dated by the
+      // day a human last reviewed its row, the dashboard and index by the build.
+      const c = corpus(rootDir)
+      checkRows(c.rows)
+      // The dashboard's stylesheet, as the build just named it: the pages wear
+      // the same CSS file, so the two cannot drift apart in look.
+      const css = readFileSync(join(outDir, 'index.html'), 'utf8').match(
+        /<link rel="stylesheet"[^>]*href="(\/assets\/[\w.-]+\.css)"/,
+      )?.[1]
+      if (!css)
+        throw new Error('[institutions] no stylesheet in the built index.html')
+      const p = { ...loadPresentation(rootDir), css }
+      const pages = [
+        institutionIndex(c.rows, built, css),
+        ...c.rows.map((r) => institutionPage(r, p)),
+      ]
+      for (const pg of pages) {
+        const dir = join(outDir, pg.path)
+        mkdirSync(dir, { recursive: true })
+        writeFileSync(join(dir, 'index.html'), pg.html)
+      }
+      // GitHub Pages serves 404.html for any missing address. Not in the sitemap.
+      writeFileSync(join(outDir, '404.html'), notFoundPage(c.rows, css).html)
+      const urls = [
+        `  <url><loc>${SITE}</loc><lastmod>${built}</lastmod></url>`,
+        ...pages.map(
+          (pg) =>
+            `  <url><loc>${SITE}${pg.path.slice(1)}</loc><lastmod>${pg.lastmod}</lastmod></url>`,
+        ),
+      ]
       writeFileSync(
         join(outDir, 'sitemap.xml'),
         `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE}</loc><lastmod>${built}</lastmod></url>
+${urls.join('\n')}
 </urlset>
 `,
       )

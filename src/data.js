@@ -349,6 +349,45 @@ export function segmentCjk(text) {
   return out.length ? out : [{ text: str, lang: null }]
 }
 
+// One rendering plan for a possibly-multilingual string, shared by <Lang> and
+// the static institution pages (vite.institutions.js), so the two never show
+// the same reviewed text differently. Each segment is Latin text, or a CJK run
+// with its English rendering from `lookup` (or none). `nested`: the run already
+// sits inside parentheses in the source, so it is not wrapped again. `space`: a
+// space goes before this segment because CJK needs none against Latin, but the
+// English does ("審査AIシステム" → "review (審査) AI system").
+export function langSegments(text, lookup) {
+  const parts = segmentCjk(text)
+  let depth = 0
+  const nested = parts.map((seg) => {
+    const before = depth
+    if (!seg.lang)
+      for (const ch of seg.text) {
+        if (ch === '(' || ch === '（') depth++
+        else if ((ch === ')' || ch === '）') && depth > 0) depth--
+      }
+    return before > 0
+  })
+  return parts.map((p, i) => {
+    const prev = parts[i - 1]
+    if (!p.lang) {
+      const space = Boolean(
+        prev?.lang && lookup(prev.text) && /^[A-Za-z0-9(“]/.test(p.text),
+      )
+      return { text: p.text, lang: null, space }
+    }
+    const en = lookup(p.text)
+    if (!en) return { text: p.text, lang: p.lang, space: false }
+    const space = Boolean(
+      prev &&
+      !prev.lang &&
+      /[A-Za-z0-9)\]]$/.test(prev.text) &&
+      /^[A-Za-z0-9"“(]/.test(en),
+    )
+    return { text: p.text, lang: p.lang, en, nested: nested[i], space }
+  })
+}
+
 // ---------------------------------------------------------------------------
 // Presentation-layer lookups. None of these files modifies institutions.json.
 //   summaries.json    — bulleted digests of each row's reviewed rationale
@@ -437,8 +476,15 @@ export function summaryParts(text) {
 }
 
 export function jobPostingFor(institution, event) {
+  return jobPostingIn(JOB_POSTINGS, institution, event)
+}
+
+// The pure lookups behind jobPostingFor / highlightFor / publisherFor take the
+// data as an argument, so the static institution pages (vite.institutions.js)
+// resolve every event exactly as the dashboard's drill-down does.
+export function jobPostingIn(postings, institution, event) {
   return (
-    JOB_POSTINGS.find(
+    postings.find(
       (posting) =>
         posting.institution === institution &&
         posting.date === event?.date &&
@@ -556,15 +602,33 @@ let HIGHLIGHTS = []
 
 // The highlight for one event of one row, or null.
 export function highlightFor(instName, ev) {
+  return highlightIn(HIGHLIGHTS, instName, ev)
+}
+
+export function highlightIn(highlights, instName, ev) {
   if (!ev) return null
   return (
-    HIGHLIGHTS.find(
+    highlights.find(
       (h) =>
         h.institution === instName &&
         h.date === ev.date &&
         h.source_url === ev.source_url &&
         (!h.event_prefix || String(ev.event || '').startsWith(h.event_prefix)),
     ) || null
+  )
+}
+
+// An entry missing one of its match keys could only ever match by accident
+// (undefined === undefined), and one without a kind has no label to show, so
+// both are dropped at the door rather than rendered half-formed.
+export function cleanHighlights(j) {
+  return (j && Array.isArray(j.highlights) ? j.highlights : []).filter(
+    (h) =>
+      h &&
+      typeof h.institution === 'string' &&
+      typeof h.date === 'string' &&
+      typeof h.source_url === 'string' &&
+      typeof h.kind === 'string',
   )
 }
 
@@ -575,19 +639,7 @@ export async function loadHighlights() {
     })
     if (res.ok) {
       const j = await res.json()
-      // An entry missing one of its match keys could only ever match by accident
-      // (undefined === undefined), and one without a kind has no label to show,
-      // so both are dropped at the door rather than rendered half-formed.
-      HIGHLIGHTS = (
-        j && Array.isArray(j.highlights) ? j.highlights : []
-      ).filter(
-        (h) =>
-          h &&
-          typeof h.institution === 'string' &&
-          typeof h.date === 'string' &&
-          typeof h.source_url === 'string' &&
-          typeof h.kind === 'string',
-      )
+      HIGHLIGHTS = cleanHighlights(j)
     }
   } catch {
     HIGHLIGHTS = [] // absent or malformed → nothing is boxed
@@ -627,6 +679,10 @@ let PUBLISHERS = { rules: [], publishers: {} }
 // news.microsoft.com resolves through microsoft.com. An unknown host still
 // answers with its bare hostname — honest, if not pretty.
 export function publisherFor(url) {
+  return publisherIn(PUBLISHERS, url)
+}
+
+export function publisherIn(table, url) {
   let u
   try {
     u = new URL(url)
@@ -634,18 +690,26 @@ export function publisherFor(url) {
     return null
   }
   const host = u.hostname.toLowerCase().replace(/^www\./, '')
-  const rule = PUBLISHERS.rules.find(
+  const rule = table.rules.find(
     (r) => r && r.host === host && u.pathname.startsWith(r.path_prefix || ''),
   )
   if (rule) return { name: rule.name || host, medium: rule.medium || null }
   for (let h = host; ;) {
-    const hit = PUBLISHERS.publishers[h]
+    const hit = table.publishers[h]
     if (hit) return { name: hit.name || host, medium: hit.medium || null }
     const cut = h.indexOf('.')
     if (cut < 0 || !h.includes('.', cut + 1)) break // fewer than two dots left
     h = h.slice(cut + 1)
   }
   return { name: host, medium: null }
+}
+
+export function cleanPublishers(j) {
+  return {
+    rules: j && Array.isArray(j.rules) ? j.rules : [],
+    publishers:
+      j && j.publishers && typeof j.publishers === 'object' ? j.publishers : {},
+  }
 }
 
 export async function loadPublishers() {
@@ -655,13 +719,7 @@ export async function loadPublishers() {
     })
     if (res.ok) {
       const j = await res.json()
-      PUBLISHERS = {
-        rules: j && Array.isArray(j.rules) ? j.rules : [],
-        publishers:
-          j && j.publishers && typeof j.publishers === 'object'
-            ? j.publishers
-            : {},
-      }
+      PUBLISHERS = cleanPublishers(j)
     }
   } catch {
     PUBLISHERS = { rules: [], publishers: {} } // → bare hostnames, no tags

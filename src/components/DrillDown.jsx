@@ -16,6 +16,7 @@ import {
 import StageBadge from './StageBadge.jsx'
 import Lang from './Lang.jsx'
 import FirmLink from './FirmLink.jsx'
+import { institutionPath } from '../slug.js'
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -33,7 +34,7 @@ function SourceLink({ href, context }) {
   const tag = mediumLabel(pub?.medium)
   return (
     <a className="tl-source" href={href} target="_blank" rel="noreferrer">
-      {name}
+      <Lang translate={false}>{name}</Lang>
       {tag && (
         <span className="tl-medium" aria-hidden="true">
           {' · '}
@@ -176,17 +177,24 @@ export default function DrillDown({ inst, onClose }) {
                 <span>{inst.region}</span>
               </>
             )}
-            <span className="card-dot">·</span>
-            <span>
-              AUM {inst.aum}
-              {aumUsdApprox(inst.aum) && (
-                <span className="aum-approx">
-                  {' '}
-                  {aumUsdApprox(inst.aum)}
-                  <span className="sr-only"> approximate USD at static FX</span>
+            {inst.aum && (
+              <>
+                <span className="card-dot">·</span>
+                <span>
+                  AUM {inst.aum}
+                  {aumUsdApprox(inst.aum) && (
+                    <span className="aum-approx">
+                      {' '}
+                      {aumUsdApprox(inst.aum)}
+                      <span className="sr-only">
+                        {' '}
+                        approximate USD at static FX
+                      </span>
+                    </span>
+                  )}
                 </span>
-              )}
-            </span>
+              </>
+            )}
             {inst.confidence && (
               <>
                 <span className="card-dot">·</span>
@@ -212,6 +220,13 @@ export default function DrillDown({ inst, onClose }) {
                 — date a human last reviewed this classification
               </span>
             </span>
+            <span className="card-dot">·</span>
+            <a href={institutionPath(inst.name)}>
+              Page for this institution
+              <span className="sr-only">
+                : <Lang>{inst.name}</Lang>
+              </span>
+            </a>
           </div>
         </div>
 
@@ -362,7 +377,9 @@ export default function DrillDown({ inst, onClose }) {
                   return (
                     <li key={i}>
                       <strong>{title}</strong>
-                      <span>{context}</span>
+                      <span>
+                        <Lang>{context}</Lang>
+                      </span>
                     </li>
                   )
                 })}

@@ -1,0 +1,12 @@
+{
+  "_readme": "Accessibility findings on the React dashboard that predate v1.4.0 (identical on the v1.3.0 build, Dec 2 2026). a11y_axe.py prints them as KNOWN and does not fail on them; anything not listed here fails. Remove an entry when its fix lands. Applies only to the dashboard ('/' and its drill-down dialogs), never to the static pages.",
+  "dashboard_axe_rules": [
+    "label-content-name-mismatch",
+    "color-contrast"
+  ],
+  "dashboard_cjk_text": [
+    "High-Flyer (幻方量化)",
+    "Close High-Flyer (幻方量化) detail",
+    "High-Flyer (幻方量化) — scaling — open detail"
+  ]
+}

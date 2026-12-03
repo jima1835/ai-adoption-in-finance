@@ -5,6 +5,12 @@ const BUILD = typeof __SITE_BUILD__ !== 'undefined' ? __SITE_BUILD__ : null
 // the full record; this page summarises it and is updated alongside it.
 const RELEASES = [
   {
+    version: '1.4.0',
+    date: '2026-12-02',
+    notes:
+      'A page for every institution at /institutions/, readable without JavaScript, built from the same reviewed record as the dashboard detail view and linked to it both ways; a test holds the two identical. A 404 page that suggests the institution meant. Security updates. No row or stage changed.',
+  },
+  {
     version: '1.3.0',
     date: '2026-12-01',
     notes:

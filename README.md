@@ -96,6 +96,10 @@ Everything the dashboard runs on is tracked in this repo:
 
 Stage **transitions** are appended to `data/transitions.jsonl` when a reviewer approves a stage change — dated by the *triggering evidence*, never by the review date. The log starts empty and fills prospectively; a panel dated by review sessions would measure the reviewer's calendar rather than the sector.
 
+Every classified row also has a static page at `/institutions/<name>/` (index at
+[`/institutions/`](https://ai-adoption-in-finance.org/institutions/)), readable without
+JavaScript and built from the reviewed fields only.
+
 The AI-leadership roles module shipped in v1.1.0 is withdrawn from this release and will return in a later one.
 
 ## A note on sourcing
@@ -125,12 +129,20 @@ python3 tools/validate_data.py     # every data file against schemas/
 npm install
 npm run dev                 # serves the live data/ directory
 npm run build               # builds to docs/, copying data/*.json(l) → docs/data/
+node --test tests/*.test.mjs   # presentation layer and the built pages (run after a build)
 npm run lint                # eslint
 npm run format:check        # prettier
 ```
 
-CI runs all four checks on every pull request, and the test suite on Linux and
-Windows.
+CI runs the pytest suite on Linux and Windows, and on every pull request ruff,
+eslint, prettier, the site build and the node tests.
+
+GitHub Pages serves the **committed** `docs/`, not a CI build, so rebuild and
+commit `docs/` together with any change to `data/`, `src/` or the build
+plugins. CI fails if the committed institution pages or `docs/404.html` differ
+from a fresh build, including pages the build creates that were never
+committed. After Pages has published a push that changes `docs/`, run
+`npm run indexnow` to send the sitemap's URLs to the IndexNow engines.
 
 `monitor.py` queries [GDELT DOC 2.0](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/) for the last 24h, dedupes against `data/seen_urls.json`, screens candidates through Claude, and updates the auto-only fields. Tune the search with the `QUERY` constant at the top of the file. See [CLAUDE.md](CLAUDE.md) for the row schema and the curated-vs-auto field split.
 
@@ -154,6 +166,8 @@ ai-adoption-in-finance/
 ├── src/                   # static React site (Vite) — components + plain CSS
 ├── public/                # served as-is: CNAME, robots.txt (AI-training crawlers asked not to collect the site)
 ├── vite.config.js         # build config; copies data/*.json(l) → docs/data/
+├── vite.seo.js            # static summary, Dataset JSON-LD, sitemap.xml
+├── vite.institutions.js   # a static page per institution, the index, the 404 page
 └── docs/                  # built site served by GitHub Pages
 ```
 
@@ -166,7 +180,7 @@ Row construction happens in a gitignored `local/` directory that never leaves th
 - **Engine** — Python + [uv](https://docs.astral.sh/uv/), [GDELT DOC 2.0](https://www.gdeltproject.org/), [Claude API](https://docs.claude.com/)
 - **Research + review** — Claude Code agents for drafting; a local human review tool as the publish gate
 - **Site** — Vite + React, plain CSS, static (built to `docs/`)
-- **Infra** — [GitHub Pages](https://ai-adoption-in-finance.org/) + GitHub Actions CI (tests on Linux and Windows, linters, site build). One repo, no backend.
+- **Infra** — [GitHub Pages](https://ai-adoption-in-finance.org/) + GitHub Actions CI (tests on Linux and Windows, linters, site build and page tests). One repo, no backend.
 
 ## Status
 

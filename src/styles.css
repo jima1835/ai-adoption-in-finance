@@ -1406,7 +1406,9 @@ code {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--text-faint);
+  /* --text-dim, not --text-faint: on the latest entry's amber tint faint fell to
+     4.3:1 (WCAG 1.4.3 needs 4.5:1 for text this small). */
+  color: var(--text-dim);
 }
 .latest-signal {
   background: color-mix(in srgb, var(--accent) 6%, transparent);
