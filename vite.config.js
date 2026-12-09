@@ -23,10 +23,12 @@ function syncData() {
   const jsonFiles = () =>
     readdirSync(dataDir).filter((f) => DATA_SUFFIXES.some((s) => f.endsWith(s)))
   let resolvedOutDir
+  let isBuild = false
   return {
     name: 'sync-data',
     configResolved(config) {
       resolvedOutDir = config.build.outDir
+      isBuild = config.command === 'build'
     },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
@@ -44,6 +46,10 @@ function syncData() {
       })
     },
     closeBundle() {
+      // Vite also fires this hook when a DEV server closes (and the Node tests
+      // open and close one). Writing then would leave docs/ half-updated: new
+      // data and pages beside an old homepage and bundle.
+      if (!isBuild) return
       const outData = join(resolvedOutDir, 'data')
       mkdirSync(outData, { recursive: true })
       for (const f of jsonFiles()) {

@@ -371,6 +371,34 @@ def test_a_correction_moves_the_stage_without_touching_the_panel(sandbox):
     assert _transitions(sandbox) == []
 
 
+def test_an_edited_event_needs_an_https_source_like_intake_and_the_build(sandbox):
+    """The site build refuses a row whose event source is not an https URL. The
+    edit paths must refuse it first, or a review session passes its own gate and
+    then breaks `npm run build`."""
+    good = {"date": "2026-01", "event": "e", "source_url": "https://example.org/e"}
+    for bad in ("http://example.org/x", "example.org/x", "javascript:alert(1)",
+                "https://example.org/a b"):
+        out = review.apply_action({
+            "action": "approve", "name": "Example Fund",
+            "fields": {"events": [good, {"date": "2026-02", "event": "f", "source_url": bad}]},
+        })
+        assert out.get("error") == "every event source_url must be an https URL", (bad, out)
+    assert _rows(sandbox)[0]["events"] == [good]
+
+    review.CH_QUEUE.write_text(json.dumps([{
+        "name": "Example Fund", "sweep": "2026-12 enrichment",
+        "current_stage": "piloting", "proposed_stage": "piloting",
+        "reason": "one new event",
+    }]) + "\n", encoding="utf-8")
+    out = review.apply_action({
+        "action": "ch_approve", "name": "Example Fund",
+        "fields": {"events": [good, {"date": "2026-02", "event": "f",
+                                     "source_url": "http://example.org/x"}]},
+    })
+    assert out.get("error") == "every event source_url must be an https URL", out
+    assert _rows(sandbox)[0]["events"] == [good]
+
+
 def test_a_sweep_move_without_the_correction_flag_still_needs_its_date(sandbox):
     review.CH_QUEUE.write_text(json.dumps([{
         "name": "Example Fund", "sweep": "2026-09",

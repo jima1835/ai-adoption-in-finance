@@ -7,6 +7,26 @@ agreement figures are those of the release they sit under, not industry rates.
 
 ## [Unreleased]
 
+### Fixed
+- **Only a production build writes `docs/`.** Vite fires `closeBundle` when a dev
+  server closes, and the data-copy and SEO plugins wrote the copied data files, the
+  institution pages, the 404 page and the sitemap from that hook. Stopping `npm run dev`
+  after a data change, or running the Node tests (two of them open and close a Vite
+  server), left new data and pages beside the previous homepage and bundle. Both hooks
+  now return unless the command is `build`; `tests/docs_writes.test.mjs` holds it.
+- **A row the pages cannot publish stops the build before `docs/` is emptied.** The row
+  check moved from `closeBundle` to `buildStart`, so a failed build leaves the last good
+  site whole.
+- **The review tool refuses a non-https event source on every edit path**, as new-row
+  intake and the site build already did. An edit to an existing row could pass review
+  and then fail `npm run build`.
+- **CI compares more of the committed site with a fresh build.** The staleness check
+  now covers `docs/data/`, and `tools/check_docs_fresh.mjs` compares the homepage and
+  the sitemap with only the build stamp ignored. A change to the appendix, the agreement
+  record or the Dataset metadata could previously pass with a stale homepage.
+- The homepage's static summary says no institution meets the embedded bar only while
+  the embedded count is zero, instead of always.
+
 ## [1.4.0] - 2026-12-02
 
 Corpus at this release: unchanged from 1.3.0 (111 human-reviewed institutions, 431

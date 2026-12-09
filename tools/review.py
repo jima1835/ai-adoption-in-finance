@@ -730,6 +730,11 @@ def _set_fields(row, fields):
                 isinstance(e, dict) and e.get("date") and e.get("event")
                 and e.get("source_url") for e in evs)):
             return {"error": "events must each have date, event, source_url"}
+        # Same bar as new-row intake and the site build (checkRows): a source
+        # the pages cannot link would pass here and fail `npm run build`.
+        if any(not re.fullmatch(r"https://[^\s\"'<>]+", str(e["source_url"]), re.I)
+               for e in evs):
+            return {"error": "every event source_url must be an https URL"}
         row["events"] = [
             {"date": e["date"], "event": e["event"], "source_url": e["source_url"]}
             for e in evs

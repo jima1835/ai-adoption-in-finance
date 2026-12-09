@@ -294,7 +294,8 @@ Key from env (`ANTHROPIC_API_KEY`); repo secret in CI. Never hardcoded.
 - `tools/` — PUBLIC review tooling: `review.py` + `review.html` (the human audit UI) and
   `build_agreement.py` (rebuilds `data/agreement.json`). `local/review.py`, `local/review.html`
   and `local/build_agreement.py` are symlinks to these, so `python3 local/review.py` still works;
-  edit the `tools/` copies. Published in v1.0.2 because the ATRACC submission and
+  edit the `tools/` copies. `check_docs_fresh.mjs` — CI's check that the committed homepage and
+  sitemap match a fresh build, build stamp ignored. Published in v1.0.2 because the ATRACC submission and
   METHODOLOGY §5–6 describe them. Also `mapgen.mjs` — a one-shot generator that
   rewrites `src/worldgrid.js` (the By-region dot raster) from Natural Earth 110m;
   run it only to change the projection or the country→bucket table it carries.

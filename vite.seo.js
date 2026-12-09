@@ -78,7 +78,7 @@ function shell(c, built) {
   return `<main class="static-shell">
 <h1>AI Adoption in Finance</h1>
 <p>${esc(SUMMARY)}</p>
-<p>At release ${esc(c.version)} (site built ${longDate(built)}): ${c.rows.length} institutions, ${counts}, backed by ${c.events} dated public events from 2023 onward. A further ${c.notClassified} institutions were assessed and not classified; they are published by name, with the reason. These figures describe this corpus. It is not a random sample, and none of them is an industry adoption rate. No institution meets the embedded bar on the public record.</p>
+<p>At release ${esc(c.version)} (site built ${longDate(built)}): ${c.rows.length} institutions, ${counts}, backed by ${c.events} dated public events from 2023 onward. A further ${c.notClassified} institutions were assessed and not classified; they are published by name, with the reason. These figures describe this corpus. It is not a random sample, and none of them is an industry adoption rate.${c.byStage.embedded.length ? '' : ' No institution meets the embedded bar on the public record.'}</p>
 <p>It measures internal, operational use: tools staff use, and AI in a firm's own investment and operations work. It does not measure AI products sold to clients, AI as an investment theme, or AI in portfolio companies. Each row carries a confidence flag for the strength of its evidence and the date a human last confirmed it.</p>
 <h2>Classified institutions, by stage</h2>
 ${lists}
@@ -149,10 +149,17 @@ function dataset(c, built) {
 
 export default function seo(rootDir, built) {
   let outDir
+  let isBuild = false
   return {
     name: 'seo',
     configResolved(config) {
       outDir = resolve(rootDir, config.build.outDir)
+      isBuild = config.command === 'build'
+    },
+    buildStart() {
+      // Before Vite empties the out dir: a row the pages cannot publish must
+      // stop the build while the last good docs/ is still whole.
+      if (isBuild) checkRows(corpus(rootDir).rows)
     },
     transformIndexHtml(html) {
       const c = corpus(rootDir)
@@ -172,11 +179,13 @@ export default function seo(rootDir, built) {
         )
     },
     closeBundle() {
+      // Vite fires this hook when a dev server closes as well. Only a
+      // production build may write the pages, the 404 page and the sitemap.
+      if (!isBuild) return
       // Hash routes are not separate pages to a crawler, so the dashboard is
       // one URL. The institution pages are real files: each is dated by the
       // day a human last reviewed its row, the dashboard and index by the build.
       const c = corpus(rootDir)
-      checkRows(c.rows)
       // The dashboard's stylesheet, as the build just named it: the pages wear
       // the same CSS file, so the two cannot drift apart in look.
       const css = readFileSync(join(outDir, 'index.html'), 'utf8').match(

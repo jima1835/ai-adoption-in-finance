@@ -64,16 +64,23 @@ jobs:
         run: node --test tests/*.test.mjs
 
       # GitHub Pages serves the committed docs/, not this build. The institution
-      # pages and the 404 page do not depend on the build date, so a fresh build
-      # must match what is committed; a difference means docs/ was not rebuilt.
-      # `git status` rather than `git diff`: a page the build creates but nobody
-      # committed (docs/ never rebuilt, or a new row) is untracked, and
-      # `git diff` does not see untracked files.
-      - name: Committed institution pages match a fresh build
+      # pages, the 404 page and the copied data files do not depend on the build
+      # date, so a fresh build must match what is committed; a difference means
+      # docs/ was not rebuilt. `git status` rather than `git diff`: a file the
+      # build creates but nobody committed (docs/ never rebuilt, a new row, a new
+      # data file) is untracked, and `git diff` does not see untracked files.
+      - name: Committed pages and data match a fresh build
         run: |
-          stale="$(git status --porcelain -- docs/institutions docs/404.html)"
+          stale="$(git status --porcelain -- docs/institutions docs/404.html docs/data)"
           if [ -n "$stale" ]; then
             echo "docs/ is stale: run npm run build and commit docs/. Differences:"
             echo "$stale"
             exit 1
           fi
+
+      # The homepage and the sitemap carry the build date, and the homepage names
+      # a bundle whose hash moves with the commit stamp, so they never match byte
+      # for byte. This compares them with only that stamp ignored: a stale static
+      # summary, Dataset record or sitemap entry fails here.
+      - name: Committed homepage and sitemap match a fresh build
+        run: node tools/check_docs_fresh.mjs
