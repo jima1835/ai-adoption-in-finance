@@ -16,16 +16,23 @@
 
   /* text */
   --text: #e7e9ec;
-  --text-dim: #9aa0a8;
-  --text-faint: #7e838c; /* was #61656d — 2.95:1 on --panel-2, failed WCAG 1.4.3 */
+  /* Lifted in the Dec 2026 design pass: grey-on-black read as dim. On the
+     lightest surface they sit on (--panel-hover) dim is now 8.6:1 and faint
+     5.9:1 (were 6.1:1 and 4.2:1); on --bg, 10.4:1 and 7.2:1. */
+  --text-dim: #b8bdc5;
+  --text-faint: #989da6;
 
   /* the one accent + its stage TEMPERATURE ramp: cool/dim → warm/bright,
      so "further right = further along" is felt before it's read. embedded is
      reserved/unreached — a neutral outline, never filled. */
   --accent: #f0a830;
-  --stage-exploring: #9a9177; /* dim grey-amber, lowest intensity (cool) */
-  --stage-piloting: #e0a338; /* standard amber */
-  --stage-scaling: #ffc24d; /* brighter, warmer amber (highest intensity) */
+  /* 11 Dec 2026: piloting moved to orange and scaling lifted to a pale gold —
+     the old pair differed by only 8.1 CIEDE2000 (7.7 deutan). Every pair is now
+     >= 15 in normal, deutan and protan vision, and each passes 4.5:1 as text on
+     --bg, --panel, --panel-2, --panel-hover and the badge tint. */
+  --stage-exploring: #a39a82; /* warm grey-sand, lowest intensity */
+  --stage-piloting: #e07b39; /* orange */
+  --stage-scaling: #ffd35c; /* pale gold, brightest */
   --stage-embedded: #80828a; /* was #71737b — 3.65:1 on --panel-2, failed 1.4.3 */
   --human: #5b9bd1; /* cool counterpoint: human-curated marker */
 
@@ -35,6 +42,23 @@
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --maxw: 1320px;
+
+  /* type scale: seven steps, 13px floor (12px before the 11 Dec 2026 design pass;
+     phones step up once more in the block at the end of this file).
+     Every font-size below is one of these or an em/rem relative to its parent. */
+  --fs-caption: 13px;
+  --fs-small: 15px;
+  --fs-body: 17px;
+  --fs-lead: 20px;
+  --fs-title: 28px;
+  --fs-display: 44px;
+  --fs-figure: 56px;
+  --lh-caption: 1.33;
+  --lh-small: 1.43;
+  --lh-body: 1.55;
+  --lh-lead: 1.35;
+  --lh-title: 1.15;
+  --measure: 68ch;
 }
 
 * {
@@ -52,8 +76,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -73,7 +97,7 @@ button {
 
 code {
   font-family: var(--mono);
-  font-size: 0.9em;
+  font-size: max(0.9em, var(--fs-caption));
   background: var(--panel-2);
   padding: 1px 5px;
   border-radius: 3px;
@@ -101,41 +125,34 @@ code {
   min-width: 0;
 }
 .dashboard-filters > summary,
-.confidence-help > summary,
 .scope-details > summary {
   cursor: pointer;
   color: var(--text-dim);
   padding: 8px 0;
-  font-size: 13px;
+  font-size: var(--fs-small);
 }
 [data-dashboard-view='computer'] .dashboard-filters > summary {
   display: none;
 }
-.confidence-help {
-  max-width: 350px;
-}
-.confidence-help p,
-.strip-note,
+
 .active-filter-summary {
   color: var(--text-dim);
-  font-size: 13px;
+  font-size: var(--fs-small);
   line-height: 1.5;
   margin: 6px 0;
 }
-.strip-note {
-  margin: 12px 0 0;
-}
+
 .phase-preview {
   margin: 0 0 14px;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   color: var(--text-dim);
 }
 .phase-preview > span {
   display: block;
   margin-top: 3px;
   color: var(--text-faint);
-  font-size: 11px;
+  font-size: var(--fs-caption);
 }
 
 /* The mobile view is an explicit layout choice, including on a large screen. */
@@ -153,13 +170,13 @@ code {
   padding-block: 12px 6px;
 }
 [data-dashboard-view='mobile'] .brand-title {
-  font-size: 20px;
+  font-size: var(--fs-lead);
 }
 [data-dashboard-view='mobile'] .brand-sub {
   display: none;
 }
 [data-dashboard-view='mobile'] .header-stamps {
-  font-size: 11px;
+  font-size: var(--fs-caption);
   gap: 4px 12px;
 }
 [data-dashboard-view='mobile'] .header-stamps > :last-child {
@@ -188,14 +205,14 @@ code {
   flex-wrap: wrap;
 }
 .mobile-findings h2 {
-  font-size: 23px;
+  font-size: var(--fs-lead);
   line-height: 1.25;
   margin: 20px 0 8px;
 }
 .mobile-findings > p {
   margin: 0 0 16px;
   color: var(--text-dim);
-  font-size: 14px;
+  font-size: var(--fs-small);
 }
 .finding-stages,
 .mobile-institution-list {
@@ -225,7 +242,7 @@ code {
 .finding-definition,
 .mobile-institution-meta {
   display: block;
-  font-size: 13px;
+  font-size: var(--fs-small);
   color: var(--text-dim);
   margin-top: 3px;
 }
@@ -237,10 +254,10 @@ code {
   font-family: var(--mono);
 }
 .finding-count strong {
-  font-size: 25px;
+  font-size: var(--fs-title);
 }
 .finding-count > span {
-  font-size: 12px;
+  font-size: var(--fs-caption);
   color: var(--text-dim);
 }
 .browse-institutions {
@@ -276,6 +293,12 @@ code {
 }
 
 /* ---------------- Header ---------------- */
+/* Keeps a focused control clear of the sticky header (WCAG 2.4.11). Header.jsx
+   measures --header-h; the fallback covers the static institution pages, which
+   have the same header and no script. */
+html {
+  scroll-padding-top: calc(var(--header-h, 150px) + 8px);
+}
 .site-header {
   border-bottom: 1px solid var(--border);
   background: linear-gradient(180deg, var(--bg-2), var(--bg));
@@ -299,12 +322,12 @@ code {
 }
 .brand-mark {
   color: var(--accent);
-  font-size: 24px;
+  font-size: var(--fs-lead);
   line-height: 1.3;
 }
 .brand-title {
-  font-family: var(--mono);
-  font-size: 19px;
+  font-family: var(--sans);
+  font-size: var(--fs-lead);
   font-weight: 600;
   letter-spacing: -0.01em;
   margin: 0;
@@ -312,7 +335,7 @@ code {
 .brand-sub {
   margin: 2px 0 0;
   color: var(--text-dim);
-  font-size: 15px;
+  font-size: var(--fs-body);
   max-width: 52ch;
 }
 .nav {
@@ -326,10 +349,10 @@ code {
   background: transparent;
   border: 1px solid transparent;
   color: var(--text-dim);
-  font-size: 15px;
+  font-size: var(--fs-body);
   padding: 6px 12px;
   border-radius: var(--radius);
-  font-family: var(--mono);
+  font-family: var(--sans);
 }
 .nav-link:hover {
   color: var(--text);
@@ -355,7 +378,7 @@ code {
   align-items: center;
   gap: 7px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-small);
   color: var(--text-faint);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -390,26 +413,30 @@ code {
   margin-bottom: 16px;
 }
 .scope-label {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   color: var(--accent);
   flex-shrink: 0;
   padding-top: 1px;
 }
 .scope-note p {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--text-dim);
+  max-width: var(--measure);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
 }
 .scope-note .scope-coverage {
+  max-width: none;
+  color: var(--text-dim);
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
   margin-top: 6px;
-  font-size: 14px;
+  font-size: var(--fs-small);
 }
 .scope-coverage strong {
   color: var(--text);
@@ -430,7 +457,8 @@ code {
   flex: 1 1 260px;
   min-width: 0;
   padding: 10px 12px;
-  border: 1px solid var(--border);
+  /* 1.4.11: --text-faint is 4.8:1 on --panel, 5.2:1 on --bg (was 1.3:1) */
+  border: 1px solid var(--text-faint);
   border-radius: var(--radius);
   background: var(--panel);
   color: var(--text);
@@ -450,8 +478,8 @@ code {
   border-radius: var(--radius);
   background: var(--panel);
   color: var(--text-dim);
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
 }
 .search-action:hover,
 .search-action[aria-pressed='true'] {
@@ -461,7 +489,7 @@ code {
 .search-help {
   margin: 6px 0 0;
   color: var(--text-faint);
-  font-size: 13px;
+  font-size: var(--fs-small);
 }
 .search-tags {
   display: flex;
@@ -472,7 +500,7 @@ code {
 }
 .nc-search-reason {
   color: var(--text-dim);
-  font-size: 13px;
+  font-size: var(--fs-small);
   line-height: 1.5;
 }
 .controls {
@@ -483,8 +511,12 @@ code {
   flex-wrap: wrap;
   margin-bottom: 18px;
 }
+/* Wraps only when a row cannot fit: with user text spacing (WCAG 1.4.12) the
+   region row needed 701px at a 721px viewport and pushed the page sideways. */
 .type-filter {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -495,8 +527,8 @@ code {
   border: none;
   border-right: 1px solid var(--border);
   color: var(--text-dim);
-  font-family: var(--mono);
-  font-size: 14.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
   padding: 7px 14px;
   display: inline-flex;
   align-items: center;
@@ -514,7 +546,7 @@ code {
   background: var(--accent);
 }
 .filter-count {
-  font-size: 12.5px;
+  font-size: var(--fs-caption);
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
 }
@@ -522,8 +554,8 @@ code {
   opacity: 0.85;
 }
 .controls-hint {
-  font-family: var(--mono);
-  font-size: 14px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
   color: var(--text-faint);
 }
 /* Multiple pill groups (type / region / confidence / AUM), wrapping row */
@@ -537,17 +569,20 @@ code {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
+  max-width: 100%;
 }
 .filter-group-label {
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   color: var(--text-faint);
 }
 .filter-group .filter-pill {
   padding: 6px 11px;
-  font-size: 13.5px;
+  font-size: var(--fs-small);
 }
 /* Date-stamp legend — sits parallel to the filter groups */
 .date-legend .legend-body {
@@ -560,10 +595,9 @@ code {
   padding: 7px 12px;
 }
 .legend-item {
-  font-family: var(--mono);
-  font-size: 12.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   white-space: nowrap;
-  cursor: help;
 }
 .legend-news {
   color: var(--accent, #e6b450);
@@ -596,13 +630,13 @@ code {
 }
 .nc-strip-count {
   font-family: var(--mono);
-  font-size: 14.5px;
+  font-size: var(--fs-small);
   color: var(--text-faint);
   font-variant-numeric: tabular-nums;
 }
 .nc-strip-note {
-  font-family: var(--mono);
-  font-size: 13px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
   color: var(--text-faint);
 }
 .nc-strip-cards {
@@ -618,16 +652,15 @@ code {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 8px 11px;
-  cursor: help;
 }
 .nc-chip-name {
-  font-size: 14.5px;
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--text);
 }
 .nc-chip-meta {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   color: var(--text-dim);
 }
 .nc-chip .nc-outcome {
@@ -638,14 +671,14 @@ code {
 /* Appendix — assessed, not classified (Methodology page) */
 .nc-table .nc-reason {
   max-width: 420px;
-  font-size: 13.5px;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--text-dim);
   white-space: normal;
 }
 .nc-outcome {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   white-space: nowrap;
   padding: 2px 7px;
   border: 1px solid var(--border-bright);
@@ -660,10 +693,9 @@ code {
 /* Non-USD AUM: verbatim disclosure is ground truth; ≈USD companion is dim */
 .aum-approx {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: var(--fs-caption);
   color: var(--text-faint);
   white-space: nowrap;
-  cursor: help;
 }
 
 /* Evidence-confidence dot: green high / amber med / gray low */
@@ -729,7 +761,6 @@ code {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  cursor: help;
   outline: none;
 }
 /* .phase-head is focusable, so it needs its own visible indicator — the tooltip
@@ -758,7 +789,7 @@ code {
   border-radius: 5px;
   padding: 9px 11px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--text-dim);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
@@ -775,29 +806,36 @@ code {
   opacity: 1;
   transform: translateY(0);
 }
+/* Escape dismisses it (WCAG 1.4.13); declared after the rule above so it wins */
+.phase-head[data-dismissed]:hover .phase-tooltip,
+.phase-head[data-dismissed]:focus-visible .phase-tooltip,
+.phase-head[data-dismissed]:focus .phase-tooltip {
+  opacity: 0;
+  transform: translateY(-3px);
+}
 .phase-index {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-small);
   color: var(--text-faint);
 }
 .phase-title {
-  font-family: var(--mono);
-  font-size: 15.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   margin: 0;
   color: var(--col-accent);
 }
 .phase-count {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 14.5px;
+  font-size: var(--fs-small);
   color: var(--text-faint);
   font-variant-numeric: tabular-nums;
 }
 .phase-def {
-  font-size: 14px;
+  font-size: var(--fs-small);
   color: var(--text-faint);
   margin: 8px 0 12px;
   line-height: 1.4;
@@ -814,8 +852,8 @@ code {
   background: transparent;
   border: 1px solid var(--border);
   border-radius: 4px;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   color: var(--text-faint);
   letter-spacing: 0.04em;
 }
@@ -861,16 +899,16 @@ code {
   border: 1px solid var(--border);
   border-radius: 4px;
   color: var(--col-accent, var(--accent));
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
 }
 .phase-expand:hover {
   background: var(--panel-hover);
   border-color: var(--col-accent, var(--accent));
 }
 .col-empty {
-  font-family: var(--mono);
-  font-size: 14px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
   color: var(--text-faint);
   margin: 4px 0;
 }
@@ -918,7 +956,7 @@ code {
   border: 1px solid var(--border);
   color: var(--card-accent, var(--text-dim));
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-small);
   font-weight: 600;
 }
 .card-body {
@@ -932,14 +970,14 @@ code {
   right: 9px;
   bottom: 7px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: var(--fs-caption);
   color: var(--text-faint);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
   pointer-events: none;
 }
 .card-name {
-  font-size: 15.5px;
+  font-size: var(--fs-body);
   font-weight: 600;
   color: var(--text);
   line-height: 1.25;
@@ -948,14 +986,16 @@ code {
   display: flex;
   gap: 5px;
   align-items: center;
-  font-family: var(--mono);
-  font-size: 12.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   color: var(--text-dim);
 }
 .card-dot {
   color: var(--text-faint);
 }
 .card-aum {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
 
@@ -976,16 +1016,17 @@ code {
 }
 .embedded-note p {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 1.5;
   color: var(--text-dim);
   font-style: italic;
 }
 .embedded-tag {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   color: var(--stage-embedded);
   opacity: 0.75;
 }
@@ -994,8 +1035,8 @@ code {
 .badge {
   display: inline-flex;
   align-items: center;
-  font-family: var(--mono);
-  font-size: 12.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1008,7 +1049,7 @@ code {
   white-space: nowrap;
 }
 .badge[data-size='lg'] {
-  font-size: 14.5px;
+  font-size: var(--fs-small);
   padding: 4px 11px;
 }
 .badge[data-stage='exploring'] {
@@ -1030,10 +1071,10 @@ code {
   margin-top: 8px;
 }
 .section-title {
-  font-family: var(--mono);
-  font-size: 14.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.05em;
   color: var(--text-dim);
   margin: 0 0 10px;
   font-weight: 600;
@@ -1047,7 +1088,7 @@ code {
 .inst-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 15.5px;
+  font-size: var(--fs-body);
 }
 .inst-table th,
 .inst-table td {
@@ -1060,8 +1101,8 @@ code {
   position: sticky;
   top: 0;
   background: var(--panel-2);
-  font-family: var(--mono);
-  font-size: 12.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-dim);
@@ -1085,7 +1126,7 @@ code {
   gap: 6px;
 }
 .th-arrow {
-  font-size: 9.5px;
+  font-size: var(--fs-caption);
   color: var(--text-faint);
 }
 .th-arrow[data-active='true'] {
@@ -1116,7 +1157,7 @@ code {
 .td-signal {
   color: var(--text-dim);
   max-width: 42ch;
-  font-size: 15px;
+  font-size: var(--fs-body);
 }
 .td-empty {
   color: var(--text-faint);
@@ -1155,7 +1196,7 @@ code {
   width: 28px;
   height: 28px;
   border-radius: 5px;
-  font-size: 14.5px;
+  font-size: var(--fs-small);
 }
 .modal-close:hover {
   color: var(--text);
@@ -1172,7 +1213,7 @@ code {
   flex-wrap: wrap;
 }
 .modal-name {
-  font-size: 23px;
+  font-size: var(--fs-title);
   margin: 0;
   letter-spacing: -0.01em;
 }
@@ -1181,18 +1222,24 @@ code {
    spanning the panel; margins kept tight so the head barely grows. */
 .modal-intro {
   margin: 4px 0 0;
-  max-width: 60ch;
-  font-size: 16px;
+  max-width: var(--measure);
+  font-size: var(--fs-body);
   line-height: 1.45;
-  color: var(--text-dim);
+  color: var(--text);
+}
+/* The page link in the meta line is a 24px target (WCAG 2.5.8), not 22px. */
+.modal-tags a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 .modal-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 3px 7px;
   align-items: center;
-  font-family: var(--mono);
-  font-size: 14.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
   color: var(--text-dim);
   margin-top: 6px;
 }
@@ -1204,11 +1251,11 @@ code {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--mono);
-  font-size: 13px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
   margin: 0 0 10px;
   font-weight: 600;
 }
@@ -1218,15 +1265,16 @@ code {
 }
 .modal-rationale {
   margin: 0;
+  max-width: var(--measure);
   color: var(--text);
-  font-size: 16px;
+  font-size: var(--fs-body);
   line-height: 1.6;
 }
 /* Derived ~50-word executive summary — leads the modal, reads as a deck line */
 .modal-summary {
   margin: 0;
   color: var(--text);
-  font-size: 16.5px;
+  font-size: var(--fs-body);
   line-height: 1.6;
   border-left: 2px solid var(--accent);
   padding-left: 12px;
@@ -1243,19 +1291,21 @@ code {
   border-radius: 5px;
 }
 .footnote-label {
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   color: var(--text-faint);
   flex-shrink: 0;
   padding-top: 1px;
 }
 .modal-footnote p {
   margin: 0;
-  font-size: 14.5px;
+  max-width: var(--measure);
+  font-size: var(--fs-small);
   line-height: 1.5;
-  color: var(--text-dim);
+  color: var(--text);
 }
 
 .use-cases {
@@ -1267,8 +1317,8 @@ code {
   gap: 7px;
 }
 .use-cases li {
-  font-family: var(--mono);
-  font-size: 14px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
   color: var(--text-dim);
   background: var(--panel-2);
   border: 1px solid var(--border);
@@ -1297,7 +1347,19 @@ code {
   padding-top: 2px;
 }
 .tl-when .tl-badge {
-  margin-left: 0;
+  /* "latest signal": a 12px accent eyebrow, not a 9.5px pill */
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
 }
 .tl-rail {
   position: relative;
@@ -1344,7 +1406,7 @@ code {
 }
 .tl-date {
   font-family: var(--mono);
-  font-size: 13.5px;
+  font-size: var(--fs-small);
   line-height: 1.4;
   color: var(--accent);
   letter-spacing: 0.03em;
@@ -1352,7 +1414,7 @@ code {
 }
 .tl-title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--fs-body);
   font-weight: 600;
   line-height: 1.4;
   color: var(--text);
@@ -1361,9 +1423,10 @@ code {
 .tl-points {
   margin: 2px 0 4px;
   padding-left: 18px;
-  font-size: 15.5px;
-  color: var(--text-dim);
-  line-height: 1.55;
+  max-width: var(--measure);
+  font-size: var(--fs-body);
+  color: var(--text);
+  line-height: var(--lh-body);
   overflow-wrap: anywhere;
 }
 .tl-points li + li {
@@ -1373,12 +1436,15 @@ code {
   color: var(--accent);
 }
 .tl-full {
-  font-size: 13px;
+  font-size: var(--fs-small);
   line-height: 1.55;
   color: var(--text-dim);
 }
 .tl-full summary {
   width: fit-content;
+  /* 2px each side lifts the 22px line to 26px: WCAG 2.5.8 asks for 24px targets,
+     and the disclosures stack close together down the timeline. */
+  padding-block: 2px;
   cursor: pointer;
   color: var(--text-dim);
 }
@@ -1390,8 +1456,8 @@ code {
   overflow-wrap: anywhere;
 }
 .tl-source {
-  font-family: var(--mono);
-  font-size: 13px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
   color: var(--text-dim);
   align-self: flex-start;
 }
@@ -1403,7 +1469,7 @@ code {
    the link's visible weight. It stays faint on hover on purpose: the name
    lights up, the qualifier does not. */
 .tl-medium {
-  font-size: 11px;
+  font-size: var(--fs-caption);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   /* --text-dim, not --text-faint: on the latest entry's amber tint faint fell to
@@ -1430,19 +1496,19 @@ code {
   align-items: flex-start;
   padding: 60px 0;
   color: var(--text-dim);
-  font-family: var(--mono);
-  font-size: 15.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
 }
 .state-msg strong {
   color: var(--text);
   font-family: var(--sans);
-  font-size: 18px;
+  font-size: var(--fs-lead);
 }
 .state-detail {
-  font-size: 15px;
+  font-size: var(--fs-body);
 }
 .state-hint {
-  font-size: 14px;
+  font-size: var(--fs-small);
   color: var(--text-faint);
 }
 .state-error strong {
@@ -1466,21 +1532,21 @@ code {
 
 /* ---------------- Prose / Methodology ---------------- */
 .prose {
-  max-width: 680px;
+  max-width: min(680px, var(--measure));
   margin: 12px auto 0;
-  font-size: 18px;
+  font-size: var(--fs-lead);
   line-height: 1.7;
-  color: var(--text-dim);
+  color: var(--text);
 }
 .prose-h1 {
-  font-family: var(--mono);
-  font-size: 26.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-title);
   color: var(--text);
   letter-spacing: -0.01em;
   margin: 0 0 12px;
 }
 .prose-lede {
-  font-size: 20px;
+  font-size: var(--fs-lead);
   color: var(--text);
   line-height: 1.6;
   margin: 0 0 28px;
@@ -1489,10 +1555,11 @@ code {
   margin-bottom: 28px;
 }
 .prose-h2 {
-  font-family: var(--mono);
-  font-size: 14.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   color: var(--accent);
   margin: 0 0 10px;
 }
@@ -1520,11 +1587,11 @@ code {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 14px 16px;
-  font-size: 17px;
+  font-size: var(--fs-body);
 }
 .prose-placeholder {
-  font-family: var(--mono);
-  font-size: 15.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   color: var(--text-faint);
   border: 1px dashed var(--border-bright);
   border-radius: var(--radius);
@@ -1544,8 +1611,8 @@ code {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-family: var(--mono);
-  font-size: 15.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
   font-weight: 600;
   color: var(--row-c, var(--text));
 }
@@ -1563,7 +1630,7 @@ code {
 }
 .stage-def-row dd {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--fs-body);
 }
 .stage-swatch {
   width: 10px;
@@ -1581,8 +1648,8 @@ code {
   gap: 8px;
   flex-wrap: wrap;
   align-items: center;
-  font-family: var(--mono);
-  font-size: 14px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
   color: var(--text-dim);
   max-width: var(--maxw);
   margin: 0 auto;
@@ -1591,6 +1658,11 @@ code {
 .footer-name {
   color: var(--text);
 }
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px; /* WCAG 2.5.8 target size */
+}
 .footer-sep {
   color: var(--text-faint);
 }
@@ -1598,10 +1670,15 @@ code {
   color: var(--text-faint);
 }
 /* The contact address is written with a deliberate "[at]" and is not a link. */
+/* An inline-block moves to the next line whole, so the address is never split at
+   its hyphens while it fits; only when it is wider than its container (320px with
+   user text spacing, WCAG 1.4.12) does it break, instead of pushing the page sideways. */
 .contact-address {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: var(--mono);
   color: var(--text);
-  white-space: nowrap;
 }
 
 /* ---------------- Responsive ---------------- */
@@ -1664,7 +1741,7 @@ code {
   right: auto;
   bottom: auto;
   white-space: nowrap;
-  font-size: 11.5px;
+  font-size: var(--fs-caption);
 }
 /* Date stamps: ⚡ last pipeline-reported news (yellow, the live signal) ·
    ✓ human review (grey, the stable audit fact). Legend sits in the controls. */
@@ -1706,7 +1783,7 @@ code {
   background: var(--accent);
   color: #0a0b0d;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-small);
   font-weight: 600;
   border-radius: var(--radius);
   text-decoration: none;
@@ -1813,7 +1890,7 @@ th[data-align='right'] .th-btn {
 }
 @media (max-width: 400px) {
   .brand-title {
-    font-size: 20px;
+    font-size: var(--fs-lead);
   }
 }
 
@@ -1956,7 +2033,7 @@ li a,
   border-left: 2px solid var(--accent);
   border-radius: var(--radius);
   padding: 10px 12px 10px 13px;
-  font-size: 14px;
+  font-size: var(--fs-small);
   line-height: 1.45;
   color: var(--text);
 }
@@ -1973,8 +2050,9 @@ li a,
 }
 .why-bullets li {
   position: relative;
+  max-width: var(--measure);
   padding-left: 18px;
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 1.55;
   color: var(--text);
 }
@@ -1984,11 +2062,12 @@ li a,
 }
 .why-bullets li strong {
   margin-bottom: 2px;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   line-height: 1.4;
   letter-spacing: 0.045em;
   text-transform: uppercase;
+  font-weight: 600;
   color: var(--accent);
 }
 .why-bullets li::before {
@@ -2007,10 +2086,11 @@ li a,
 }
 .why-full > summary {
   cursor: pointer;
-  font-family: var(--mono);
-  font-size: 12.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  font-weight: 600;
   color: var(--text-dim);
   list-style: none;
   display: inline-flex;
@@ -2056,7 +2136,7 @@ li a,
   text-decoration-color: var(--accent);
 }
 .firm-link-mark {
-  font-size: 0.78em;
+  font-size: max(0.78em, var(--fs-caption));
   margin-left: 3px;
   color: var(--accent);
 }
@@ -2070,7 +2150,7 @@ li a,
   border-radius: 50%;
   color: var(--text-faint);
   font-family: var(--mono);
-  font-size: 0.62em;
+  font-size: max(0.62em, var(--fs-caption));
   line-height: 1;
   text-decoration: none;
   vertical-align: 0.2em;
@@ -2147,7 +2227,7 @@ li a,
   border-radius: 5px;
   cursor: pointer;
   color: var(--text-dim);
-  font-size: 17px;
+  font-size: var(--fs-body);
   line-height: 1;
   border: 1px solid transparent;
 }
@@ -2191,15 +2271,16 @@ li a,
   border-bottom: 1px solid var(--border);
 }
 .strip-title {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  font-weight: 600;
   color: var(--text);
 }
 .strip-sub {
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   letter-spacing: 0.04em;
   color: var(--text-faint);
 }
@@ -2251,26 +2332,6 @@ li a,
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-/* HUD ticks — two corners only; four reads as a frame and fights the border. */
-.sp-corner {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--stage);
-  opacity: 0.55;
-}
-.sp-tl {
-  top: 3px;
-  left: 3px;
-  border-right: 0;
-  border-bottom: 0;
-}
-.sp-br {
-  bottom: 3px;
-  right: 3px;
-  border-left: 0;
-  border-top: 0;
-}
 
 .sp-top {
   display: flex;
@@ -2278,71 +2339,30 @@ li a,
   gap: 6px;
   min-width: 0;
 }
-.sp-idx {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  color: var(--text-faint);
-  letter-spacing: 0.06em;
-}
+
 .sp-name {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 0.11em;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  font-weight: 600;
   color: var(--stage);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.sp-readout {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-}
+
 .sp-n {
   font-family: var(--mono);
-  font-size: 30px;
+  font-size: var(--fs-title);
   font-weight: 700;
   line-height: 1;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
-.sp-share {
-  font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--text-dim);
-  font-variant-numeric: tabular-nums;
-}
+
 .stage-panel[data-empty='true'] .sp-n {
   color: var(--text-faint);
-}
-
-.sp-meter {
-  display: block;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--panel-hover);
-  overflow: hidden;
-}
-.sp-meter-fill {
-  display: block;
-  height: 100%;
-  background: var(--stage);
-  border-radius: 2px;
-}
-.sp-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.05em;
-  color: var(--text-faint);
-  text-transform: uppercase;
-}
-.sp-foot b {
-  color: var(--text-dim);
-  font-weight: 400;
 }
 
 /* ---- region raster ---- */
@@ -2384,8 +2404,8 @@ li a,
   padding: 2px 6px;
   border: 1px solid transparent;
   border-radius: 4px;
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
   color: var(--text-dim);
   white-space: nowrap;
 }
@@ -2430,18 +2450,6 @@ li a,
   }
 }
 
-/* Keep the full evidence-confidence label readable in narrow stage panels. */
-.sp-foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 4px;
-}
-.sp-foot > span {
-  display: block;
-  white-space: normal;
-  min-width: 0;
-}
-
 /* .main is a flex item, so its default min-width:auto meant it could not shrink
    below the widest thing inside it — the institutions table. That defeated
    .table-wrap's own overflow-x and pushed the whole document wide at small
@@ -2484,16 +2492,17 @@ li a,
 .region-pill {
   gap: 7px;
 }
+/* --region-ink (REGION_INK) is the text colour that clears 4.5:1 on that fill. */
 .region-pill[data-active='true'] {
-  color: var(--bg);
+  color: var(--region-ink, var(--bg));
   background: var(--region);
 }
 .region-pill[data-active='true'] .rp-swatch {
-  background: var(--bg);
+  background: var(--region-ink, var(--bg));
   opacity: 0.55;
 }
 .region-pill[data-active='true'] .filter-count {
-  color: var(--bg);
+  color: var(--region-ink, var(--bg));
 }
 
 .map-key[aria-pressed='true'] {
@@ -2507,7 +2516,7 @@ li a,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 9px;
+  font-size: var(--fs-caption);
   background: transparent !important;
   color: var(--text-faint);
 }
@@ -2537,10 +2546,11 @@ li a,
   padding: 1px 6px;
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: 999px;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.09em;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  font-weight: 600;
   color: var(--accent);
   white-space: nowrap;
 }
@@ -2582,18 +2592,14 @@ li a,
   align-items: baseline;
   gap: 3px 8px;
 }
-/* Filled where .tl-badge is outlined, so the two pills read as different
-   things at a glance: outlined = position in time, filled = kind of disclosure.
-   Amber on the 16% tint is ~6.2:1 (WCAG 1.4.3 needs 4.5:1 at this size). */
 .tl-kind {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
+  /* highlight marker (tool / metric / capital): a 12px accent eyebrow above
+     the event title; the word carries the meaning, the box carries the weight */
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent);
   white-space: nowrap;
@@ -2601,7 +2607,7 @@ li a,
 
 /* Footnote under a prose table (Releases page) */
 .agree-note {
-  font-size: 0.82rem;
+  font-size: var(--fs-small);
   color: var(--text-faint);
 }
 
@@ -2626,9 +2632,10 @@ li a,
 }
 
 .modal-note {
-  font-size: 13px;
+  max-width: var(--measure);
+  font-size: var(--fs-small);
   line-height: 1.6;
-  color: var(--text-faint);
+  color: var(--text-dim);
   margin: 0 0 12px;
 }
 .job-list {
@@ -2660,7 +2667,7 @@ li a,
   gap: 6px;
   align-items: flex-start;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: var(--fs-small);
   color: var(--accent);
 }
 .job-body {
@@ -2668,11 +2675,11 @@ li a,
   min-width: 0;
 }
 .job-title {
-  font-size: 15px;
+  font-size: var(--fs-body);
   color: var(--text);
 }
 .job-wording {
-  font-size: 14.5px;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--text-dim);
 }
@@ -2725,7 +2732,7 @@ li a,
 .release-table .release-notes {
   min-width: 34ch;
   max-width: 64ch;
-  font-size: 14.5px;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--text-dim);
 }
@@ -2746,7 +2753,7 @@ li a,
   margin: 0 auto;
   padding: 40px 24px;
   color: var(--text-dim);
-  font-size: 15px;
+  font-size: var(--fs-body);
 }
 .static-shell h1,
 .static-shell h2,
@@ -2756,4 +2763,464 @@ li a,
 }
 .static-shell a {
   color: var(--accent);
+}
+
+/* ==========================================================================
+   Readability pass — Dec 2026. Colours are unchanged; type, measure and
+   structure only. Seven size tokens and a 12px floor are declared in :root.
+   ========================================================================== */
+
+/* Drill-down: use cases sit on one compact row of tags beside their label. */
+.use-cases-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.use-cases-section .modal-label {
+  margin: 0;
+}
+.use-cases-section .use-cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.use-cases-section .use-cases li {
+  padding: 3px 9px;
+  border-left: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel-2);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-dim);
+}
+
+/* Drill-down: the timeline opens on the newest three events; the rest sit
+   behind one "Show all" disclosure, indented under the rail's content column. */
+.tl-more {
+  list-style: none;
+}
+.tl-more > details > summary {
+  cursor: pointer;
+  width: fit-content;
+  margin: 4px 0 14px 127px;
+  padding: 3px 2px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.tl-more > details > summary:hover {
+  color: var(--accent);
+}
+.tl-more > details > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.tl-older {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tl-older .tl-item:first-child .tl-rail::before {
+  top: 0;
+}
+@media (max-width: 640px) {
+  .tl-more > details > summary {
+    margin-left: 23px;
+  }
+}
+
+/* Drill-down density: the evidence label runs in with its sentence instead of
+   standing on a line of its own, and sections sit a little closer. */
+.why-bullets li strong,
+.why-bullets li > span {
+  display: inline;
+}
+.why-bullets li strong {
+  margin: 0 8px 0 0;
+}
+.modal-section {
+  padding: 14px 0;
+}
+.tl-content {
+  padding-bottom: 14px;
+}
+
+/* Glosses: a short plain explanation beside a label (HANDOFF 13.5 item 4).
+   Sentence case and --text-dim, so the label stays the label. */
+.filter-group-gloss {
+  margin-left: 8px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-dim);
+}
+
+.sp-gloss {
+  display: block;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-dim);
+  /* Two lines reserved, so a gloss that wraps never pushes its count below the
+     neighbouring cards' counts. */
+  min-height: calc(2em * var(--lh-caption));
+}
+
+/* ==========================================================================
+   Design pass — 11 Dec 2026. Three things the readability pass left undone:
+   reading text was still grey, small sizes were still small (more so on
+   phones), and nothing moved. Surfaces, accent and stage colours are unchanged.
+   ========================================================================== */
+
+/* 1. Brightness carries hierarchy, so anything a person READS is --text.
+      Grey (--text-dim) is for metadata; --text-faint only for captions. */
+.use-cases li,
+.use-cases-section .use-cases li,
+.td-signal,
+.embedded-note p,
+.release-table .release-notes,
+.nc-table .nc-reason,
+.nc-search-reason,
+.mobile-findings > p,
+.finding-definition,
+.job-wording,
+.modal-note,
+.modal-tags,
+.phase-tooltip,
+.tl-full,
+.state-msg,
+.static-shell,
+.scope-note .scope-coverage {
+  color: var(--text);
+}
+.phase-def,
+.phase-count,
+.stamp,
+.controls-hint,
+.search-help,
+.nc-strip-note,
+.nc-strip-count,
+.card-reviewed,
+.footnote-label,
+.filter-group-label,
+.strip-sub,
+.agree-note,
+.state-hint,
+.footer-muted {
+  color: var(--text-dim);
+}
+
+/* 2. Cards: the dates move under the name and meta instead of sitting in a
+      right-hand column. At four columns a card is ~250px wide, and the date
+      column left the name ~100px, so names and meta wrapped into tall blocks
+      and long ones pushed the card out of its column. */
+.inst-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 11px;
+  row-gap: 3px;
+  align-items: start;
+  align-content: center;
+  min-width: 0;
+  padding: 11px 12px;
+}
+.card-mark {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+.card-body {
+  grid-column: 2;
+  min-width: 0;
+}
+.card-meta {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.card-dates {
+  grid-column: 2;
+  margin-left: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 2px 12px;
+  text-align: left;
+}
+
+/* Header: one quiet line of dates instead of a shouting mono row, so the
+   sticky bar takes less of a laptop screen. */
+.header-top {
+  padding: 12px 24px 6px;
+}
+/* Centre the nav against the brand only while the header is one row: at 720px
+   and below, and in the mobile view, it is a column, where `center` would
+   centre everything horizontally. */
+@media (min-width: 721px) {
+  .app:not([data-dashboard-view='mobile']) .header-top {
+    align-items: center;
+  }
+}
+.brand-sub {
+  font-size: var(--fs-small);
+  max-width: none;
+}
+.header-stamps {
+  padding: 0 24px 9px;
+  gap: 4px 20px;
+}
+.stamp {
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.stamp-val {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The longer "Key evidence · …" labels must wrap on a narrow phone (1.4.10), and
+   the date column has to grow with the type: ten mono digits at --fs-small no
+   longer fit the old fixed 92px. */
+.tl-kind {
+  white-space: normal;
+}
+@media (min-width: 641px) {
+  .tl-item {
+    grid-template-columns: calc(var(--fs-small) * 6.9) 9px minmax(0, 1fr);
+  }
+}
+
+/* Evidence strip above a timeline: one dot per dated event, oldest first.
+   Key evidence (highlights.json) is the larger amber dot. Decorative: the
+   sentence beside it carries the same count in words. */
+.tl-strip {
+  margin: 4px 0 16px;
+}
+.tl-strip-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-height: 16px;
+  margin-bottom: 8px;
+}
+.tl-strip-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+.tl-strip-dots i[data-key] {
+  width: 15px;
+  height: 15px;
+  background: var(--accent);
+}
+.tl-strip .modal-note {
+  margin: 0;
+}
+
+/* 1.4.12: a long unbreakable token ("OPERATIONAL/INTERNAL") in the lead-size
+   callout ran 6px past a 320px screen under WCAG text spacing. */
+.prose-callout,
+.prose p,
+.scope-note p {
+  overflow-wrap: break-word;
+}
+
+/* 1.4.3: the badge tint was mixed with whatever lay behind it, so on a hovered
+   row (--panel-hover) the Exploring badge fell to 4.18:1. Mixed with --bg it is
+   the same on every surface: 5.89:1 Exploring, 5.63:1 Piloting, 10.4:1 Scaling.
+   The Embedded badge stays outline-only (rule above wins on specificity). */
+.badge {
+  background: color-mix(in srgb, var(--badge-c, var(--text)) 14%, var(--bg));
+}
+
+/* 3. Phones: caption, small and lead step up once more (body stays 17px, the
+      size it already has on desktop), and tap targets get more air. */
+@media (max-width: 720px) {
+  :root {
+    --fs-caption: 14px;
+    --fs-small: 16px;
+    --fs-body: 17px;
+    --fs-lead: 21px;
+  }
+  .main {
+    padding: 18px 16px 44px;
+  }
+  .inst-card,
+  .mobile-institution {
+    padding: 14px;
+  }
+  .card-name,
+  .mobile-institution > span:first-child {
+    font-size: var(--fs-lead);
+  }
+  .modal-overlay {
+    padding: 12px 8px;
+  }
+  .modal {
+    padding: 22px 18px 26px;
+  }
+}
+
+/* 4. Motion: short, soft, and only for people who have not asked for less.
+      No fill mode on anything with a :hover transform, so hover still works
+      once the entrance has played. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    /* A fast start and a long, soft landing. */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .modal-overlay {
+    animation: fade-in 0.24s ease-out;
+  }
+  .modal {
+    animation: pop-in 0.38s var(--ease-out);
+  }
+  /* Cards arrive in a short cascade down each column. `backwards` holds the
+     starting frame only during the delay, so :hover still lifts the card. */
+  .inst-card,
+  .mobile-institution,
+  .finding-stage {
+    animation: rise-in 0.42s var(--ease-out) backwards;
+  }
+  .inst-card:nth-child(2),
+  .mobile-institution:nth-child(2),
+  .finding-stage:nth-child(2) {
+    animation-delay: 45ms;
+  }
+  .inst-card:nth-child(3),
+  .mobile-institution:nth-child(3),
+  .finding-stage:nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .inst-card:nth-child(4),
+  .mobile-institution:nth-child(4),
+  .finding-stage:nth-child(4) {
+    animation-delay: 135ms;
+  }
+  .inst-card:nth-child(5),
+  .mobile-institution:nth-child(5) {
+    animation-delay: 180ms;
+  }
+  .inst-card:nth-child(n + 6) {
+    animation-delay: 220ms;
+  }
+  /* The phone list holds every institution. Only the first screenful cascades;
+     the rest are simply there, so text below the fold is never caught
+     half-faded (axe read 13 badges mid-fade as a contrast failure). */
+  .mobile-institution:nth-child(n + 6) {
+    animation: none;
+  }
+  .exec-band,
+  .prose {
+    animation: rise-in 0.46s var(--ease-out);
+  }
+
+  /* --- View transitions (App.jsx) ---------------------------------------- */
+  /* The header keeps its place while the page beneath it changes. */
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-old(root) {
+    animation: 0.16s ease-in both fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 0.3s ease-out both fade-in;
+  }
+
+  /* Card ⇄ detail view. The dialog takes the name the card just held; while a
+     morph owns the dialog, its own entrance is off (see morph() in App.jsx). */
+  .modal {
+    view-transition-name: inst-detail;
+  }
+  html[data-morph] .modal,
+  html[data-morph] .modal-overlay {
+    animation: none;
+  }
+  ::view-transition-group(inst-detail) {
+    animation-duration: 0.42s;
+    animation-timing-function: var(--ease-out);
+    overflow: clip;
+    border-radius: 10px;
+  }
+  /* Natural size, pinned top-left: the box grows like a window opening on the
+     dialog, instead of stretching a picture of the card into one. */
+  ::view-transition-old(inst-detail),
+  ::view-transition-new(inst-detail) {
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: none;
+  }
+  ::view-transition-old(inst-detail) {
+    animation: 0.16s ease-out both fade-out;
+  }
+  ::view-transition-new(inst-detail) {
+    animation: 0.26s ease-out 0.06s both fade-in;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* 5. Stage glosses, reworded 11 Dec and longer than before.
+      Stage strip: the four panels share their row tracks (subgrid), so a
+      gloss that needs a third line moves every count down together. */
+.sp-gloss {
+  text-wrap: balance;
+}
+
+.stage-panel {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+
+/* 6. Phone findings (11 Dec evening QA): the stage buttons and "Browse
+      institutions" kept the browser's 13.3px button font, so the stage names
+      read smaller than their definitions. */
+.finding-stage,
+.browse-institutions {
+  font-size: var(--fs-body);
+}
+
+/* 7. Phones (11 Dec evening QA): off the dashboard the header stayed sticky and
+      wrapped to 316px at 320 wide (269px at 390), covering half the screen and
+      the top of the About map. Below 640px it scrolls away; Header.jsx then
+      publishes --header-h as 0, so no scroll padding is left behind. */
+@media (max-width: 639px) {
+  .site-header {
+    position: static;
+  }
 }

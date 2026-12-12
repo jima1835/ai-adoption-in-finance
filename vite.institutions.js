@@ -18,6 +18,7 @@ import {
   cleanHighlights,
   cleanPublishers,
   dateSortKey,
+  evidenceStripNote,
   highlightIn,
   jobPostingIn,
   langSegments,
@@ -28,6 +29,9 @@ import {
 import { indexTimelineSummaries, timelineSummary } from './src/timeline.js'
 import { dashboardPath, institutionPath, institutionSlug } from './src/slug.js'
 
+// Events shown before the timeline's single "Show all" disclosure; keep equal
+// to TIMELINE_PREVIEW in src/components/DrillDown.jsx (page_parity checks it).
+const TIMELINE_PREVIEW = 3
 const SITE = 'https://ai-adoption-in-finance.org'
 const DOI = 'https://doi.org/10.5281/zenodo.22247885'
 const REPO = 'https://github.com/jima1835/ai-adoption-in-finance'
@@ -37,6 +41,7 @@ const TYPE_NOUN = {
   endowment: 'endowment',
   'asset-manager': 'asset manager',
   'hedge-fund': 'hedge fund',
+  'proprietary-trading': 'proprietary trading firm',
 }
 export const esc = (s) =>
   String(s ?? '')
@@ -150,18 +155,18 @@ export function aliasesOf(row) {
 // the prose on the index and 404 pages, and the closing "About" block.
 const PAGE_CSS = `
 .page-main{max-width:780px;margin:0 auto;padding:20px 20px 48px}
-.page-crumbs{font-family:var(--mono);font-size:13px;color:var(--text-faint);margin:4px 0 16px}
+.page-crumbs{font-family:var(--mono);font-size:var(--fs-small);color:var(--text-faint);margin:4px 0 16px}
 .page-crumbs a{color:var(--text-dim)}
 .brand-title a{color:inherit;text-decoration:none}
 .page-panel{box-shadow:none}
-.page-lede{color:var(--text-dim);font-size:15px;line-height:1.55;margin:14px 0 0}
+.page-lede{max-width:var(--measure);color:var(--text);font-size:var(--fs-body);line-height:1.55;margin:14px 0 0}
 .page-panel .aka{margin:4px 0 0}
-.page-prose h1{font-family:var(--mono);font-size:23px;letter-spacing:-.01em;margin:8px 0 12px}
-.page-prose h2{font-family:var(--mono);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin:28px 0 8px}
+.page-prose h1{font-family:var(--mono);font-size:var(--fs-title);letter-spacing:-.01em;margin:8px 0 12px}
+.page-prose h2{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin:28px 0 8px}
 .page-prose p,.page-prose li{color:var(--text-dim)}
 .page-prose a,.page-about a,.page-lede a{text-decoration:underline}
-.page-about{max-width:780px;margin:0 auto;padding:0 20px 24px;font-size:14px;color:var(--text-dim)}
-.page-about h2{font-family:var(--mono);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.page-about{max-width:780px;margin:0 auto;padding:0 20px 24px;font-size:var(--fs-small);color:var(--text-dim)}
+.page-about h2{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
 `.trim()
 
 const NAV = [
@@ -353,7 +358,7 @@ export function institutionPage(row, p) {
   ]
 
   const useCases = row.use_cases?.length
-    ? `<section class="modal-section">
+    ? `<section class="modal-section use-cases-section">
 <h2 class="modal-label">Use cases</h2>
 <ul class="use-cases">
 ${row.use_cases.map((u) => `<li>${L(u)}</li>`).join('\n')}
@@ -361,35 +366,40 @@ ${row.use_cases.map((u) => `<li>${L(u)}</li>`).join('\n')}
 </section>`
     : ''
 
-  const items = events
-    .map((e, i) => {
-      const hl = highlights[i]
-      const d = timelineSummary(p.eventSummaries ?? new Map(), row.name, e)
-      const href = safeHref(e.source_url)
-      return [
-        `<li class="tl-item"${isLatest(e) ? ' data-latest="true"' : ''}${hl ? ` data-highlight="${esc(hl.kind)}"` : ''} data-summarized="${d.summarized}">`,
-        `<span class="tl-when"><span class="tl-date">${esc(e.date)}</span>${isLatest(e) ? latestBadge : ''}</span>`,
-        '<span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>',
-        '<div class="tl-content">',
-        hl
-          ? `<span class="tl-tags"><span class="tl-kind">${esc(HIGHLIGHT_LABELS[hl.kind] || hl.kind)}</span></span>`
-          : '',
-        `<h3 class="tl-title">${L(d.title)}</h3>`,
-        `<ul class="tl-points">${d.bullets.map((b) => `<li>${L(b)}</li>`).join('')}</ul>`,
-        href ? sourceLink(href, e.date, p) : '',
-        d.summarized
-          ? `<details class="tl-full"><summary>Full source note</summary><p>${L(e.event)}</p></details>`
-          : '',
-        '</div>',
-        '</li>',
-      ]
-        .filter(Boolean)
-        .join('\n')
-    })
+  const renderItem = (e, i) => {
+    const hl = highlights[i]
+    const d = timelineSummary(p.eventSummaries ?? new Map(), row.name, e)
+    const href = safeHref(e.source_url)
+    return [
+      `<li class="tl-item"${isLatest(e) ? ' data-latest="true"' : ''}${hl ? ` data-highlight="${esc(hl.kind)}"` : ''} data-summarized="${d.summarized}">`,
+      `<span class="tl-when"><span class="tl-date">${esc(e.date)}</span>${isLatest(e) ? latestBadge : ''}</span>`,
+      '<span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>',
+      '<div class="tl-content">',
+      hl
+        ? `<span class="tl-tags"><span class="tl-kind">${esc(HIGHLIGHT_LABELS[hl.kind] || hl.kind)}</span></span>`
+        : '',
+      `<h3 class="tl-title">${L(d.title)}</h3>`,
+      href ? sourceLink(href, e.date, p) : '',
+      `<details class="tl-full"><summary>${d.summarized ? 'Summary and full source note' : 'Summary'}</summary><ul class="tl-points">${d.bullets.map((b) => `<li>${L(b)}</li>`).join('')}</ul>${d.summarized ? `<p>${L(e.event)}</p>` : ''}</details>`,
+      '</div>',
+      '</li>',
+    ]
+      .filter(Boolean)
+      .join('\n')
+  }
+  // The dashboard's drill-down opens on the newest three and holds the rest
+  // behind one disclosure; the page carries the same list in the same markup.
+  const preview = events.slice(0, TIMELINE_PREVIEW).map(renderItem).join('\n')
+  const older = events
+    .slice(TIMELINE_PREVIEW)
+    .map((e, k) => renderItem(e, k + TIMELINE_PREVIEW))
     .join('\n')
+  const items = older
+    ? `${preview}\n<li class="tl-more"><details><summary>Show all ${events.length} events<span class="sr-only"> (${events.length - TIMELINE_PREVIEW} older)</span></summary><ol class="tl-older">\n${older}\n</ol></details></li>`
+    : preview
   const timeline = `<section class="modal-section">
 <h2 class="modal-label">Timeline <span class="modal-label-count">${events.length}</span></h2>
-${highlights.some(Boolean) ? '<p class="modal-note">Boxed entries disclose a named tool in production, hard numbers, or live capital.</p>\n' : ''}${events.length ? `<ol class="timeline">\n${items}\n</ol>` : '<p class="td-empty">No dated public events recorded yet.</p>'}
+${events.length ? `<div class="tl-strip"><span class="tl-strip-dots" aria-hidden="true">${events.map((_, i) => (highlights[events.length - 1 - i] ? '<i data-key="true"></i>' : '<i></i>')).join('')}</span><p class="modal-note">${esc(evidenceStripNote(highlights.filter(Boolean).length, events.length))}</p></div>\n` : ''}${events.length ? `<ol class="timeline">\n${items}\n</ol>` : '<p class="td-empty">No dated public events recorded yet.</p>'}
 </section>`
 
   const jobs = postings.length
@@ -475,7 +485,7 @@ export function institutionIndex(rows, built, css) {
     .join('\n')
   const path = '/institutions/'
   const title = 'AI adoption by institution | AI Adoption in Finance'
-  const description = `AI adoption at ${rows.length} named institutional investors (pension funds, sovereign wealth funds, endowments, asset managers and hedge funds), each on its own page with its stage and public sources.`
+  const description = `AI adoption at ${rows.length} named institutional investors (pension funds, sovereign wealth funds, endowments, asset managers, hedge funds and proprietary trading firms), each on its own page with its stage and public sources.`
   const body = `<div class="page-prose">
 <h1>AI adoption by institution</h1>
 <p>${rows.length} institutional investors, each with a page giving its stage of internal AI adoption, the confidence in the evidence, the date a human last reviewed it, and every dated public source behind it. Grouped by stage, furthest along first.</p>

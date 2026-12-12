@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6YziehKSPIeNyQap61ZYINOiVer3uW0as93xtbOzbNs='; style-src 'self' 'sha256-I9Gp4Oof1C68/HgXS+nUzG/ZAA8q2H5x4OefnxFRt+k='; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>KLP (Kommunal Landspensjonskasse) AI adoption: Piloting stage</title>
 <meta name="description" content="KLP (Kommunal Landspensjonskasse) AI adoption: piloting stage, low confidence. Oslo-based mutual life-insurance company providing occupational pensions for Norway&#39;s municipalities, county authorities and health enterprises; owned by its public-sector customers, with an in-house asset-management arm, KLP Kapitalforvaltning." />
@@ -17,20 +19,20 @@
 <meta property="og:description" content="KLP (Kommunal Landspensjonskasse) AI adoption: piloting stage, low confidence. Oslo-based mutual life-insurance company providing occupational pensions for Norway&#39;s municipalities, county authorities and health enterprises; owned by its public-sector customers, with an in-house asset-management arm, KLP Kapitalforvaltning." />
 <meta property="og:image" content="https://ai-adoption-in-finance.org/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="/assets/index-C4FZa8qC.css" />
+<link rel="stylesheet" href="/assets/index-CMTelGDq.css" />
 <style>.page-main{max-width:780px;margin:0 auto;padding:20px 20px 48px}
-.page-crumbs{font-family:var(--mono);font-size:13px;color:var(--text-faint);margin:4px 0 16px}
+.page-crumbs{font-family:var(--mono);font-size:var(--fs-small);color:var(--text-faint);margin:4px 0 16px}
 .page-crumbs a{color:var(--text-dim)}
 .brand-title a{color:inherit;text-decoration:none}
 .page-panel{box-shadow:none}
-.page-lede{color:var(--text-dim);font-size:15px;line-height:1.55;margin:14px 0 0}
+.page-lede{max-width:var(--measure);color:var(--text);font-size:var(--fs-body);line-height:1.55;margin:14px 0 0}
 .page-panel .aka{margin:4px 0 0}
-.page-prose h1{font-family:var(--mono);font-size:23px;letter-spacing:-.01em;margin:8px 0 12px}
-.page-prose h2{font-family:var(--mono);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin:28px 0 8px}
+.page-prose h1{font-family:var(--mono);font-size:var(--fs-title);letter-spacing:-.01em;margin:8px 0 12px}
+.page-prose h2{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin:28px 0 8px}
 .page-prose p,.page-prose li{color:var(--text-dim)}
 .page-prose a,.page-about a,.page-lede a{text-decoration:underline}
-.page-about{max-width:780px;margin:0 auto;padding:0 20px 24px;font-size:14px;color:var(--text-dim)}
-.page-about h2{font-family:var(--mono);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}</style>
+.page-about{max-width:780px;margin:0 auto;padding:0 20px 24px;font-size:var(--fs-small);color:var(--text-dim)}
+.page-about h2{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,7 +88,7 @@
 <div class="modal-tags"><span>Pension</span><span class="card-dot" aria-hidden="true">·</span><span>Europe</span><span class="card-dot" aria-hidden="true">·</span><span>AUM ~NOK 1,396B<span class="aum-approx"> ≈$138B<span class="sr-only"> approximate USD at static FX</span></span></span><span class="card-dot" aria-hidden="true">·</span><span><span class="conf-dot" data-conf="low" aria-hidden="true"></span> low evidence confidence<span class="sr-only"> in the public evidence for this stage</span></span><span class="card-dot" aria-hidden="true">·</span><span>Reviewed 2026-09-01<span class="sr-only"> — date a human last reviewed this classification</span></span><span class="card-dot" aria-hidden="true">·</span><a class="firm-link" href="https://www.klp.no/" target="_blank" rel="noreferrer">Official website<span class="firm-link-mark" aria-hidden="true">↗</span><span class="sr-only"> — opens in a new tab</span></a><span class="card-dot" aria-hidden="true">·</span><a href="/#/institutions/klp-kommunal-landspensjonskasse/">Read more on the interactive dashboard</a></div>
 <p class="page-lede">KLP (Kommunal Landspensjonskasse) is a pension fund (Europe, AUM ~NOK 1,396B). On the public record, its internal adoption of artificial intelligence (AI) sits at the <strong>Piloting</strong> stage of four, with low confidence in the evidence. A human last reviewed this classification on 2026-09-01. The evidence is 3 dated public sources from 2025 onward, listed below with links.</p>
 </div>
-<section class="modal-section">
+<section class="modal-section use-cases-section">
 <h2 class="modal-label">Use cases</h2>
 <ul class="use-cases">
 <li>Microsoft Copilot with Edge and M365 — document drafting, structuring information</li>
@@ -98,27 +100,25 @@
 </section>
 <section class="modal-section">
 <h2 class="modal-label">Timeline <span class="modal-label-count">3</span></h2>
-<p class="modal-note">Boxed entries disclose a named tool in production, hard numbers, or live capital.</p>
+<div class="tl-strip"><span class="tl-strip-dots" aria-hidden="true"><i></i><i data-key="true"></i><i></i></span><p class="modal-note">1 of 3 dated events is key evidence (the larger dot, boxed in the timeline): a named tool in production, hard numbers, or live capital. Oldest on the left.</p></div>
 <ol class="timeline">
 <li class="tl-item" data-latest="true" data-summarized="true">
 <span class="tl-when"><span class="tl-date">2026-08-21</span><span class="tl-badge"><span aria-hidden="true">⚡</span> latest<span class="sr-only"> signal</span></span></span>
 <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
 <div class="tl-content">
 <h3 class="tl-title">Quarterly report adds no internal AI evidence</h3>
-<ul class="tl-points"><li>KLP mentions AI only as an economic driver; the document serves as a financial-scale source.</li></ul>
 <a class="tl-source" href="https://www.klp.no/om-klp/finans-og-ir/rapporter-og-presentasjoner/_/attachment/inline/462eb437-6fd1-4637-9350-210e459346cc:b4a59a237a139196cdc17710a93102ab3bf23278/Kvartalsrapport%20NOR%202.%20kvartal%202026.pdf" target="_blank" rel="noreferrer">KLP<span class="tl-medium" aria-hidden="true"> · firm site</span> <span aria-hidden="true">↗</span><span class="sr-only">, firm site, for 2026-08-21 — opens in a new tab</span></a>
-<details class="tl-full"><summary>Full source note</summary><p>Q2 2026 report puts group total assets at &quot;1 395 887&quot; million kroner as of 30 June 2026 and makes no internal-AI claim; artificial intelligence appears only as a driver of global economic activity — the AUM source, and the limit of what KLP&#39;s own periodic reporting discloses about adoption</p></details>
+<details class="tl-full"><summary>Summary and full source note</summary><ul class="tl-points"><li>KLP mentions AI only as an economic driver; the document serves as a financial-scale source.</li></ul><p>Q2 2026 report puts group total assets at &quot;1 395 887&quot; million kroner as of 30 June 2026 and makes no internal-AI claim; artificial intelligence appears only as a driver of global economic activity — the AUM source, and the limit of what KLP&#39;s own periodic reporting discloses about adoption</p></details>
 </div>
 </li>
 <li class="tl-item" data-highlight="tool" data-summarized="true">
 <span class="tl-when"><span class="tl-date">2026-06-16</span></span>
 <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
 <div class="tl-content">
-<span class="tl-tags"><span class="tl-kind">New tool</span></span>
+<span class="tl-tags"><span class="tl-kind">Key evidence · new tool</span></span>
 <h3 class="tl-title">Pythia and domain assistants support staff</h3>
-<ul class="tl-points"><li>KLP names Copilot, BankingGPT and PropertyGPT, while customer-facing uses and stronger governance remain under exploration.</li></ul>
 <a class="tl-source" href="https://www.ipe.com/analysis/nordic-pension-funds-embrace-ai-for-efficiency-and-insight/10137127.article" target="_blank" rel="noreferrer">IPE <span aria-hidden="true">↗</span><span class="sr-only">, for 2026-06-16 — opens in a new tab</span></a>
-<details class="tl-full"><summary>Full source note</summary><p>EVP of technology Rune Hørnes tells IPE that KLP is in the early stages of adopting AI and gradually scaling its use across the organisation, naming Microsoft Copilot with Edge and M365, GitHub Copilot for software development, domain assistants BankingGPT and PropertyGPT, and Pythia, a KLP-developed assistant that helps employees find and use internal knowledge across systems and domains; customer-facing use is &quot;just beginning to explore&quot;. He cites GDPR and data-residency concerns and states that governance, guidelines and user awareness are still needed (company claims)</p></details>
+<details class="tl-full"><summary>Summary and full source note</summary><ul class="tl-points"><li>KLP names Copilot, BankingGPT and PropertyGPT, while customer-facing uses and stronger governance remain under exploration.</li></ul><p>EVP of technology Rune Hørnes tells IPE that KLP is in the early stages of adopting AI and gradually scaling its use across the organisation, naming Microsoft Copilot with Edge and M365, GitHub Copilot for software development, domain assistants BankingGPT and PropertyGPT, and Pythia, a KLP-developed assistant that helps employees find and use internal knowledge across systems and domains; customer-facing use is &quot;just beginning to explore&quot;. He cites GDPR and data-residency concerns and states that governance, guidelines and user awareness are still needed (company claims)</p></details>
 </div>
 </li>
 <li class="tl-item" data-summarized="true">
@@ -126,9 +126,8 @@
 <span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>
 <div class="tl-content">
 <h3 class="tl-title">Pension automation does not establish AI use</h3>
-<ul class="tl-points"><li>KLP reports automated application processing, but the annual report contains no explicit AI claim.</li></ul>
 <a class="tl-source" href="https://www.klp.no/om-klp/finans-og-ir/rapporter-og-presentasjoner/_/attachment/inline/7a011e1a-04aa-49eb-b8f7-7b82b24545ba:4d2d54e9aee06d07f7dcbafc6c93dea68b868e3a/%C3%85rsrapport%202025%20KLP.pdf" target="_blank" rel="noreferrer">KLP<span class="tl-medium" aria-hidden="true"> · firm site</span> <span aria-hidden="true">↗</span><span class="sr-only">, firm site, for 2025-01 — opens in a new tab</span></a>
-<details class="tl-full"><summary>Full source note</summary><p>Own annual report records a milestone in process automation — &quot;KLP passerer en milepæl ved å ta i bruk helautomatisk behandling av alle nye søknader om alderspensjon&quot; (fully automatic handling of all new old-age pension applications) — and a new digital pension system completed during 2025 that automates large parts of pension processing. Rule-based automation, not an AI claim: the same report contains no mention of kunstig intelligens, KI, AI, maskinlæring or Copilot anywhere</p></details>
+<details class="tl-full"><summary>Summary and full source note</summary><ul class="tl-points"><li>KLP reports automated application processing, but the annual report contains no explicit AI claim.</li></ul><p>Own annual report records a milestone in process automation — &quot;KLP passerer en milepæl ved å ta i bruk helautomatisk behandling av alle nye søknader om alderspensjon&quot; (fully automatic handling of all new old-age pension applications) — and a new digital pension system completed during 2025 that automates large parts of pension processing. Rule-based automation, not an AI claim: the same report contains no mention of kunstig intelligens, KI, AI, maskinlæring or Copilot anywhere</p></details>
 </div>
 </li>
 </ol>

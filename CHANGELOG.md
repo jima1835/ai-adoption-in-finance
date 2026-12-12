@@ -7,7 +7,163 @@ agreement figures are those of the release they sit under, not industry rates.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-12
+
+Corpus at this release: 119 human-reviewed institutions, 547 dated events, 13
+assessed-but-not-classified entries. Anchored stage agreement at first review is 103 of
+108; 103 of 114 proposals were accepted unchanged (anchored, not a reliability estimate:
+see `data/agreement.json`). This release is the snapshot frozen for the blind re-code
+(`data/recode_freeze.json`).
+
+### Added
+- **Eight institutions; 119 classified rows.** Six are entries from the "assessed, not
+  classified" appendix that were re-researched and now meet the piloting bar: APG,
+  Robeco, Baillie Gifford, D. E. Shaw & Co., IMC Trading and Apollo Global Management.
+  The other two are new: Insight Partners and Australian Retirement Trust. The appendix
+  goes from 19 entries to 13. Every new row was reviewed by the maintainer before
+  publication.
+- **December refresh of existing rows.** 47 reviewed rows gained dated events or revised
+  text. Seven moved from exploring to piloting, each dated by its triggering evidence in
+  `data/transitions.jsonl`: CalPERS, MassPRIM, UTIMCO, Wellcome Trust, NPS, Korea
+  Teachers Pension and DWS Group. Confidence moved on Legal & General, DWS Group,
+  Penghua Fund Management and Texas Teacher Retirement System.
+- **Review tool: a sweep card can correct `type` and `aum`**, and the decision log
+  records both the old and new values. `python3 tools/review.py --relabel-first-review`
+  marks a first-review confidence that was inferred from today's value and later moved
+  by a logged change. The approve paths now do this automatically, and
+  `schemas/first_review.schema.json` gains the value `value_before_later_logged_change`.
+- **The About page opens on an illustrated island map at dusk.** Six labelled places,
+  Author, Independence statement, Publications, Contact, Methodology and Releases, each
+  open a short pop-up (written in plain speech) that leads on to the matching section or
+  page, and a "View dashboard" button sits directly below the map. Click a place to focus
+  it: the map eases in on it and dims the rest; in focus, embers rise from the camp and
+  the hall warms. On phones the places are numbered on the map and listed below it.
+  Arriving at the Dashboard, Methodology or Releases page from the map adds a "Back to
+  About" link. The other motion, a slow glow on the lighthouse lamp and the embers, stops
+  with the Motion button; under reduced motion, or with motion paused, the focus changes
+  without movement. Optional sound and quiet background music, generated in the browser,
+  are off by default behind a Sound button and turn off after a minute without activity; with sound on, Releases and Methodology answer
+  with a variation of their sound when you come back from their pages. Every sentence of
+  the page is unchanged; its heading is now "About this project" and the independence
+  section is titled "Independence statement".
+- **"Not a ranking. A stage classification."** now sits beside the scope note.
+- **A short animation when a stage is selected in the strip**, different for each stage
+  and played once per selection. None plays under reduced motion.
+- **A forthcoming working paper is listed under Publications** in the README and on the
+  About page, above the AAAI paper: Ma, J., *AI on the Public Record: Asset Owners and
+  Managers Compared*, to be posted on SSRN, with its figures computed on this release. It
+  has no link yet. `public/llms.txt` lists it beside the AAAI paper.
+
+### Changed
+- **New institution type: `proprietary-trading`.** Firms that trade only their own
+  capital as principal (market makers and proprietary trading firms) were filed as
+  `hedge-fund` because the type list had nothing closer, though they take no outside
+  money and carry no AUM. They now have their own type, shown as Proprietary Trading,
+  with its own group in the Type filter beside Allocators and Managers.
+  Six rows move to it: IMC Trading, XTX Markets, Hudson River Trading, Jane Street,
+  Flow Traders and Optiver. No stage or confidence changes.
+- **Design pass on the dashboard and institution pages.** Reading text that was grey is
+  now white, and the two grey tones are lighter (the dimmer one goes from 4.2:1 to 5.9:1
+  on the lightest surface it sits on). Small text is one step larger everywhere and a
+  further step larger on phones. Stage-grid cards put the name on its own line with type,
+  AUM and date beneath it. The header is slimmer. Figures count up on load and cards arrive in a short cascade. Where the browser supports
+  view transitions, the detail view grows out of the card that opened it and folds back
+  into it on close, and pages cross-fade while the header holds still; elsewhere the detail
+  view fades and rises. None of it runs for a reader who has asked for reduced motion.
+  Surfaces and the accent are unchanged.
+- **The stage strip is the single stage summary.** Each stage card carries its count, a
+  plain-language label and one dot per institution, coloured by stage. The separate
+  summary band above it is removed, and the corpus total is stated once, in the coverage
+  line. The strip shows "N of 119 match" only while a filter is active.
+- **Plain-language labels under the stage names.** The line under each stage name in the
+  strip now reads: Exploring "Talk and plans, nothing in use", Piloting "A pilot or two,
+  small scale", Scaling "In use across the firm", Embedded "Core work; AI acts alone".
+  Each compresses the stage's definition and adds nothing to it. The definitions in
+  `METHODOLOGY.md` and `data/stage_definitions.json` are unchanged, and no stage moves.
+- **Stage colours adjusted** for Exploring, Piloting and Scaling so the four stages can be
+  told apart, including under common colour-vision deficiencies. Surfaces and the accent
+  are unchanged.
+- **The classified-institutions table and the phone list show the 10 largest
+  institutions by assets**, with a "Show all N institutions" button. The default order
+  is assets under management, largest first, captioned "Not a ranking". The
+  latest-signal column is wider and stops at two lines (full text on hover and in the
+  detail view). The "insufficient public evidence" strip sits below the table.
+- **Releases page.** The newest release opens in a feature block with its headline
+  figures; the table shows the three newest releases, with a button for the earlier ones. Release history notes are short bullet lists instead of
+  one paragraph per release.
+- **Methodology page.** A four-stage ladder sits under the TL;DR, every section folds
+  under its heading with a one-line gist taken from its own text, and wide screens get an
+  "On this page" list. The stage ladder is a 2×2 U-turn (1 → 2 across, down to 3, back to
+  4) with arrow connectors and roomier definition text, and a single column on phones; its
+  labels and names are enlarged (15–20px). No sentence of the method changed.
+- **The appendix table gives more width to the reason** and less to the Institution and
+  Type columns, and lists entries newest first by "As of".
+- **Dependencies updated (December 2026).** Monthly update of the npm packages; npm now
+  waits seven days before installing a newly published version, and install scripts are
+  off.
+- **v1.4.0 version DOI added** to the citation metadata.
+- **Key evidence on each timeline.** A strip above every timeline shows one dot per dated
+  event, oldest first, with a larger dot for each event flagged in the reviewed
+  `data/highlights.json` (a named tool in production, hard numbers, or live capital), and
+  one sentence giving the count. Those events' labels now read "Key evidence · new tool",
+  "Key evidence · numbers disclosed" and "Key evidence · live capital". No new judgement
+  is introduced: 99 of the 547 events carry the flag, as before. Those entries stand out
+  more: a larger, bolder title, a bigger "Key evidence" label, a roomier box and a larger
+  marker on the rail and in the evidence strip. Ordinary entries are unchanged.
+- **iTnews counts as a reputable secondary source (T2).** A firm's own words relayed
+  through it stay a company claim and the same voice as the firm's other sources.
+  AustralianSuper and Colonial First State each gain one dated event that their
+  footnotes had previously set aside. Neither row's stage or confidence changes.
+- **Independence statement.** Clause (e) now says that no non-public information from
+  the author's professional work informs any classification, that the author's employer
+  is excluded from coverage, and that nothing learned through professional contact with
+  covered institutions is used. Clause (f) adds that the project is not a ranking or
+  rating of any institution. The statement is dated 10 December 2026 and is identical in
+  the README, the About page and `.zenodo.json`. The footer and the Methodology lede
+  carry the same "not a ranking or rating" line.
+- **README Status rewritten.** It states what is stable (versioned releases archived on
+  Zenodo, data validated against JSON Schemas, tests in CI), the state at this
+  release (119 institutions, the corpus frozen for the blind re-code, reviewer approvals
+  paused until the re-code is recorded) and what is not built: scheduled monitoring and
+  the Recent Signals panel.
+- **`npm run lint` and `npm run format:check` now cover the whole repository.**
+
+### Security
+- **cross-spawn 7.0.6 to 7.1.2** (advisory GHSA-ghv9-86vm-4v8m), a build-time
+  dependency; the site was rebuilt afterwards. The December dependency update above also
+  sets a seven-day install cooldown and turns install scripts off.
+- **Content-Security-Policy on every built page:** scripts, styles, images and data load
+  from this site only. The build fails if a page gains an inline style or event handler.
+- **Dashboard source and homepage links render as links only when they are https**, the
+  same rule the static pages already used.
+
 ### Fixed
+- **On the Methodology page the "On this page" list no longer sits over the appendix
+  table**; it stops where the text sections end.
+- **On phones the site header no longer stays pinned** on the Methodology, Releases and
+  About pages, where it wrapped to about half the screen; it scrolls away below 640px.
+- **Stage names in the strip no longer truncate** on narrow cards.
+- **"What does evidence confidence mean?" opens as a drop-down panel** that no longer
+  moves the filter groups; Esc and a click outside close it.
+- **The question-mark cursor is gone** from the date legend and the approximate-AUM
+  figures.
+- **AUM filled on four rows promoted from the appendix**, each from a source the row
+  already cites or the firm's own page, with its basis in the footnote: APG ~€601B
+  (end-2025), Robeco ~€228B (end-2025), Baillie Gifford ~£197B (30 September 2026),
+  Apollo ~$1.07T (30 September 2026). IMC Trading stays blank, like the other
+  proprietary trading firms.
+- **AUM checked on every row.** Each figure was compared with the sources the row already
+  cites or the firm's own filings and pages, and each change states its basis and date in
+  the footnote. 33 rows take a newer figure and six empty fields are filled (China Europe,
+  Guotai, Tianhong, Harvest, Penghua and Korea Teachers Pension). Where the measure
+  changed, the footnote says so: Temasek now reports net portfolio value at market in S$,
+  and Daiwa's figure counts investment trusts only. Figures a firm's page gives without a
+  date are marked as undated. Form ADV regulatory AUM, which is gross of leverage, is not
+  used.
+- **The AUM sort and size bands read Singapore dollars.** "S$" was read as US dollars,
+  which would have placed Temasek about 30% too high.
+- **Robeco's rationale states the confidence its field carries (low).** It previously
+  said "med".
 - **Only a production build writes `docs/`.** Vite fires `closeBundle` when a dev
   server closes, and the data-copy and SEO plugins wrote the copied data files, the
   institution pages, the 404 page and the sitemap from that hook. Stopping `npm run dev`
@@ -26,6 +182,18 @@ agreement figures are those of the release they sit under, not industry rates.
   record or the Dataset metadata could previously pass with a stale homepage.
 - The homepage's static summary says no institution meets the embedded bar only while
   the embedded count is zero, instead of always.
+- **Stage badges keep their contrast on a hovered row.** The badge tint was mixed with
+  whatever lay behind it, so the Exploring badge fell to 4.18:1 on hover; it is now 5.33:1
+  on every surface (WCAG 1.4.3). A long unbreakable word in the Methodology callout no
+  longer runs past a 320px screen under user text spacing (1.4.12).
+- **Four record corrections before the freeze.** Investcorp's rationale and footnote are
+  rebuilt from the facts already on the row (an earlier edit had spliced the old
+  rationale into the footnote), its AUM basis reads about $65B, and its July 2026 video
+  event now reads YouTube's auto-caption "chpt" as ChatGPT, with the caption kept. MassPRIM
+  drops a 2024 event whose board package PRIM has removed from its site (no archived copy
+  exists; the same point is carried by its February 2025 minutes). DWS Group's Q1 2026
+  call is dated 29 April, not 30 April. MacArthur Foundation's use case names its AI
+  committee AISC, the current name.
 
 ## [1.4.0] - 2026-12-02
 
@@ -618,7 +786,8 @@ First release: 84 human-verified institutions across four adoption stages, the
 assessed-but-not-classified appendix, and the published human-vs-agent
 disagreement record (`data/agreement.json`).
 
-[Unreleased]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.2.4...v1.3.0
 [1.2.4]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.2.3...v1.2.4

@@ -1,4 +1,5 @@
 import { STAGES, STAGE_LABELS, STAGE_DEFS } from '../data.js'
+import { Count } from './StageStrip.jsx'
 
 export default function MobileFindings({ institutions, onStage, onBrowse }) {
   return (
@@ -6,9 +7,11 @@ export default function MobileFindings({ institutions, onStage, onBrowse }) {
       <h2 id="findings-heading" tabIndex={-1}>
         What the public evidence shows
       </h2>
+      {/* One summary on the phone: the four stage buttons below carry the
+          counts and shares; the corpus total is in the coverage line above. */}
       <p>
-        Stages among all {institutions.length} classified institutions in this
-        dataset. These are not industry adoption rates.
+        Stages among all classified institutions in this dataset. These are not
+        industry adoption rates.
       </p>
       <div className="finding-stages">
         {STAGES.map((stage) => {
@@ -28,7 +31,9 @@ export default function MobileFindings({ institutions, onStage, onBrowse }) {
                 <span className="finding-definition">{STAGE_DEFS[stage]}</span>
               </span>
               <span className="finding-count">
-                <strong>{count}</strong>
+                <strong>
+                  <Count to={count} />
+                </strong>
                 <span>
                   {institutions.length
                     ? `${Math.round((count / institutions.length) * 100)}%`

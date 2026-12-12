@@ -12,7 +12,14 @@
       "name": { "type": "string", "minLength": 1 },
       "type": {
         "type": "string",
-        "enum": ["asset-manager", "pension", "sovereign-wealth", "hedge-fund", "proprietary-trading", "endowment"]
+        "enum": [
+          "asset-manager",
+          "pension",
+          "sovereign-wealth",
+          "hedge-fund",
+          "proprietary-trading",
+          "endowment"
+        ]
       },
       "region": {
         "type": "string",

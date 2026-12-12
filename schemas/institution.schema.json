@@ -24,10 +24,20 @@
     ],
     "properties": {
       "name": { "type": "string", "minLength": 1 },
-      "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+      "aliases": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 }
+      },
       "type": {
         "type": "string",
-        "enum": ["asset-manager", "pension", "sovereign-wealth", "hedge-fund", "proprietary-trading", "endowment"]
+        "enum": [
+          "asset-manager",
+          "pension",
+          "sovereign-wealth",
+          "hedge-fund",
+          "proprietary-trading",
+          "endowment"
+        ]
       },
       "region": {
         "description": "HQ region of the managing entity.",
@@ -54,19 +64,28 @@
           "additionalProperties": false,
           "required": ["date", "event", "source_url"],
           "properties": {
-            "date": { "type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+            "date": {
+              "type": "string",
+              "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+            },
             "event": { "type": "string", "minLength": 1 },
             "source_url": { "type": "string" }
           }
         }
       },
-      "latest_signal": { "description": "AUTO — monitor.py only.", "type": "string" },
+      "latest_signal": {
+        "description": "AUTO — monitor.py only.",
+        "type": "string"
+      },
       "latest_date": {
         "description": "AUTO — monitor.py only. Empty, or YYYY-MM-DD.",
         "type": "string",
         "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
       },
-      "source_url": { "description": "AUTO — monitor.py only.", "type": "string" },
+      "source_url": {
+        "description": "AUTO — monitor.py only.",
+        "type": "string"
+      },
       "as_of_reviewed": {
         "description": "REVIEWER-ONLY.",
         "type": "string",

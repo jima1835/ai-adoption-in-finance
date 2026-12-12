@@ -1,0 +1,24 @@
+# Built output and engine-owned data (the engine owns the format; translations.json is indent=1)
+docs/
+data/
+local/
+dist/
+node_modules/
+.venv/
+.claude/
+.github/
+tests/fixtures/
+tests/a11y_baseline.json
+uv.lock
+package-lock.json
+CITATION.cff
+# Hand-maintained reviewer tool: not reformatted
+tools/review.html
+# Prose and files served verbatim
+*.md
+public/
+# Untracked scratch
+reviews/
+comments/
+Claude outputs/
+HANDOFF.md

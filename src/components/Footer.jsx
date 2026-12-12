@@ -21,7 +21,7 @@ export default function Footer() {
       <span className="footer-sep">·</span>
       <span className="footer-muted">
         A personal, non-commercial, open-source project. Classifications rest
-        only on public sources.
+        only on public sources. Not a ranking or rating.
       </span>
       <span className="footer-sep">·</span>
       <span className="footer-muted" title="For questions and inquiries">

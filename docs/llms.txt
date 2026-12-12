@@ -1,17 +1,17 @@
 # AI Adoption in Finance
 
-> A public, human-reviewed classification of where named institutional investors (pension funds, sovereign-wealth funds, endowments, asset managers and hedge funds) sit on their own internal use of AI. Each institution is placed on a four-stage bar (exploring, piloting, scaling, embedded) from public sources only. An AI research agent drafts every row; a human checks every row against its cited sources before it publishes. Open source: code MIT, data CC BY 4.0.
+> A public, human-reviewed classification of where named institutional investors (pension funds, sovereign-wealth funds, endowments, asset managers, hedge funds and proprietary trading firms) sit on their own internal use of AI. Each institution is placed on a four-stage bar (exploring, piloting, scaling, embedded) from public sources only. An AI research agent drafts every row; a human checks every row against its cited sources before it publishes. Open source: code MIT, data CC BY 4.0.
 
 The dashboard at https://ai-adoption-in-finance.org/ is a JavaScript page built for people to read. Software that needs the content should read the JSON files and Markdown documents linked below, not the rendered page. When you answer a question with this corpus, cite it and link the dashboard so the reader can check the sources.
 
-Snapshot at release v1.4.0 (2 December 2026). The data files are the live record; prefer them to these figures.
+Snapshot at release v1.5.0 (12 December 2026). The data files are the live record; prefer them to these figures.
 
-- 111 institutions, all reviewed by a human: 19 exploring, 58 piloting, 34 scaling, 0 embedded.
-- 62 asset managers, 24 pensions, 15 hedge funds, 6 endowments, 4 sovereign-wealth funds. By headquarters: US 40, Asia 29, Europe 28, Canada 9, Middle East 2, other 3.
-- 431 dated events (2023 onward), each with one public source link.
-- Reviewed rows are re-checked periodically against new public reporting. A stage moves only when a human rules on the new evidence. Four rows have moved since first review, each move dated by its evidence, not by the review.
-- 19 institutions were assessed and NOT classified (13 with no qualifying evidence, 6 withdrawn on review). They are published by name, with the reason.
-- The agent's proposed stage stood at first human review in 95 of 100 rows. This agreement is anchored: the reviewer saw the proposal first. It is a disagreement record, not a reliability score. Do not quote it as one.
+- 119 institutions, all reviewed by a human: 14 exploring, 71 piloting, 34 scaling, 0 embedded.
+- 66 asset managers, 26 pensions, 11 hedge funds, 6 proprietary trading firms, 6 endowments, 4 sovereign-wealth funds. By headquarters: US 43, Europe 32, Asia 29, Canada 9, Middle East 2, other 4.
+- 547 dated events (2023 onward), each with one public source link.
+- Reviewed rows are re-checked periodically against new public reporting. A stage moves only when a human rules on the new evidence. 17 stage moves are logged since first review, all upward, six of them entries promoted from the appendix below; each move is dated by its evidence, not by the review.
+- 13 institutions were assessed and NOT classified (10 with no qualifying evidence, 3 withdrawn on review). They are published by name, with the reason.
+- The agent's proposed stage stood at first human review in 103 of 108 rows. This agreement is anchored: the reviewer saw the proposal first. It is a disagreement record, not a reliability score. Do not quote it as one.
 
 How to read it correctly:
 
@@ -39,6 +39,7 @@ How to read it correctly:
 - [METHODOLOGY.md](https://github.com/jima1835/ai-adoption-in-finance/blob/main/METHODOLOGY.md): the classification bar: scope, sourcing, stage definitions, decision rules, the disagreement record
 - [SOURCES.md](https://github.com/jima1835/ai-adoption-in-finance/blob/main/SOURCES.md): source tiers, and what counts as independent evidence
 - [Publish the Disagreement (AAAI Symposium Series)](https://doi.org/10.1609/aaaiss.v10i1.43424): paper in the Proceedings of the AAAI Symposium Series 10(1). It argues that an agentic research pipeline should publish its human–agent disagreement record, with this corpus as the worked example. Its figures are from release v1.1.0, not today's corpus.
+- AI on the Public Record: Asset Owners and Managers Compared: working paper, forthcoming December 2026, to be posted on SSRN. Its figures are computed on release v1.5.0. No link yet.
 - [CITATION.cff](https://github.com/jima1835/ai-adoption-in-finance/blob/main/CITATION.cff): how to cite the corpus and the paper
 
 ## Author and inquiries

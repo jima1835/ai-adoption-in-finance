@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Stage strip — the one stage summary above the list (v1.5.0, 11 Dec 2026).
+   Merges the old readout band into the strip: big count, share, gloss, and
+   one dot per institution inside its own stage card.
+
+   Cascade: main.jsx imports App (and through it this file) BEFORE styles.css,
+   so every rule here is scoped under .stage-strip to outrank the single-class
+   rules in styles.css.
+   ========================================================================== */
+
+/* Four rows shared across the four cards (name, count, label, dots): a
+   label that wraps in one card moves every card's dots down together. A card
+   shows nothing else; share and AUM are in its tooltip and sr-only sentence. */
+.stage-strip .stage-panel {
+  grid-row: span 4;
+  /* A plain column, not the subgrid in styles.css: container-type (needed by
+     the count's cqi size) turns the subgrid off, and the leftover grid let a
+     three- or four-line label run under the dots (320px, 1024px; 11 Dec QA). */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 14px;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+/* Type floor in the strip: 15px on desktop, 16px on phones (Jiajun, 11 Dec).
+   A stage name never truncates: sentence case, and it wraps between words. */
+.stage-strip .strip-head {
+  margin-bottom: 10px;
+}
+.stage-strip .strip-title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.stage-strip .strip-sub {
+  font-size: 15px;
+  color: var(--text-dim);
+}
+.stage-strip .sp-top {
+  align-items: center;
+  gap: 7px;
+}
+.stage-strip .sp-name {
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+/* The stage mark: a filled dot, Embedded an outline (reserved, unreached). */
+.stage-strip .sp-mark {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--stage);
+}
+.stage-strip [data-stage='embedded'] .sp-mark,
+.stage-strip [data-stage='embedded'] .sp-dots i {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--stage);
+}
+
+.stage-strip .sp-gloss {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--text-dim);
+}
+
+/* The count is the largest thing in the card. */
+.stage-strip .sp-n {
+  font-family: var(--mono);
+  font-size: clamp(30px, 26cqi, var(--fs-display));
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.stage-strip .stage-panel[data-empty='true'] .sp-n {
+  color: var(--text-faint);
+}
+@media (max-width: 640px) {
+  .stage-strip .strip-title,
+  .stage-strip .strip-sub,
+  .stage-strip .sp-name,
+  .stage-strip .sp-gloss {
+    font-size: 16px;
+  }
+}
+
+.strip-sub b {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* One dot per institution. 10px with a 4px gap: 71 Piloting dots wrap to ~7
+   rows in a 160px card and ~10 in the narrowest (≈100px) — never overflow. */
+.stage-strip .sp-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.stage-strip .sp-dots i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--stage);
+}
+@media (min-width: 1280px) {
+  .stage-strip .sp-dots i {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+/* Selected without motion: a doubled stage-coloured border (inset shadow, so
+   nothing moves) and the name at full weight. */
+.stage-strip .stage-panel[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--stage);
+}
+.stage-strip .stage-panel[aria-pressed='true'] .sp-name {
+  font-weight: 700;
+}
+
+/* ---- Selection animations: once per selection, escalating with the stage.
+   Played only when a click turns a card ON (data-burst, set in StageStrip.jsx).
+   Transform / opacity / background only; nothing moves a neighbour. ---- */
+@property --sp-sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Exploring — one sonar ping from the stage mark. */
+  .stage-strip [data-stage='exploring'][data-burst] .sp-mark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.5px var(--stage);
+    animation: sp-ping 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) 1 both;
+  }
+
+  /* Piloting — the dots light up left to right, one pass (~0.85s for 71). */
+  .stage-strip [data-stage='piloting'][data-burst] .sp-dots i {
+    animation: sp-trial 0.3s ease-out 1 both;
+    animation-delay: calc(var(--i) * (550ms / var(--n, 1)));
+  }
+
+  /* Scaling — a fill sweeps along the card's top edge, left to right, and
+     the card lifts 2px. */
+  .stage-strip [data-stage='scaling'][data-burst] {
+    animation: sp-lift 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 1 both;
+  }
+  .stage-strip [data-stage='scaling'][data-burst]::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -2px;
+    height: 3px;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(
+      90deg,
+      var(--stage) 0%,
+      var(--stage) 75%,
+      var(--text)
+    );
+    transform-origin: left center;
+    pointer-events: none;
+    animation: sp-sweep-fill 0.7s cubic-bezier(0.4, 0, 0.2, 1) 1 both;
+  }
+
+  /* Embedded — a light travels once around the border, a brief inner glow,
+     then it settles. Works on the empty card (it needs no dots). */
+  .stage-strip [data-stage='embedded'][data-burst]::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+      from var(--sp-sweep),
+      transparent 0deg,
+      transparent 280deg,
+      var(--stage) 320deg,
+      var(--text) 352deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+    animation: sp-orbit 0.9s cubic-bezier(0.45, 0, 0.25, 1) 1 both;
+  }
+  .stage-strip [data-stage='embedded'][data-burst]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 18px color-mix(in srgb, var(--text) 22%, transparent);
+    pointer-events: none;
+    animation: sp-glow 0.9s ease-out 1 both;
+  }
+}
+
+@keyframes sp-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+@keyframes sp-trial {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+    background: var(--text);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes sp-lift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+@keyframes sp-sweep-fill {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes sp-orbit {
+  0% {
+    --sp-sweep: 0deg;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    --sp-sweep: 360deg;
+    opacity: 0;
+  }
+}
+@keyframes sp-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+}

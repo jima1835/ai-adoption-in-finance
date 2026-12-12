@@ -1,0 +1,865 @@
+/* About page map (AboutMap.jsx): an illustrated island with the places laid
+   over it. Tokens only: chips in --text on a --bg box, the accent kept for the
+   selected place and the pop-up's "Read more". Never the --stage-* colours. */
+
+/* The animatable parts of the spotlight, so a pan from one place to another
+   moves it with the picture. */
+@property --amap-fx {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+@property --amap-fy {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
+.amap-wrap {
+  position: relative;
+  box-sizing: border-box;
+  /* The hero of the page: wider than the prose column, up to 1100px. */
+  width: min(1100px, calc(100vw - 32px));
+  max-width: none;
+  margin-left: calc(50% - min(550px, 50vw - 16px));
+  min-width: 0;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+.amap {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* --- the picture: one stage that zooms, with its decorative layers ------- */
+.amap-stage {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+/* The whole picture. On phones it is larger than the panel and offset, so the
+   panel shows a crop without the empty sea (AboutMap.jsx CROP). The effects
+   and spots are sized in cqw, so they scale with the picture. */
+.amap-pic {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+}
+.amap-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.amap-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* The spotlight: everything outside a soft circle around the place in focus
+   is shaded; the place itself keeps its full brightness. No blur. */
+.amap-shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse var(--amap-rx, 10%) var(--amap-ry, 18%) at var(--amap-fx)
+      var(--amap-fy),
+    transparent 52%,
+    rgba(3, 4, 7, 0.6) 100%
+  );
+}
+.amap[data-focus] .amap-shade {
+  opacity: 1;
+}
+
+/* The lighthouse lamp: a soft halo that breathes, slowly (motion only). */
+.amap-lamp {
+  position: absolute;
+  width: 5%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 244, 204, 0.55),
+    rgba(255, 226, 154, 0.18) 55%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+/* Methodology in focus: the hall warms, a lantern glow that comes up and
+   holds. Never pulses. */
+.amap-glow {
+  position: absolute;
+  width: 9cqw;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 196, 120, 0.5),
+    rgba(255, 150, 70, 0.18) 55%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.amap[data-focus='methodology'] .amap-glow {
+  opacity: 1;
+}
+
+/* Author in focus: a few warm embers rise from the campfire and fade
+   (motion only). */
+.amap-embers {
+  position: absolute;
+  width: 0;
+  height: 0;
+  display: none;
+}
+/* Each ember is about 6–9px on screen once zoomed (the stage is scaled by
+   1.7 or 2): a bright core and a soft warm halo. */
+.amap-embers > i {
+  position: absolute;
+  left: calc(var(--dx) * 0.5cqw);
+  top: 0;
+  width: clamp(3.5px, 0.4cqw, 5px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d8 0 35%, #ffb85a 70%, #ff8a2e);
+  box-shadow:
+    0 0 4px 1px rgba(255, 170, 80, 0.9),
+    0 0 10px 3px rgba(255, 120, 40, 0.45);
+  opacity: 0;
+}
+
+/* --- leaders: a hairline from a chip to its place ------------------------ */
+.amap-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: #cfd2da;
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+/* --- controls: Pause and Sound ------------------------------------------- */
+.amap-ctrls {
+  position: absolute;
+  z-index: 3;
+  /* Docked in the panel's top-right corner, quiet until hovered. */
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 6px;
+}
+.amap-ctl[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+.amap-ctl {
+  all: unset;
+  box-sizing: border-box;
+  /* Icon buttons: 40px on wide panels, 44px on phones. */
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border: 1px solid var(--border-bright);
+  border-radius: 6px;
+}
+.amap-wrap[data-layout='narrow'] .amap-ctl {
+  width: 44px;
+  height: 44px;
+}
+.amap-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+.amap-ctl:hover {
+  border-color: var(--text-dim);
+  background: var(--panel);
+}
+.amap-ctl[aria-pressed='false'] {
+  color: var(--text-dim);
+}
+.amap-ctl:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .amap-pause {
+    display: none;
+  }
+}
+
+/* --- places: a boxed chip on the sea, and a dot on the place ------------- */
+.amap-nav {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.amap-btn {
+  all: unset;
+  box-sizing: border-box;
+  pointer-events: auto;
+  position: absolute;
+  z-index: 1;
+  cursor: pointer;
+  color: var(--text);
+  text-decoration: none;
+}
+/* Before the first measurement the chip sits centred on its position. */
+.amap:not([data-ready]) .amap-btn {
+  translate: -50% -50%;
+}
+.amap-label {
+  display: block;
+  white-space: nowrap;
+  padding: 5px 12px 6px;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border: 1px solid var(--border-bright);
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: max(17px, var(--fs-small));
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text);
+}
+.amap-btn:hover .amap-label,
+.amap-btn:focus-visible .amap-label {
+  border-color: var(--accent);
+}
+.amap-btn:focus-visible {
+  outline: none;
+}
+.amap-btn:focus-visible .amap-label {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Selected: the accent border, so it stays obvious without any motion. */
+.amap-btn[data-state='on'] .amap-label {
+  border-color: var(--accent);
+}
+/* In focus: the other chips and the leaders step back; a chip reached by
+   keyboard still shows. */
+.amap[data-focus] .amap-btn:not([data-state='on']):not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+.amap[data-focus] .amap-leaders {
+  opacity: 0;
+}
+
+/* --- spots: on the picture itself, zooming with it ----------------------- */
+/* Each place's hit area covers its landmark (sized from its r, so it grows
+   with the zoom and keeps covering it); its mark — a dot, or a numbered pin
+   on phones — is scaled back by the zoom so it keeps its size on screen. */
+@property --amap-s {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+.amap-spots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.amap-spot {
+  all: unset;
+  box-sizing: border-box;
+  pointer-events: auto;
+  position: absolute;
+  display: block;
+  width: max(30px, calc(var(--r) * 160cqw));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.amap-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  scale: calc(1 / var(--amap-s));
+  pointer-events: none;
+}
+/* Wide: a small light dot on the place. */
+.amap-dot {
+  width: 7px;
+  height: 7px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #f2f0ea;
+  opacity: 0.9;
+}
+.amap:not([data-ready]) .amap-dot {
+  display: none;
+}
+.amap-spot:hover .amap-dot {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 45%, transparent);
+}
+/* Phones: a numbered pin just above the place, with a short tick down to
+   it, so the pin never covers the landmark it names. */
+.amap-pin {
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  translate: -50% calc(-100% - var(--tick, 7px));
+  transform-origin: 50% calc(100% + var(--tick, 7px));
+  display: grid;
+  place-items: center;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border: 1px solid #cfd2da;
+  border-radius: 50%;
+  /* Tappable itself (its click reaches its spot, which opens the place as
+     the list does); the ring below takes the target to 30px. It stays
+     aria-hidden and unfocusable: the list is the accessible path. */
+  pointer-events: auto;
+  cursor: pointer;
+}
+.amap-pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: var(--tick, 7px);
+  translate: -50% 0;
+  background: #cfd2da;
+}
+.amap-pin::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+}
+.amap[data-focus] .amap-pin {
+  pointer-events: none;
+}
+/* The ship's mast rises straight above its anchor: a tick long enough to
+   lift the pin clear of the mast's top. */
+.amap-spot[data-key='contact'] .amap-pin {
+  --tick: 34px;
+}
+/* In focus every mark steps back; the hit areas stay, so a click on another
+   landmark pans straight to it. */
+.amap[data-focus] .amap-mark {
+  opacity: 0;
+}
+.amap-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  /* One column on small phones, so no label breaks inside a word. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 6px;
+}
+.amap-list li {
+  margin: 0;
+  min-width: 0;
+}
+.amap-item {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  line-height: 1.25;
+  color: var(--text);
+  overflow-wrap: break-word;
+  hyphens: manual;
+  background: var(--panel);
+  border: 1px solid var(--border-bright);
+  border-radius: 4px;
+  text-decoration: none;
+}
+.amap-num {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #cfd2da;
+  border-radius: 50%;
+}
+.amap-item:hover,
+.amap-item[data-state='on'] {
+  border-color: var(--accent);
+}
+.amap-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Phones: the map runs to the screen's edges (the page's 16px side padding
+   at this width, styles.css), with the empty sea cropped. */
+.amap-wrap[data-layout='narrow'] {
+  width: auto;
+  margin-left: 0;
+}
+.amap-wrap[data-layout='narrow'] .amap {
+  margin-inline: -16px;
+}
+/* Phones with sound on: the speaker floats at the screen's bottom-right, so
+   the music can always be stopped from view; the pop-up's actions keep clear
+   of it. Back in its row when sound is off. */
+.amap-sound[data-float] {
+  position: fixed;
+  z-index: 20;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.amap-wrap[data-layout='narrow'] .amap-pop-actions {
+  padding-right: 56px;
+}
+.amap-wrap[data-layout='narrow'] .amap-ctrls {
+  position: static;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* --- the pop-up: a field note beside the place in focus ------------------ */
+.amap-pop {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  width: min(
+    340px,
+    calc(100% - 16px)
+  ); /* 340: as in clearChip(), AboutMap.jsx */
+  /* Beside its place (--lx, --lr: where the landmark landed, as a share of
+     the panel), on the side with more room, centred in the panel's height
+     and never taller than it. */
+  top: 54px; /* = POP_TOP in AboutMap.jsx: below the controls' corner */
+  bottom: 8px;
+  height: fit-content;
+  max-height: calc(100% - 62px);
+  margin-block: auto;
+  overflow: auto;
+  padding: 12px 16px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border-bright);
+  border-radius: 2px;
+  overflow-wrap: break-word;
+  font-family: var(--sans);
+  color: var(--text);
+}
+.amap-pop[data-side='right'] {
+  left: max(
+    8px,
+    min(
+      calc(var(--lx) + var(--lr) + 12px),
+      calc(100% - 8px - min(340px, 100% - 16px))
+    )
+  );
+}
+.amap-pop[data-side='left'] {
+  right: max(
+    8px,
+    min(
+      calc(100% - var(--lx) + var(--lr) + 12px),
+      calc(100% - 8px - min(340px, 100% - 16px))
+    )
+  );
+}
+/* Phones: under the map, full width, in the page's flow. */
+.amap-wrap[data-layout='narrow'] .amap-pop {
+  position: static;
+  width: auto;
+  max-height: none;
+  margin: 10px 0 0;
+}
+.amap-pop-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+.amap-pop-title {
+  margin: 0;
+  min-width: 0;
+  font-size: max(24px, var(--fs-lead));
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--text);
+}
+.amap-pop-text {
+  margin: 10px 0 14px;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--text);
+}
+.amap-pop-date {
+  margin: 6px 0 4px;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.amap-pop-list {
+  margin: 8px 0 14px;
+  padding-left: 1.2em;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--text);
+}
+.amap-pop-list li + li {
+  margin-top: 6px;
+}
+/* Contact's pop-up is the address alone. */
+.amap-pop-text:last-child {
+  margin-bottom: 4px;
+}
+.amap-wrap[data-layout='narrow'] .amap-pop-text {
+  font-size: var(--fs-small);
+}
+.amap-close {
+  all: unset;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: -10px -12px 0 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--text-dim);
+  font-size: 18px;
+}
+.amap-close:hover {
+  color: var(--text);
+}
+.amap-more {
+  all: unset;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--fs-small);
+  color: var(--bg);
+  background: var(--accent);
+  border-radius: 4px;
+  text-decoration: none;
+}
+.amap-pop:focus {
+  outline: none;
+}
+.amap-pop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.amap-pop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0;
+}
+.amap-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-small);
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.amap-link:hover {
+  color: var(--accent);
+}
+.amap-close:focus-visible,
+.amap-link:focus-visible,
+.amap-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- the dashboard button: the page's main action ------------------------ */
+.amap-go {
+  margin: 14px 0 0;
+}
+.amap-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 0 28px;
+  font-family: var(--sans);
+  font-size: max(19px, var(--fs-lead));
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--accent);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.amap-cta:hover {
+  box-shadow: 0 0 0 2px var(--text);
+}
+/* 639px: the same breakpoint as useNarrow() in AboutMap.jsx. */
+@media (max-width: 639px) {
+  .amap-cta {
+    display: flex;
+    width: 100%;
+  }
+}
+
+/* --- the sections below the map ------------------------------------------- */
+.about-sec {
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 120px;
+}
+.about-sec > summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-family: var(--sans);
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  color: var(--text);
+  scroll-margin-top: 120px;
+}
+.about-sec[open] > summary {
+  color: var(--accent);
+}
+
+/* --- leaving for the dashboard (AboutMap.jsx toDashboard) ---------------- */
+/* The About page fades to the page background, then the dashboard fades in:
+   by App.jsx's page cross-fade where it runs, by the fade below where it
+   does not. Under reduced motion the site's global rule (styles.css) cuts
+   this fade, so AboutMap.jsx routes at once instead of waiting for it. The
+   280ms here matches LEAVE_FADE in AboutMap.jsx. */
+html[data-leaving] .prose:has(.amap-wrap) {
+  opacity: 0;
+  transition: opacity 280ms ease-in;
+}
+@keyframes amap-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-walk='fade'] .main {
+    animation: amap-fade-in 280ms ease-out both;
+  }
+}
+@supports not (view-transition-name: none) {
+  html[data-walk='fade'] .main {
+    animation: amap-fade-in 280ms ease-out both;
+  }
+}
+
+/* --- motion: only for readers who have not asked for less ----------------- */
+@keyframes amap-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes amap-ember {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  12% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 1.6cqw), -7cqw);
+  }
+}
+@keyframes amap-lamp {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes amap-walk-out-west {
+  to {
+    opacity: 0;
+    transform: translateX(-40%);
+  }
+}
+@keyframes amap-walk-in-east {
+  from {
+    opacity: 0;
+    transform: translateX(40%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The focus zoom: in over 900ms (= SETTLE in AboutMap.jsx), back out over
+     600ms, one easing; the spotlight and the chips follow. "Pause motion"
+     makes it instant. */
+  .amap-stage {
+    transition:
+      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      --amap-s 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .amap-shade {
+    transition:
+      opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      --amap-fx 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      --amap-fy 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .amap[data-focus] .amap-stage {
+    transition-duration: 900ms;
+  }
+  .amap[data-focus] .amap-shade {
+    transition-duration: 900ms;
+  }
+  .amap-btn,
+  .amap-mark,
+  .amap-leaders,
+  .amap-ctl {
+    transition: opacity 250ms ease-out;
+  }
+  .amap-label {
+    transition: border-color 0.15s ease-out;
+  }
+  /* The hall's glow comes up over about a second once the zoom is under
+     way, then holds; it goes out quickly. */
+  .amap-glow {
+    transition: opacity 300ms ease-out;
+  }
+  .amap[data-focus='methodology'] .amap-glow {
+    transition: opacity 1s ease-out 0.4s;
+  }
+  .amap[data-still] .amap-stage,
+  .amap[data-still] .amap-shade,
+  .amap[data-still] .amap-btn,
+  .amap[data-still] .amap-mark,
+  .amap[data-still] .amap-leaders,
+  .amap[data-still] .amap-glow,
+  .amap-wrap:has(> .amap[data-still]) .amap-ctl {
+    transition: none;
+  }
+
+  /* Ambient: the lighthouse lamp alone, a slow breath. */
+  .amap-lamp {
+    opacity: 0.25;
+    animation: amap-lamp 7s ease-in-out infinite;
+  }
+  .amap[data-still] .amap-lamp {
+    animation-play-state: paused;
+  }
+
+  /* The campfire's embers: 9 sparks on a 2.8s loop, only while Author is
+     in focus and motion is on. */
+  .amap[data-focus='author']:not([data-still]) .amap-embers {
+    display: block;
+  }
+  .amap-embers > i {
+    animation: amap-ember 2.8s ease-out infinite;
+  }
+
+  .amap-pop {
+    animation: amap-pop-in 0.2s ease-out;
+  }
+  .amap[data-still] .amap-pop {
+    animation: none;
+  }
+  .about-sec[open] > :not(summary) {
+    animation: amap-pop-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* The page change already fades the page in; the article's own rise-in on
+     top of it made the island blink. */
+  .prose:has(> .amap-wrap) {
+    animation: none;
+  }
+
+  /* Leaving from the map: the next page arrives from the side the trail
+     leaves by (the route change in App.jsx already runs inside a view
+     transition; data-walk on <html> picks the way). */
+  html[data-walk='east']::view-transition-old(root) {
+    animation: amap-walk-out-west 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  html[data-walk='east']::view-transition-new(root) {
+    animation: amap-walk-in-east 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* The quiet way back to About, at the top right of the Dashboard,
+   Methodology or Releases page after arriving from the map (App.jsx). In the
+   page's flow, so it never covers the header or nav; it wraps with the text. */
+.back-island-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 8px;
+  min-width: 0;
+}
+.back-island {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 4px;
+  overflow-wrap: anywhere;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.back-island:hover {
+  color: var(--text);
+}
+
+/* --- calm opening: motion paused or reduced (AboutMap.jsx `calm`) --------- */
+/* No zoom and no spotlight: the place shows as selected (its chip above,
+   its pin or dot here) and its pop-up fades in beside it. Opacity only. */
+.amap-spot[data-state='on'] .amap-pin {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.amap-spot[data-state='on'] .amap-pin::after {
+  background: var(--accent);
+}
+.amap-spot[data-state='on'] .amap-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+@keyframes amap-calm-in {
+  from {
+    opacity: 0;
+  }
+}
+.amap-wrap .amap-pop[data-calm] {
+  animation: amap-calm-in 150ms ease-out both;
+}

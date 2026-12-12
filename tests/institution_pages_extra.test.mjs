@@ -18,6 +18,7 @@ import {
   nameHtml,
   notFoundPage,
 } from '../vite.institutions.js'
+import { withSecurityMeta } from '../vite.seo.js'
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 const json = (p) => JSON.parse(read(p))
@@ -45,23 +46,28 @@ const sitemap = read('docs/sitemap.xml')
 
 test('freshness: every built page is byte-identical to what the current code renders', () => {
   // Guards against a stale docs/ (tests run without a rebuild) and any
-  // build-step drift between vite.seo.js and the pure renderers.
+  // build-step drift between vite.seo.js and the pure renderers. The build adds
+  // the security <meta> lines (tests/csp.test.mjs checks the policy itself).
+  const policy = read('docs/index.html').match(
+    /http-equiv="Content-Security-Policy" content="([^"]*)"/,
+  )[1]
+  const secured = (html) => withSecurityMeta(html, policy)
   for (const r of rows)
-    assert.equal(pageOf(r), institutionPage(r, p).html, r.name)
+    assert.equal(pageOf(r), secured(institutionPage(r, p).html), r.name)
   // The 404 script embeds closestInstitutions.toString(); at build time that is
   // esbuild's transform of vite.institutions.js (Vite bundles the config), so
   // only the markup outside <script> is compared byte for byte.
   const noScript = (h) => h.replace(/<script>[\s\S]*?<\/script>/, '<script/>')
   assert.equal(
     noScript(read('docs/404.html')),
-    noScript(notFoundPage(rows, css).html),
+    noScript(secured(notFoundPage(rows, css).html)),
   )
   const built = sitemap.match(
     /<loc>[^<]*\/institutions\/<\/loc><lastmod>([^<]+)/,
   )[1]
   assert.equal(
     read('docs/institutions/index.html'),
-    institutionIndex(rows, built, css).html,
+    secured(institutionIndex(rows, built, css).html),
   )
 })
 

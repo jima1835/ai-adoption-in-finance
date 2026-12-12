@@ -203,11 +203,11 @@ review — is logged in [CODEBOOK_HISTORY.md](CODEBOOK_HISTORY.md).
 
 ### Corpus lifecycle and the blind-review freeze
 
-The reviewed corpus passed its 100-row target in September 2026 and stands at
-111 rows. The freeze for the blind re-code is **declared by the maintainer**
-(`tools/review.py --freeze`), which records the digests that
-`tests/test_frozen_corpus.py` then holds; no row count triggers it. Under the
-freeze, research continues locally and public changes wait for the re-code.
+The reviewed corpus passed its 100-row target in September 2026. The freeze for the
+blind re-code is **declared by the maintainer** (`tools/review.py --freeze`), which
+records the digests that `tests/test_frozen_corpus.py` then holds; no row count triggers
+it. It was declared on 11 December 2026 at 119 rows (release 1.5.0). Under the freeze,
+research continues locally and public changes wait for the re-code.
 
 ### The limitation, stated plainly
 

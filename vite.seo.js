@@ -10,8 +10,9 @@
 // Every figure is computed here, never written by hand, so none goes stale.
 //   - one page per classified institution and an index page under
 //     institutions/ (vite.institutions.js), listed in the sitemap.
+import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { institutionPath } from './src/slug.js'
 import {
   esc,
@@ -36,7 +37,7 @@ const AUTHOR = {
 }
 const STAGES = ['exploring', 'piloting', 'scaling', 'embedded']
 const SUMMARY =
-  'A public, human-reviewed classification of where named institutional investors (pension funds, sovereign-wealth funds, endowments, asset managers and hedge funds) sit on their own internal use of AI. Each institution is placed on a four-stage bar (exploring, piloting, scaling, embedded) from public sources only. An AI research agent drafts every row; a human checks every row against its cited sources before it publishes.'
+  'A public, human-reviewed classification of where named institutional investors (pension funds, sovereign-wealth funds, endowments, asset managers, hedge funds and proprietary trading firms) sit on their own internal use of AI. Each institution is placed on a four-stage bar (exploring, piloting, scaling, embedded) from public sources only. An AI research agent drafts every row; a human checks every row against its cited sources before it publishes.'
 
 const longDate = (iso) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
@@ -147,6 +148,71 @@ function dataset(c, built) {
   }
 }
 
+// Content-Security-Policy for the BUILT site. GitHub Pages sets no headers, so
+// it is a <meta>, placed straight after <meta charset> so it governs every
+// script and link that follows. The dev server needs inline scripts and a
+// websocket, so the source index.html never carries it: closeBundle adds it to
+// every HTML file the build writes, after they exist, and the policy is the
+// same in each. Nothing is loaded from another origin, there are no fonts,
+// manifest, forms, frames or <base>, so all of that stays at 'none'. Inline
+// code is allowed by hash, computed from the exact bytes written: the 404
+// page's script and the pages' <style> block. A JSON-LD block is data, never
+// executed, so CSP does not apply to it. React sets styles through the CSSOM,
+// which CSP does not govern; a style or on* ATTRIBUTE in the static HTML would
+// be blocked, so the build refuses one.
+const sha256 = (s) =>
+  `'sha256-${createHash('sha256').update(s, 'utf8').digest('base64')}'`
+const runs = (attrs = '') => {
+  if (/\ssrc=/.test(attrs)) return false
+  const type = attrs.match(/\stype="([^"]*)"/)?.[1]
+  return (
+    !type || type === 'module' || /^(text|application)\/javascript$/.test(type)
+  )
+}
+
+export function contentSecurityPolicy(htmls) {
+  const scripts = new Set()
+  const styles = new Set()
+  for (const html of htmls) {
+    for (const [, attrs, body] of html.matchAll(
+      /<script(\s[^>]*)?>([\s\S]*?)<\/script>/g,
+    ))
+      if (runs(attrs)) scripts.add(sha256(body))
+    for (const [, body] of html.matchAll(
+      /<style(?:\s[^>]*)?>([\s\S]*?)<\/style>/g,
+    ))
+      styles.add(sha256(body))
+    const bad = html
+      .replace(/<(script|style)[\s\S]*?<\/\1>/g, '')
+      .match(/<[a-z][^>]*\s(style|on[a-z]+)=/i)
+    if (bad)
+      throw new Error(
+        `[csp] inline ${bad[1]} attribute: ${bad[0].slice(0, 80)}`,
+      )
+  }
+  return [
+    "default-src 'none'",
+    ["script-src 'self'", ...[...scripts].sort()].join(' '),
+    ["style-src 'self'", ...[...styles].sort()].join(' '),
+    "img-src 'self'",
+    "connect-src 'self'",
+    "base-uri 'none'",
+    "form-action 'none'",
+    "object-src 'none'",
+  ].join('; ')
+}
+
+// The policy and the referrer policy, as the two lines after <meta charset>.
+export function withSecurityMeta(html, policy) {
+  const charset = /^([ \t]*)<meta charset="UTF-8" \/>\n/m
+  if (!charset.test(html)) throw new Error('[csp] no <meta charset> line')
+  return html.replace(
+    charset,
+    (line, pad) =>
+      `${line}${pad}<meta http-equiv="Content-Security-Policy" content="${policy}" />\n${pad}<meta name="referrer" content="strict-origin-when-cross-origin" />\n`,
+  )
+}
+
 export default function seo(rootDir, built) {
   let outDir
   let isBuild = false
@@ -186,9 +252,10 @@ export default function seo(rootDir, built) {
       // one URL. The institution pages are real files: each is dated by the
       // day a human last reviewed its row, the dashboard and index by the build.
       const c = corpus(rootDir)
+      const home = readFileSync(join(outDir, 'index.html'), 'utf8')
       // The dashboard's stylesheet, as the build just named it: the pages wear
       // the same CSS file, so the two cannot drift apart in look.
-      const css = readFileSync(join(outDir, 'index.html'), 'utf8').match(
+      const css = home.match(
         /<link rel="stylesheet"[^>]*href="(\/assets\/[\w.-]+\.css)"/,
       )?.[1]
       if (!css)
@@ -198,13 +265,17 @@ export default function seo(rootDir, built) {
         institutionIndex(c.rows, built, css),
         ...c.rows.map((r) => institutionPage(r, p)),
       ]
-      for (const pg of pages) {
-        const dir = join(outDir, pg.path)
-        mkdirSync(dir, { recursive: true })
-        writeFileSync(join(dir, 'index.html'), pg.html)
-      }
       // GitHub Pages serves 404.html for any missing address. Not in the sitemap.
-      writeFileSync(join(outDir, '404.html'), notFoundPage(c.rows, css).html)
+      const files = [
+        ['index.html', home],
+        ...pages.map((pg) => [join(pg.path, 'index.html'), pg.html]),
+        ['404.html', notFoundPage(c.rows, css).html],
+      ]
+      const policy = contentSecurityPolicy(files.map(([, html]) => html))
+      for (const [file, html] of files) {
+        mkdirSync(dirname(join(outDir, file)), { recursive: true })
+        writeFileSync(join(outDir, file), withSecurityMeta(html, policy))
+      }
       const urls = [
         `  <url><loc>${SITE}</loc><lastmod>${built}</lastmod></url>`,
         ...pages.map(

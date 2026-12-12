@@ -29,26 +29,98 @@ const COUNTRY_REGION = {
   'United States of America': 'US',
   Canada: 'Canada',
   ...group('Europe', [
-    'Albania', 'Austria', 'Belarus', 'Belgium', 'Bosnia and Herz.', 'Bulgaria',
-    'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France',
-    'Germany', 'Greece', 'Greenland', 'Hungary', 'Iceland', 'Ireland', 'Italy',
-    'Kosovo', 'Latvia', 'Lithuania', 'Luxembourg', 'Macedonia', 'Moldova',
-    'Montenegro', 'N. Cyprus', 'Netherlands', 'Norway', 'Poland', 'Portugal',
-    'Romania', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden',
-    'Switzerland', 'Ukraine', 'United Kingdom',
+    'Albania',
+    'Austria',
+    'Belarus',
+    'Belgium',
+    'Bosnia and Herz.',
+    'Bulgaria',
+    'Croatia',
+    'Cyprus',
+    'Czechia',
+    'Denmark',
+    'Estonia',
+    'Finland',
+    'France',
+    'Germany',
+    'Greece',
+    'Greenland',
+    'Hungary',
+    'Iceland',
+    'Ireland',
+    'Italy',
+    'Kosovo',
+    'Latvia',
+    'Lithuania',
+    'Luxembourg',
+    'Macedonia',
+    'Moldova',
+    'Montenegro',
+    'N. Cyprus',
+    'Netherlands',
+    'Norway',
+    'Poland',
+    'Portugal',
+    'Romania',
+    'Serbia',
+    'Slovakia',
+    'Slovenia',
+    'Spain',
+    'Sweden',
+    'Switzerland',
+    'Ukraine',
+    'United Kingdom',
   ]),
   ...group('Middle East', [
-    'Egypt', 'Iran', 'Iraq', 'Israel', 'Jordan', 'Kuwait', 'Lebanon', 'Oman',
-    'Palestine', 'Qatar', 'Saudi Arabia', 'Syria', 'Turkey',
-    'United Arab Emirates', 'Yemen',
+    'Egypt',
+    'Iran',
+    'Iraq',
+    'Israel',
+    'Jordan',
+    'Kuwait',
+    'Lebanon',
+    'Oman',
+    'Palestine',
+    'Qatar',
+    'Saudi Arabia',
+    'Syria',
+    'Turkey',
+    'United Arab Emirates',
+    'Yemen',
   ]),
   ...group('Asia', [
-    'Afghanistan', 'Armenia', 'Azerbaijan', 'Bangladesh', 'Bhutan', 'Brunei',
-    'Cambodia', 'China', 'Georgia', 'India', 'Indonesia', 'Japan', 'Kazakhstan',
-    'Kyrgyzstan', 'Laos', 'Malaysia', 'Mongolia', 'Myanmar', 'Nepal',
-    'North Korea', 'Pakistan', 'Philippines', 'Russia', 'South Korea',
-    'Sri Lanka', 'Taiwan', 'Tajikistan', 'Thailand', 'Timor-Leste',
-    'Turkmenistan', 'Uzbekistan', 'Vietnam',
+    'Afghanistan',
+    'Armenia',
+    'Azerbaijan',
+    'Bangladesh',
+    'Bhutan',
+    'Brunei',
+    'Cambodia',
+    'China',
+    'Georgia',
+    'India',
+    'Indonesia',
+    'Japan',
+    'Kazakhstan',
+    'Kyrgyzstan',
+    'Laos',
+    'Malaysia',
+    'Mongolia',
+    'Myanmar',
+    'Nepal',
+    'North Korea',
+    'Pakistan',
+    'Philippines',
+    'Russia',
+    'South Korea',
+    'Sri Lanka',
+    'Taiwan',
+    'Tajikistan',
+    'Thailand',
+    'Timor-Leste',
+    'Turkmenistan',
+    'Uzbekistan',
+    'Vietnam',
   ]),
 }
 function group(region, names) {
@@ -60,7 +132,14 @@ function group(region, names) {
 // America — the buckets are geographic, so the raster keeps mainland France.
 const CLIP = { France: (lon, lat) => lon > -20 && lat > 30 }
 
-const CODE = { US: 'U', Canada: 'C', Europe: 'E', Asia: 'A', 'Middle East': 'M', Other: 'O' }
+const CODE = {
+  US: 'U',
+  Canada: 'C',
+  Europe: 'E',
+  Asia: 'A',
+  'Middle East': 'M',
+  Other: 'O',
+}
 // Antarctica has no bucket and is cut by LAT_BOT; the sub-antarctic dependencies
 // are dropped with it rather than shaded as a region nobody is classified in.
 const DROP = new Set(['Antarctica', 'Fr. S. Antarctic Lands'])
@@ -132,7 +211,10 @@ function inRing(lon, lat, r) {
   for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
     const [xi, yi] = r[i]
     const [xj, yj] = r[j]
-    if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi)
+    if (
+      yi > lat !== yj > lat &&
+      lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi
+    )
       inside = !inside
   }
   return inside
@@ -165,7 +247,8 @@ for (let r = 0; r < ROWS; r++) {
     for (let a = 0; a < SUB; a++)
       for (let b = 0; b < SUB; b++) {
         const lon = -180 + ((c + (a + 0.5) / SUB) * 360) / COLS
-        const lat = LAT_TOP - ((r + (b + 0.5) / SUB) * (LAT_TOP - LAT_BOT)) / ROWS
+        const lat =
+          LAT_TOP - ((r + (b + 0.5) / SUB) * (LAT_TOP - LAT_BOT)) / ROWS
         for (const k of world) {
           if (lat < k.bbox[1] || lat > k.bbox[3]) continue
           if (lon + 360 < k.bbox[0] || lon - 360 > k.bbox[2]) continue

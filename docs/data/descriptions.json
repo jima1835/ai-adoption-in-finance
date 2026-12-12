@@ -555,6 +555,46 @@
       "text": "Washington DC-based global alternative-asset manager investing across private equity, credit and investment solutions for institutional and private investors; listed on Nasdaq.",
       "basis": "drafted",
       "source_url": "https://www.carlyle.com/"
+    },
+    "APG": {
+      "text": "Dutch pension provider and asset manager, based in Heerlen and Amsterdam, administering pensions and investing on behalf of ABP and other Dutch pension funds.",
+      "basis": "drafted",
+      "source_url": "https://apg.nl/"
+    },
+    "Robeco": {
+      "text": "Rotterdam-based international asset manager, a subsidiary of ORIX Corporation, running fundamental, quantitative and sustainable investment strategies for institutional and private investors.",
+      "basis": "drafted",
+      "source_url": "https://www.robeco.com/"
+    },
+    "Baillie Gifford": {
+      "text": "Edinburgh-based investment manager owned and run as a private partnership, known for long-term growth equity investing on behalf of institutions, funds and investment trusts.",
+      "basis": "drafted",
+      "source_url": "https://www.bailliegifford.com/"
+    },
+    "D. E. Shaw & Co.": {
+      "text": "New York-based multi-strategy hedge fund and technology development firm founded by David E. Shaw in 1988, known for quantitative and discretionary investing.",
+      "basis": "drafted",
+      "source_url": "https://www.deshaw.com/"
+    },
+    "IMC Trading": {
+      "text": "Amsterdam-headquartered proprietary trading firm and market maker, founded in 1989, trading its own capital across equities, options and other listed products on exchanges worldwide.",
+      "basis": "drafted",
+      "source_url": "https://www.imc.com/"
+    },
+    "Apollo Global Management": {
+      "text": "New York-based, publicly listed alternative asset manager and retirement-services group, investing across credit, private equity and real assets, and owner of the insurer Athene.",
+      "basis": "drafted",
+      "source_url": "https://www.apollo.com/"
+    },
+    "Australian Retirement Trust": {
+      "text": "Brisbane-based profit-to-member superannuation fund formed by the 2022 merger of Sunsuper and QSuper, one of Australia's largest, serving Queensland public-sector and other members.",
+      "basis": "drafted",
+      "source_url": "https://www.australianretirementtrust.com.au/"
+    },
+    "Insight Partners": {
+      "text": "New York-based global software investor founded in 1995, providing venture capital and private equity to growth-stage technology and software companies.",
+      "basis": "drafted",
+      "source_url": "https://www.insightpartners.com/"
     }
   }
 }
