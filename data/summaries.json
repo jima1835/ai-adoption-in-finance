@@ -9,11 +9,11 @@
       "Stops short of scaling: governance is now formal, but no source names a production use case in the investment office, and there is no firm-wide production yet"
     ],
     "CalPERS": [
-      "The board's own material describes limited adoption: the 16 November 2026 Total Fund Portfolio Management program review lists 'Limited Artificial Intelligence (AI) adoption likely impacting our relative efficiency vs. peers' among its challenges",
-      "The 2026-27 Business Plan sets June 2027 targets for Generative AI solutions across Customer Services and GenAI strategies in customer service, health and investments; the Customer Services target, first set for June 2026, has slipped a year",
-      "Board education: an Accenture-led 'Reinvention with Generative AI' session in January 2025 and a Jefferies briefing on AI as a market phenomenon in January 2026",
-      "Confidence med: the record is the institution's own documents, consistent with each other, with no independent reporting",
-      "Stops short of piloting: no named pilot, tool or team deployment is public, the board's own material describes adoption as limited, and plan targets count as intent under METHODOLOGY §4"
+      "Named enterprise pilots in the board's own July 2025 deck: PERSy, an AI assistant secured within CalPERS' environment, and Computron were created in January 2025 (company claim)",
+      "Governance build-out: the Acceptable Use Policy gained AI and generative-AI guidelines and a cross-functional AI governance process was established in 2025; the FY2026-27 audit plan schedules an audit of the AI governance structure",
+      "The investment side lags: the November 2026 Total Fund Portfolio Management review lists 'Limited Artificial Intelligence (AI) adoption' among its challenges, and the investment data lead still hopes to bring AI capabilities online",
+      "Confidence med: every document is CalPERS's own, the pilots appear in a single slide deck, and no independent outlet has reported them",
+      "Stops short of scaling: the pilots are two enterprise productivity and service tools with no user count or daily-use claim, the Investment Office's own review calls adoption limited, and the Customer Services target is still a plan"
     ],
     "NBIM (Norges Bank Investment Management)": [
       "Most AI-advanced LP publicly",
@@ -25,7 +25,8 @@
       "ChatGPT Enterprise deployed to about 1,800 of 2,000 eligible staff: 83% activation, 84% sustained weekly use in 90 days",
       "528 custom GPTs built, 99th percentile against an industry median of 18",
       "Agent-versus-human experiments on real tasks including portfolio reconciliation, attribution and tariff scenarios, under a five-gate governance framework",
-      "Stops short of embedded: humans still frame and verify every output, and org structure is not yet redesigned"
+      "F26 Annual Report (May 2026): multiple AI tools rolled out with organization-wide training, AI added to a centralized knowledge platform, and the Board deepened its oversight of how AI is used (company claims)",
+      "Stops short of embedded: humans still frame and verify every output, org structure is not yet redesigned, and CPP's own F27 objective places AI's impact on investment decision-making ahead; confidence high"
     ],
     "GIC": [
       "Enterprise-wide ChatGIC, a secure ChatGPT, since 2023 — a rollout 'across the enterprise' that GIC's own FY2025/26 report dates to 2023",
@@ -49,14 +50,14 @@
     "Vanguard": [
       "Long AI history and a firm-wide structure around it: top-down 'AI champions' across client-facing, HR, legal and compliance, bottom-up 'digital ambassadors', and a documented ~$500M return reported by MIT SMR",
       "The dated shipped GenAI deployment is Client-Ready Article Summaries, market-perspective synopses rolled out to advisors in May 2025",
+      "Fortune's December 2025 interview with CIO Nitin Tandon: 97% of employees using AI tools, 75% weekly and 50% daily (company claim, Tandon's own figures; general productivity tools, not AI inside the investment process)",
       "Expert Insights, the GenAI portfolio-analysis tool that would put AI inside the investment process, launched in April 2026 in pilot with select advisors, with firm-wide rollout planned later in 2026",
-      "The contact-centre and stress-testing tools in Vanguard's own account carry no dated public source on this row",
-      "Stops short of scaling: the firm's own February 2026 maturity framework places it at 'augment' with autonomous 'action' still ahead, and one shipped GenAI use case plus a pilot is the lower of the two stages; confidence med"
+      "Stops short of scaling: the firm's own February 2026 maturity framework places it at 'augment' with autonomous 'action' still ahead, and the firm-wide usage figures rest on one voice and on productivity tools, so the lower stage is picked; confidence med"
     ],
     "Bridgewater Associates": [
       "AIA Labs, formed early 2023 and led by Co-CIO Greg Jensen, runs AI as production infrastructure inside the investment process",
       "AIA macro strategy went live late 2023 on a roughly $100M Pure Alpha sleeve, launched as a standalone roughly $2B fund in July 2024 using OpenAI, Anthropic and Perplexity models alongside proprietary systems, and managed about $4.5B at 11.3% annualized since inception as of July 2026",
-      "Own site adds an AIA Forecaster and Pocket Analyst Tool (undated company claim); a fine-tuned Qwen3-235B document-triage model is published but its production deployment is not publicly confirmed",
+      "Own site adds an AIA Forecaster and a Pocket Analyst Tool (company claim; write-up dated 19 May 2026); a fine-tuned Qwen3-235B document-triage model is published but its production deployment is not publicly confirmed",
       "October 2026: Hedgeweek, relaying Business Insider's account of a Bloomberg conference, reports AIA Labs is extending its AI-driven research capabilities and processes across the organisation, and founding partner Aaron Linsky called keeping autonomous agents from exposing the firm to security or operational risks an unresolved challenge",
       "Stops short of embedded: humans retain risk management, data acquisition and trade execution, so AI decides inside human guardrails, and no public evidence shows the org redesigned around AI"
     ],
@@ -64,7 +65,8 @@
       "AlphaGPT, Man Numeric's agentic system for generating, coding and backtesting quant signals, had produced several dozen signals approved for live trading by July 2025, running inside the same Investment Committee validation as human-generated strategies",
       "CIO put generative-AI adoption above 70% of employees in July 2024 (company claim), with GitHub Copilot for prototyping, ChatGPT being tested for document data extraction and hypothesis generation, and internal chatbots over Man's own codebase",
       "February 2026 Anthropic partnership named AI a firm-wide priority, putting Claude and Claude Code in front of portfolio-management teams globally",
-      "Stops short of embedded: Man states the system operates with substantial human oversight and 'we can't leave it unsupervised just yet', humans keep strategic direction and final decision-making, and no public evidence shows an org redesign"
+      "2026 company claims: half-year results list 'embedding cross-functional agentic workflows across the firm'; the CFO says agentic AI cuts research analysis time by 80% and describes a multi-model AI harness released in September 2026; operations' agent use is still at the testing stage",
+      "Stops short of embedded: Man states the system operates with substantial human oversight and 'we can't leave it unsupervised just yet', humans keep strategic direction and final decision-making, and no public evidence shows an org redesign; confidence high"
     ],
     "AQR Capital Management": [
       "Two dedicated ML strategies, Turing Equities and Turing Macro, launched 2023 and opened to outside capital in 2025",
@@ -74,16 +76,17 @@
       "Stops short of embedded: no public source shows the org redesigned around AI or decisions with no human in the loop, and a March 2026 Forbes profile has insiders calling AI 'evolutionary, not revolutionary'"
     ],
     "Schroders": [
-      "Genie, its first proprietary GenAI assistant, rolled out April 2023 and used daily by over 1,000 colleagues (company claim)",
+      "Genie, its first proprietary GenAI assistant, rolled out April 2023 and used daily by over 1,000 colleagues; in June 2025 Schroders said Genie, M365 Copilot and ChatGPTE are used by 3500 people every week (company claims)",
       "First Cut, a custom GPT producing first-pass company analysis, above 80% adoption across investment desks and saving an average 50 minutes per investor per day as of June 2025 (company claim)",
-      "ContextAI screens company reports against roughly 200 sustainability questions; GAiiA, an internal-only GenAI investment analyst, in production since June 2024 for Schroders Capital private-equity due diligence and draft memos",
-      "Stops short of embedded: GAiiA runs under 'continual and extensive human oversight', investors must check First Cut and ContextAI results, the one agentic system disclosed was a labelled prototype in June 2025, and no source shows an org redesign"
+      "ContextAI screens company reports against roughly 200 sustainability questions; GAiiA, in production since June 2024 for Schroders Capital private-equity due diligence, was used on more than 40 investment cases by July 2025, alongside a virtual Investment Committee Agent (company claims)",
+      "March 2026: Schroders wrote that its public-markets tools 'have since become embedded across our equity and credit desks', part of the daily workflow for hundreds of analysts and portfolio managers (company claim)",
+      "Stops short of embedded: every investment decision stays with experienced professionals, GAiiA runs under 'continual and extensive human oversight', the one agentic system disclosed was a labelled prototype in June 2025, and no source shows an org redesign; confidence med, every usage figure is Schroders' own"
     ],
     "T. Rowe Price": [
-      "Production in two functions: investment professionals use Chat TRP, rolled out as 'Investor Copilot' within months of late-2022 LLMs, and the chief data office has an LLM in live use structuring metadata to about 80 per cent before a human finishes the rest",
+      "Production in two functions: investment professionals have used Chat TRP, rolled out as 'Investor Copilot' within months of late-2022 LLMs and now being retired in favour of Claude, and the chief data office has an LLM in live use structuring metadata to about 80 per cent before a human finishes the rest",
       "August 2026 announcement created an Investment AI Solutions organization, T. Rowe Price Labs, and an enterprise AI and model risk governance function reporting to the chief risk officer",
-      "September 2026: T. Rowe Price and Anthropic announced Claude's expansion across the investment organization, with portfolio managers and analysts using it in research and developers adopting Claude Code to build investment tools (company claim, wire release)",
-      "Confidence held at med: the only penetration figures, 130-plus AI solutions and associate adoption above 70%, came from the Q2 2026 earnings call with no retrievable transcript, and the September 2026 release adds named tools but no usage figure",
+      "September 2026: T. Rowe Price and Anthropic announced Claude's expansion across the investment organization (company claim, wire release); The Baltimore Banner reported in November 2026 that the firm offers Claude to its workforce and is retiring ChatTRP",
+      "Confidence held at med: the only penetration figures, 130-plus AI solutions and associate adoption above 70%, came from the Q2 2026 earnings call with no retrievable transcript, and the Anthropic release and the Banner's report name tools but give no usage figure",
       "Stops short of embedded: the firm's published position requires 'clear boundaries between full automation and human sign-off', and agentic work is described as experimentation and as something that 'should occur this year'"
     ],
     "Balyasny Asset Management": [
@@ -94,28 +97,31 @@
       "Stops short of embedded: every public description is augmentation, BAMAgent requires human review before any material output is relied on, and no source shows AI making investment decisions without a human in the loop or the organisation rebuilt around AI"
     ],
     "MacArthur Foundation": [
-      "First internal policy for the Use of Artificial Intelligence established 2023 and published, standing up a presidentially appointed AI Tool Recommendation and Use Committee (AIRUC) that approves proposed AI uses and maintains a use library",
+      "Governance: its first internal AI policy, established 18 December 2023 and published, was revised in June 2025 and July 2026 and approved by the board's Institutional Policy Committee in September 2026; it establishes an AI Steering Committee keeping authorised and prohibited AI-tool lists",
       "Staff usage stays pocketed: analysing standard operating procedures for bottlenecks, reformatting data, identifying patterns, reviewing archives, chatbots to pressure-test strategy, and scenario planning",
-      "Reports 'most respondents have saved time using AI tools' in a staff survey (company claim, with no penetration figure, no daily-use claim and no named tool)",
+      "Reports 'most respondents have saved time using AI tools' in a staff survey and that it offered access and training for AI tools to all staff (company claims, with no penetration figure, no daily-use claim and no named tool)",
       "Stops short of piloting: its February 2026 account frames the past two years as 'guardrails, pilots, and exploration' and puts 'connecting governance and operations' in the next two, and the policy prohibits AI for grantmaking and hiring decisions"
     ],
     "PGGM": [
       "Customer-contact operation runs a live pipeline converting calls to text with one AI model, summarising with a second and quality-checking with an automated 'LLM judge'",
       "Firm-wide tooling under a named 'AI Accelerator' programme: over 70% of colleagues have worked with Microsoft Copilot, 20% use one or more of 90-plus internal AI assistants, and around 700 colleagues use the PGGM Intelligent Agent monthly (company claim)",
-      "IPE reported October 2024 that PGGM uses LLMs in ESG, generative AI in forecasting and ChatGPT for coding, without deployment detail; governance is still being built, with EU AI Act integration a future objective",
+      "IPE reported October 2024 that PGGM uses LLMs in ESG, generative AI in forecasting and ChatGPT for coding, without deployment detail",
+      "Governance is documented in PGGM's June 2026 blog, with an AI policy, an AI register and risk classification; Pension Management's May 2026 blog adds a pipeline, not production, of more than 150 identified use cases",
       "Stops short of scaling: customer service is the only department publicly named in production, penetration figures are cumulative or monthly rather than daily, and PGGM places itself in a first phase where AI is a smart assistant"
     ],
     "OMERS": [
-      "Own board and committee summaries record a Trusted AI Policy approved by the Member Services Committee in Q4 2024 and revised twice through May 2025, establishing the AI Governance Program",
+      "Own board and committee summaries record a Trusted AI Policy approved by the Member Services Committee in Q4 2024 and revised twice through May 2025, establishing the AI Governance Program; the Governance Committee re-approved it effective 1 June 2026",
       "At the Canadian Investment Review's 2026 Global Investment Conference, Mo Mirza disclosed an internally built AI platform, launched 'last May', now running up to 39 applications in production with more than 1,300 users and developers (company claim)",
       "Adoption managed through stakeholder feedback loops and technical controls",
+      "The 2025 Annual Report lists implementing new enterprise-wide AI and analytic tools among the CEO's 2025 achievements and says the Model Risk Framework was enhanced for responsible AI use (company claim; no tool named, no usage figure)",
       "Stops short of scaling: the figures rest on a single conference account characterizing the platform as seeing 'early adoption', no source discloses investment-team penetration, a named investment use case or firm-wide rollout, and the most recent automation case study still described embedding AI as exploratory"
     ],
     "BCI (British Columbia Investment Management Corporation)": [
       "Multiple AI use cases in daily production across investment and operations, named a strategic priority by its own executives",
       "Microsoft customer story records Copilot licences rotated from 300 to more than 570 users including the C-suite, with CTO Tony Payne citing over 22 solutions, over 2,300 person-hours saved, a 30% cut in audit-report writing effort, and an internal survey where 84% of respondents reported a 10-20% productivity increase (BCI's own survey in a vendor story)",
       "Own site describes AI agents in portfolio data software, a natural language interface over an infrastructure and renewable-resources dataset, forecasting models, bottom-up valuation and drafting deal alerts and memos, GenAI accessible to all global employees, and an in-house platform automating the full invoice lifecycle",
-      "Stops short of embedded: every source frames the tools as augmenting named human professionals, with no autonomous investment decision or org redesign described"
+      "Later company claims widen the record: an AI model extracting private-equity data from PDFs (November 2025), 'Over 90% of our people now use AI tools weekly' (June 2026), and deal teams using an AI-connected CRM daily (October 2026)",
+      "Stops short of embedded: every source frames the tools as augmenting named human professionals, with no autonomous investment decision or org redesign described, and the chief executive calls redesigning how work gets done 'the bigger shift we are starting'; confidence high"
     ],
     "HOOPP (Healthcare of Ontario Pension Plan)": [
       "Own CTO Q&A (2024) states AI is 'infused in some of our systems and processes', such as robotic process automation and information security tools, with Microsoft Copilot 'recently launched' and a HOOPP AI Lab also confirmed by the 2024 annual-results release",
@@ -124,11 +130,11 @@
       "Stops short of scaling: the same profile makes adoption the current project rather than the accomplished state, with soft adoption metrics and forward-looking flagship initiatives"
     ],
     "National Pension Service (NPS)": [
-      "Own September 2025 release announces an AI and Innovation Task Force led by its planning director, with fund management one of four divisions, to establish a top decision-making body and designate a Chief AI Officer",
-      "A June 2026 release reports NPS was the first public institution to set up an AI technology cooperation framework with Kakao and secure high-performance GPUs, which is compute and partnership build-out rather than a use case in service",
-      "Since then: a September 2026 LG AI Research agreement to develop and test an AI foreign-exchange analysis service, with no pilot said to be running, and an October 2026 AWS research-agent proof of concept on public data that completed two of three tasks, with application to fund work still to be discussed",
-      "Confidence held at med: both supporting sources are NPS's own releases, with no independent corroboration obtainable",
-      "Stops short of piloting: no public source names a pilot or limited deployment running inside the investment process, fund management is one task-force workstream, forward-looking releases count as intent, and a completed proof of concept that has not shipped stays in exploring"
+      "N-GPT, the generative AI built inside NPS, opened to all staff at the end of September 2026 on an internal network cut off from external networks, after a 100-employee pre-launch group; about 4,000 employees used it within a month, with 200,000 cumulative uses (company claim)",
+      "Governance is in place: an AI Ethics Charter adopted in 2025, the National Information Society Agency's AI-ethics compliance mark in August 2026, and a September 2025 AI & Innovation Task Force with fund management among its four divisions",
+      "The investment side remains at proof of concept: a Kakao cooperation framework and GPUs (June 2026), an LG AI Research agreement to develop and test a foreign-exchange analysis service (September 2026), and an AWS research-agent proof of concept that completed two of three tasks (October 2026)",
+      "Confidence med: every deployment fact is NPS's own release, and its usage figures are unaudited company claims",
+      "Stops short of scaling: one general-purpose tool one month after launch is not several production use cases used daily across the institution, the task bots are planned, and no tool is shown in use by the fund-management office"
     ],
     "ATP (Arbejdsmarkedets Tillægspension)": [
       "Only confirmed operational deployment is a generative-AI assistant that drafts call-summary notes for customer advisors",
@@ -138,11 +144,11 @@
       "Stops short of scaling: one production use case confirmed, confined to two administrative divisions rather than the firm as a whole, and no public source shows AI in daily production inside the investment process at all"
     ],
     "MassPRIM (Massachusetts Pension Reserves Investment Management Board)": [
-      "Public AI record is intent, not deployment",
-      "2024 objectives were to explore 'incorporating AI into PRIM's business processes and evaluate potential solutions' and to examine applications of large language models in investment analysis and monitoring, with staffers calling the work 'baby steps'",
-      "Coverage of the February 2025 annual board meeting states only that PRIM began exploring uses for AI and wants to continue exploring applications in 2025; fiscal-2026 results coverage from 4 August 2026 carries no operational AI update",
-      "Stops short of piloting: no source names a shipped pilot, a limited deployment in any team, an AI use policy or a governance committee, so neither half of the piloting bar is met",
-      "Confidence held at med: both supporting articles come from the same outlet and author, and PRIM's own board materials could not be read"
+      "Named pilot in PRIM's own minutes: in August 2025 the CIO reported Microsoft Copilot rolled out to a small pilot group within PRIM, with a firm-wide rollout named as the next step (company claim)",
+      "Governance build-out: fiscal 2025 focused on establishing governance and staff policies for AI, and the February 2026 minutes record a policy and framework created to guide staff in the use of AI",
+      "On the investment side, February 2025 minutes describe a probabilistic liquidity enhancement to strategic asset allocation built with Aiperion, an AI-based software system PRIM hires (company claim); the outcome of the first AI project, a 2024 knowledge source, is not on the record",
+      "Confidence med: the pilot, the policy and the Aiperion description all come from PRIM's own meetings, and the one independent outlet reports intent only",
+      "Stops short of scaling: the firm-wide Copilot rollout is never reported as done, no production use case is tied to a named team, and no usage figure or daily-use claim appears"
     ],
     "Franklin Templeton": [
       "November 2025 Wand AI partnership release says the firm spent the past year 'evolving from pilot programs to production deployments of intelligent agents across multiple departments', starting with priority use cases in investment teams (company claim)",
@@ -155,20 +161,21 @@
       "Own domain documents Motherbrain as firm-wide production tooling: a May 2024 post names deal management workflow, market analysis and monitoring, and talent sourcing, and says it lets anyone manage pipelines, add assessments and track advisors",
       "A July 2025 post says 'AI is already embedded in much of our infrastructure', naming automated due diligence and modeling, and describes a roadmap requiring AI literacy across investment professionals (first-party, uncorroborated)",
       "The same post caps the call: 20% of investment-professional users represent the lion's share of AI-connected prompts in Q1 2025, so daily generative-AI use is concentrated and the row rests on Motherbrain's deployment",
-      "Stops short of embedded: EQT states it is 'still unlikely that machines will fully automate investment decisions', Motherbrain ranks opportunities for a human to decide on, and the roughly 35-person AI transformation team Reuters reported in May 2026 is additive headcount, not structural redesign"
+      "Later EQT accounts confirm Motherbrain is still in service (Tech.eu, November 2025), and the 2025 annual report's CEO letter says AI adoption accelerated and names an agentic AI platform; the 2026 automation it is expected to enable is not counted (company claims)",
+      "Stops short of embedded: EQT states it is 'still unlikely that machines will fully automate investment decisions', Motherbrain ranks opportunities for a human to decide on, and the roughly 35-person AI transformation team Reuters reported in May 2026 is additive headcount, not structural redesign; confidence med, every stage source is EQT's own voice"
     ],
     "Amundi": [
       "Several AI uses in production in investment and trading (company releases and call): AI selects execution strategies at Amundi Intermediation, predictive tools help fixed-income portfolio managers choose bonds, AI is embedded in Know Your Broker, due diligence and RFP workflows, and an Investment Institute generative-AI allocation model saves half the analysis time",
       "On the H1 2026 call, per L'Agefi's Agefi-Dow Jones dispatch, CEO Valérie Baudson said more than 50% of staff use the internal AI platform every day (company claim); the 2025–2028 plan makes AI solutions a pillar, targeting 50 applications at scale and 80% regular staff users by 2028",
       "Earlier record: the ALTO Studio Compliance Assistance tool won 'The Most Promising Project Using Gen AI' at the October 2024 AM Tech Day Awards, WatersTechnology reported 500 Alto Studio users in March 2025, and the COO said in October 2025 that all employees have access and half use it weekly",
-      "Confidence med: the production uses rest on Amundi's own releases and call, and the daily-use figure is the chief executive's own statement carried by one news agency and absent from the transcript; WatersTechnology's 2025 count corroborates the platform, not the 2026 penetration",
-      "Stops short of embedded: Baudson's October 2025 AMF conference remarks keep final investment decisions firmly in human hands, with AI copilots as decision support, and no source shows decisions taken without a human or the organisation redesigned around AI"
+      "Governance is formal: the Artificial Intelligence Policy approved on 8 July 2025 establishes a Group AI Steering Committee that must approve every new AI system in advance, and employees may not use non-approved AI systems for professional purposes",
+      "Stops short of embedded: Baudson's October 2025 AMF conference remarks keep final investment decisions firmly in human hands, and no source shows decisions taken without a human or the organisation redesigned around AI; confidence med, the production uses rest on Amundi's own releases and call and the daily-use figure is the chief executive's own statement"
     ],
     "Citadel": [
       "The hedge fund Citadel LLC, distinct from market maker Citadel Securities, built the Citadel AI Assistant on licensed transcripts, filings, brokerage research and its own strategies; CTO Umesh Subramanian told Reuters on 3 December 2025 it was rolled out over the past year and is used regularly by nearly all equities investors (company claim)",
       "By May 2026 Head of Core Engineering Atte Lahtiranta described analysts using Claude for Excel to build and update coverage models and pressure-test their work (company claim); scaling rests on the year-long rollout plus this second tool, though the deployment evidence never reaches beyond equities",
-      "October 2026: Hedgeweek, relaying Business Insider, reports some Citadel investment teams have developed AI versions of themselves capable of independent research; interim CTO Andrew Janian said strict controls keep agents inside designated environments, and fundamental teams are encouraged to use AI to challenge ideas rather than formulate theses",
-      "Confidence held at med: the single penetration figure is a company claim scoped to equities investors rather than the whole firm, Reuters and Anthropic each carry Citadel's own statement, and citadel.com returned 403 on every page tried",
+      "October 2026: Hedgeweek, relaying Business Insider, reports some investment teams have developed AI versions of themselves under strict controls; in May 2026 Ken Griffin told a Stanford audience AI agents do weeks of finance work in hours or days (company claim; no team, tool or business line named)",
+      "Confidence held at med: the single penetration figure is a company claim scoped to equities investors rather than the whole firm, Reuters, Anthropic and Fortune each carry Citadel's own statement, and citadel.com returned 403 on every page tried",
       "Stops short of embedded: investment decisions remain for humans per Subramanian, with no public evidence of decisions taken without a human in the loop or an organisation redesigned around AI"
     ],
     "Two Sigma": [
@@ -180,8 +187,9 @@
     "CSOP Asset Management": [
       "Two Microsoft releases sixteen months apart document daily production across functions: by May 2024 a bespoke Azure OpenAI chatbot and email pre-classification were live for sales, senior management, HR and the operations middle office, credited with 20% better information retrieval and filtering out 80% of non-essential correspondence (company claims)",
       "By September 2025 an 'Intelligence Hub' on Azure AI Foundry and GitHub Copilot carried three named production tools: an ETF reporting portal (10 minutes to 30 seconds), trade-data extraction, and an analytics tool built by Deputy CEO and CIO Yi Wang generating trading ideas for internal reference",
+      "A BytePlus case study dated December 2025 describes multi-agent research workflows producing ETF strategy briefs and weekly reports, and an MCP hub cutting investment-research data retrieval from hours to minutes (vendor and company claims)",
       "Governance is a deployment gate rather than a published policy: IT review for security, compliance and core AI principles",
-      "Stops short of embedded: humans make the call on the investment tool's ideas, with no autonomous decisions or org redesign shown; confidence held at med as every fact rests on Microsoft-authored vendor pages"
+      "Stops short of embedded: humans make the call on the investment tool's ideas, with no autonomous decisions or org redesign shown; confidence held at med as every fact rests on vendor-authored pages, Microsoft's and BytePlus's"
     ],
     "State Street Investment Management (SSGA)": [
       "Own January 2026 article by the Global Head of Research and Head of Data and Analytics states ML and AI are integral to the investment process, from trading to forecasting (company claims)",
@@ -193,9 +201,9 @@
     "Millennium Management": [
       "Anthropic's August 2026 announcement says Claude and Claude Code are used broadly across Millennium today, spanning trading desks, engineering and core functions across the firm's 340+ investment teams (company claim)",
       "Millennium's own February 2026 interview names a second system in service, an internally built search platform for proprietary content; behind it sit a Global Head of AI, Technology since October 2023, centralized and federated AI teams, and a global AI lab announced June 2026",
-      "September 2026: Hedgeweek, relaying Business Insider, reports about 1,600 AI digital twins deployed and the tool made available to more than 7,000 employees including investment professionals; Millennium says 97% of a 150-plus-person pilot interacted with their twin daily, and the twins cannot make decisions on behalf of employees",
-      "Confidence held at med: every claim about how widely AI is used is first-party, with no independent reporting of penetration, daily use or a named investment-process use case; the twin deployment count is reported, but the daily-use figure is the firm's own",
-      "Stops short of embedded: the digital risk analyst co-developed with Anthropic is still being built and piloted, logs its reasoning, tests actions in sandboxes, and requires human experts to approve decisions"
+      "September 2026: Millennium's own Q&A says a digital twin was made available to every employee who wants one, with more than 1,600 in use and 97% of a first group of over 150 users interacting daily; Hedgeweek, relaying Business Insider, reported the rollout to more than 7,000 employees",
+      "Confidence held at med: every claim about how widely AI is used traces to Millennium itself, through its own pages, Anthropic's announcement and Business Insider's account, with no independently measured usage figure or named investment-process use case in production",
+      "Stops short of embedded: the digital risk analyst co-developed with Anthropic is still being built and piloted and requires human experts to approve its decisions, and the first AI Teammates, live and in production, act only within limits their teams set"
     ],
     "Fidelity Investments": [
       "Chief Investment Officer reported October 2023 that Saifr, introduced by Fidelity Labs, is used by portfolio managers, sales and other staff to flag brand, reputational and regulatory risk in communications as they are drafted",
@@ -217,18 +225,18 @@
       "Stops short of scaling: no headcount, adoption percentage or firm-wide scope disclosed, both use cases sit in enterprise productivity and HR rather than the investment process, and the CTO and CFO investment-side language is conditional, read as intent"
     ],
     "M&G": [
-      "Microsoft customer story dated June 2025 records Microsoft 365 Copilot going from 300 licensed pilot users to 600 staff, and GitHub Copilot credited with 11% of a 22% development-time reduction",
-      "PRAI, an AI code-review tool, scanned over 2 million lines of code and flagged 3,500 issues in five months; Head of Performance Oversight reports 25% less touch time on customer inquiries",
+      "Microsoft customer story dated June 2025 records Microsoft 365 Copilot going from 300 licensed pilot users to 600 staff, GitHub Copilot credited with 11% of a 22% development-time reduction, and PRAI, an AI code-review tool (company claims, carried on the vendor's page)",
       "WatersTechnology reports M&G Investments moving equity research to Bloomberg Research Management Solutions, an AI research engine over more than 400 million company documents, after building a data lake",
       "M&G's own site describes a standing cross-functional AI Governance Forum that reviews and evaluates AI use cases",
-      "Stops short of scaling: 600 Copilot users is a pocket, the vendor page frames the rollout as still expanding, Bloomberg RMS augments research rather than making live decisions, and three fetched results announcements mention no AI at all"
+      "Half-year 2026 results (September 2026) set out AI strategic pillars and initial processes with figures, including a 30% research cycle time reduction; the CEO said it is 'a bit too early to start talking about what the returns are' (company claims)",
+      "Stops short of scaling: 600 Copilot users is a pocket with no firm-wide usage figure, the half-year figures come from one results deck and call and mix measured outcomes with opportunities and targets, and Bloomberg RMS augments research rather than making live decisions; confidence med"
     ],
     "AllianceBernstein": [
       "WatersTechnology reported December 2023 that AB had boosted the accuracy of its generative AI models to 95%, fine-tuning that implies deployed models being measured",
-      "July 2024 firm-wide Chief Artificial Intelligence Officer role for Andrew Chin, an operating-committee member placed under the COO rather than a technology executive",
-      "COO Karl Sprules framed the appointment around AI enhancing investment-research, operational and business procedures; a company claim naming no underlying use cases or their reach",
+      "July 2024 firm-wide Chief Artificial Intelligence Officer role for Andrew Chin, an operating-committee member placed under the COO rather than a technology executive; the announcement names no underlying use cases or their reach",
       "Fortune's September 2025 profile corroborates the reporting line and deliberate placement, but its most concrete statement is forward-looking about reimagining workflows",
-      "Stops short of scaling: no source names multiple production use cases, gives a user or penetration figure, or shows daily firm-wide use"
+      "2026 company claims: on the Q1 call AB described AI in adviser workflows, client servicing, RFPs and marketing, adding 'I cannot put a number on it yet'; Chin's October 2026 white paper says AB is building an investment intelligence platform",
+      "Stops short of scaling: the uses AB names as running sit in private-wealth servicing and distribution with no user, penetration or daily-use figure, and the investment-side platform is described as being built rather than shipped; confidence med"
     ],
     "Ares Management": [
       "February 2026 conference transcript: CEO Michael Arougheti says Ares looked at about 160 viable use cases and is actively deploying about 25 across front, middle and back office",
@@ -238,17 +246,18 @@
       "Stops short of embedded: every named use case augments people who still own the work, and no source shows an investment decision without a human in the loop or the organisation redesigned around AI"
     ],
     "Aberdeen Group (abrdn)": [
-      "Half-year 2026 report, July 2026, says AI is emerging as a meaningful enabler across the Group and that Copilot is being rolled out with strong adoption to date",
-      "CEO Jason Windsor says Copilot Premium is being rolled out and colleagues report meaningful time savings; every internal-adoption statement is first-party and uncorroborated",
+      "Half-year 2026 results presentation (July 2026) lists 'AI in operation across our businesses today': enterprise-wide MS Copilot, call summarisation, process automation, code generation, fund commentary generation and equities research and insights (company claims)",
+      "It reports usage up 2x since November 2025, one hour saved per user per day, Copilot Premium available to 100% of colleagues, and 97% of users 'Active', the last based on an initial pilot of more than 1.2k people (company claims)",
       "Governance documented earlier: the July 2024 University of Edinburgh research companion project sits under abrdn's AI Governance Framework",
-      "Stops short of scaling: the investment-process tool is still pre-production, an alpha test model and later prototype with no evidence of live research use, the assistant is described as rolling out rather than deployed, the two prior results announcements carried no internal-AI content, and Windsor's framing is forward-looking"
+      "Confidence med: the evidence is detailed and recent, but all of it is Aberdeen's own voice",
+      "Stops short of scaling: the use-case inventory is one slide naming no team, the one adoption rate comes from a pilot cohort and the 100% figure measures provisioning, the investment-process research companion is still pre-production, and Windsor's framing is forward-looking"
     ],
     "Legal & General": [
-      "H1 2026 call, August 2026: group CEO Antonio Simoes says L&G launched an AI-driven agent desktop in the retail business that is now driving efficiency improvements",
-      "L&G reported being the first large UK provider approved for the FCA targeted support regime, launched with AI-driven nudges supporting customer decisions",
+      "H1 2026 call, August 2026: group CEO Antonio Simoes says L&G launched an AI-driven agent desktop in the retail business that is now driving efficiency improvements, and that its FCA targeted-support offering launched with AI-driven nudges supporting customer decisions",
       "October 2025 Microsoft announcement documents Dynamics 365 Contact Center with Copilot transcription and case summaries, first phase covering workplace savings, retail protection and annuities across 12.4 million customers",
-      "June 2026 three-year expansion states L&G will continue to deploy Microsoft 365 Copilot to all 10,000 employees globally",
-      "Stops short of scaling: production use cases sit inside Retail, the Copilot deployment is described as continuing with no penetration figure, no AI appears in the asset-management investment process, and no policy, committee or responsible-AI framework was found"
+      "June 2026 three-year expansion states L&G will continue to deploy Microsoft 365 Copilot to all 10,000 employees globally; a February 2026 employer newsletter says Copilot Chat is now available to everyone (company claim; availability, not a usage figure)",
+      "Governance is evidenced at board level: the Enterprise Transformation Committee's remit covers the technology strategy including Data and AI, and its 2025 report records oversight of AI developments; no published AI use policy or responsible-AI framework was found",
+      "Stops short of scaling: every production use case sits inside Retail, the Copilot deployment is described as continuing with no penetration figure, and no AI appears in the asset-management investment process; confidence med, every source is L&G's own voice"
     ],
     "Ameriprise Financial": [
       "In production across the advisor force, per the Q2 2026 call: CEO Jim Cracchiolo says e-meeting automation saves advisors 10 to 20 hours weekly, meeting summarization five to 10, Copilot Premium two and a half, with about 6,000 advisors already using them (company claims)",
@@ -258,16 +267,18 @@
       "Stops short of scaling: metricked deployments are advisor-facing and reported as absolute counts with no total or penetration rate, cross-segment mentions name no tool, governance is one passing reference, the one investment-process statement names no tool, team or usage figure, and further agents are future tense"
     ],
     "DWS Group": [
-      "Own quarterly results calls are the only public record, and describe readiness and experimentation rather than a shipped use case",
-      "FY2025 call, January 2026: CFO Markus Kobler says DWS exited its own cloud and migrated into Deutsche Bank's environment, freeing resources for automation and AI, a resourcing statement",
-      "Three months later CEO Stefan Hoops frames the firm as only now ready to apply AI to investment management after years ordering data and processes; Kobler cites a range of initiatives naming no tool, team, vendor or metric",
-      "Stops short of piloting: across four quarterly calls checked no named pilot, limited deployment, AI use policy or governance committee appears, and progressing a range of initiatives reads as intent"
+      "DWS's own reports record a generative-AI assistant in use and then rolled out company-wide: the Annual Report 2025 says teams are using M365 Copilot, and the Half Year Report 2026 says Copilot was rolled out company-wide (company claims)",
+      "Management still describes AI in investment management as experimentation: on the Q1 2026 call CEO Stefan Hoops said 'we're experimenting on what it means for investment management'; in August 2025 he called AI above all an efficiency tool",
+      "Placed at piloting on the deployment leg alone: no AI use policy or governance body is disclosed, so the governance half of the bar is unevidenced",
+      "Confidence low: both deployment statements are single sentences in DWS's own reports, no independent source reports the rollout, and the Copilot provision may run through Deutsche Bank's environment",
+      "Stops short of scaling: the one named tool is a general productivity assistant with no seat count or usage figure, and no production use case is tied to a named team or to the investment process"
     ],
     "Victory Capital": [
-      "Public AI record is organizational intent rather than deployment",
-      "March 2026 appointment of Molly Weiss as Chief Technology Officer and Head of Digital Innovation, an Executive Committee seat carrying responsibility for the AI framework and the data and analytics platform",
-      "Q2 2026 results call: Chairman and CEO David Brown lists AI among spending priorities alongside product development and technology",
-      "Stops short of piloting: no named pilot, internal tool, AI use policy or governance committee in any source read, no adoption figure, the AI framework is a responsibility being assigned, and the Q4 2025 and Q1 2026 calls mention AI not at all"
+      "FY2025 Form 10-K (February 2026) states 'We use, and are expanding our use of, machine learning and AI technologies in our research and processes', where the FY2024 filing said only 'We may use artificial intelligence' (company claim)",
+      "The 2026 proxy statement credits the Chief Legal Officer with the continued evolution of the company's framework for the use of AI and the product function with 'deploying AI to improve productivity'",
+      "March 2026 appointment of Molly Weiss as Chief Technology Officer and Head of Digital Innovation, with responsibility for the AI framework and the data and analytics platform; on the Q2 2026 call the CEO lists AI among spending priorities",
+      "Confidence med: every source is Victory's own filing, release or call",
+      "Stops short of piloting: no named pilot, internal tool, team-level deployment or usage figure is disclosed, the AI-use framework's content is not published, and the filings' AI sentences are general statements in business and risk sections"
     ],
     "J.P. Morgan Asset Management": [
       "Paperjam, 29 October 2026, from head of AI product management Edward Ralph: about 750 investment professionals use Spectrum IQ weekly, 70% to 80% of the relevant investment workforce, usage up fivefold in 2026, and the Smart Monitor daily briefing reaches more than 500 (company claims)",
@@ -280,8 +291,8 @@
       "Q1 2026 call: CEO Jon Winkelried says engineers in TPG's own tech group built LLM-based tools rolled out systematically to the firm",
       "Winkelried claims approaching 80% of the firm now uses these tools on an active daily basis; a first-party figure that could not be corroborated externally",
       "Lab 39, TPG's in-house AI team since 2019, built Samantha, an agentic platform used to interrogate the firm's own research and diligence data",
-      "TPG says the investment decision ultimately remains with the humans in the room, with AI a supplement to the discussion",
-      "Stops short of embedded: no autonomous decisions and no org redesign are claimed, and the assistant meant to give the investment committee a weekly risk and opportunity report is described in future tense, counted as intent"
+      "OpenAI's July 2026 customer video quotes TPG's David Bessel that his team uses ChatGPT daily for market studies (vendor-published); on the Q3 2026 call the finance chief cited productivity benefits from firm-wide AI initiatives (company claim)",
+      "Stops short of embedded: the investment decision remains with the humans in the room, no org redesign is claimed, and the assistant meant to give the investment committee a weekly risk and opportunity report is described in future tense; confidence med, the firm-wide figures are TPG's own"
     ],
     "Manulife Investment Management": [
       "Public-markets investment teams use the proprietary AI Research Assistant in daily research workflows; more than two-thirds of public-markets investment personnel were using AI as of 31 August 2025 (company claims)",
@@ -309,28 +320,31 @@
       "Stops short of scaling: no use case, tool or system is named anywhere in the public record, no penetration, headcount or daily-use figure is disclosed, and no independent source corroborates it, so the asserted range of processes cannot be tested against the scaling bar"
     ],
     "Azimut Holding": [
-      "Goal Based Plan launched October 2024, a named AI platform built with Wealthype that Azimut's own financial advisers use to combine client data with instrument characteristics and produce goal-based allocations",
-      "A January 2024 roadmap promised three tools across investment, commercial and operational processes; only the Wealthype portfolio-construction tool has public evidence of shipping, the other two read as intent",
-      "Confidence med: the production claim rests on a single company source with no independent corroboration or adoption metrics, held above low because that source is a primary, dated, on-point disclosure",
-      "Stops short of scaling: exactly one use case is publicly confirmed in production, no penetration, usage-frequency or headcount figure is disclosed, no AI use policy or governance body appears in public governance material, and no source after October 2024 confirms it is still live"
+      "Goal Based Plan launched October 2024, a named AI platform built with Wealthype that scores the relevance of client goals for Azimut's adviser network, with the adviser integrating the proposal",
+      "Azimut's November 2026 investor presentation names a second system, Azimut Finder, a generative AI chatbot through which advisers can pose complex financial questions, and describes an Azimut Innovation Lab (company claims)",
+      "Confidence med: the production claims rest on the company's own launch release and investor presentation, with Milano Finanza relaying the same accounts, and no independent corroboration or adoption metrics",
+      "Stops short of scaling: no source discloses how many advisers or clients use either system, both serve the adviser network rather than portfolio management, risk or operations, and no AI policy or governance body is dated"
     ],
     "Ilmarinen": [
-      "Entire public AI record is governance and strategy, published in a two-week burst in February 2024 and not advanced since",
-      "February 2024: five principles for responsible AI use covering humans leading AI, transparency and explainability, equal customer service, good governance and trustworthy secure systems, with Maija Nikula named the director responsible for enterprise architecture, information security and AI development",
-      "Seventeen days earlier a strategy piece by technology and development director Mikko Lantto argued organisational readiness rather than the technology function determines adoption, naming no tool, team or deployment",
-      "Stops short of piloting: neither page nor the FY2025 results, H1 2026 interim report or news archive names a tool, a team pilot, a user count or AI inside a named process, so the governance half has no deployment half; confidence med"
+      "Governance is board-owned: five principles for responsible AI use published February 2024, approved and re-evaluated at least annually by the board, with a named director responsible for AI development",
+      "The 2024 Report on Operations says a working group identified several dozen AI use cases, that some 'have already been put into production', and that AI training was arranged for all employees (company claim)",
+      "The 2025 financial statements say Ilmarinen invested significantly in improving business processes by means of AI (company claim)",
+      "Confidence med: every source is Ilmarinen's own voice, consistent across three annual documents, with no independent reporting on its internal AI",
+      "Stops short of piloting: no named tool, team, process or user count is disclosed anywhere, so the production claim cannot be tied to a specific deployment and the lower of two stages is picked"
     ],
     "ADIA (Abu Dhabi Investment Authority)": [
-      "2023 Review describes a Quantitative Research & Development team of about 100 experts spanning quantitative analysis, data science and AI, developing investment strategies through a peer-reviewed scientific process",
-      "Data analytics and quantitative capabilities significantly deepened across the organisation, particularly in the Core Portfolio and Fixed Income Departments",
-      "2024 Review puts QRD past 125 professionals, records AI, machine learning and systematic investing roles as more than half of new hires, and reports new systematic market-neutral and directional strategies plus data platform unification",
-      "Stops short of piloting: every AI disclosure is hiring, skills and academic partnership, shipped strategies are described as systematic and never as AI- or ML-driven, and no internal tool, named pilot, user count, policy or committee appears"
+      "ADIA's 2025 Review (September 2026) says the Real Estate Department was piloting tools to improve productivity and generate insights during 2025, and that Fixed Income continued developing AI-driven research platforms (company claim)",
+      "2023 Review, in a December 2024 account, put the Quantitative Research & Development team at around 100 experts spanning quantitative analysis, data science and AI",
+      "2024 Review puts QRD past 125 professionals, records AI, machine learning and systematic investing roles as more than half of new hires, and reports new systematic strategies and a unified data platform",
+      "Confidence med: the pilots rest on ADIA's own Review, and the one independent account corroborates capability, not deployment",
+      "Stops short of piloting: no pilot or tool is named, no user count or adoption metric is given, and no AI use policy or governance body is disclosed, so neither half of the bar is met in full"
     ],
     "Investcorp": [
       "Only named shipped deployment sits at Investcorp Strategic Capital Group, the roughly $1.5B GP-stakes arm, which announced a partnership with generative-AI diligence platform DiligentIQ in September 2024",
       "Investment Partner Tim Osnabrug calls ISCG early adopters who have seen the transformative power of AI in operations; a limited deployment in one team rather than firm-wide production",
-      "June 2026 AI Investment Framework is a scoped position across Private Equity, Real Assets and Credit, with CIO Rishi Kapoor claiming AI is being embedded from sourcing and diligence through portfolio management",
-      "Stops short of scaling: that claim names no internal tool, user or penetration metric and no evidence of daily use, the framework's use-case material is an unreadable image-only PDF, and the one verifiable use case covers about $1.5B of a $62B platform"
+      "June 2026 AI Investment Framework, applied across Private Equity, Real Assets and Credit, says AI is deployed across the investment lifecycle; CIO Rishi Kapoor says Investcorp is embedding AI from sourcing to value creation (company claims)",
+      "Executive Chairman Mohammed Alardhi said in a July 2026 video interview that staff who need it have tools such as ChatGPT or Anthropic's, and that the next step is to go process by process (intent)",
+      "Stops short of scaling: no named internal tool, user metric or daily use across the investment teams, and the one verifiable use case covers about $1.5B of a roughly $65B platform; confidence low, every source is Investcorp's own voice"
     ],
     "ExodusPoint Capital Management": [
       "Hedgeweek, 30 September 2026, relaying Bloomberg and a firm statement: more than 80% of employees use the proprietary AI platform Atlas each week, and Claude Code saves the operations team about four analyst hours per day on average (company claims)",
@@ -349,7 +363,8 @@
       "Own 22 October 2025 release: full-scale business use of the in-house-built research assistant AIR began that day inside the investment division",
       "The macro research group gathers macro-economic news and prepares internal summaries and the credit bond group builds market analysis and issue evaluation, drawing on Azure, AWS and Google Cloud models over secure internal networks",
       "Firm projects roughly 50,000 hours a year of efficiency gains in the investment division; Nikkei reported about 20 use cases, about 14 hours saved per person monthly, and later that past investment decisions are being fed to AI agents",
-      "Stops short of scaling: the same release places company-wide use in the future, production is confined to two named groups in one division, no user-count or daily-use figure exists, the July 2026 neoAI project is written as work under way, and no AI policy or committee was found"
+      "The firm's Sustainability Report (December 2025) says the tool was introduced across the whole investment department, with every member able to use it (company claim; no usage figure)",
+      "Stops short of scaling: the same release places company-wide use in the future, documented production is confined to one division, no user-count or daily-use figure exists, the July 2026 neoAI project is written as work under way, and no AI policy or committee was found"
     ],
     "Daiwa Asset Management": [
       "Two named AI systems built for its own compliance and document-review work, both co-developed with LegalOn Technologies",
@@ -430,10 +445,10 @@
     ],
     "Tianhong Asset Management": [
       "Press, 7 July 2025: integrated research platform TIRD live since 2024 and now the base layer of industrialised equity research, running closed-loop research-task management and an intelligent investment cockpit",
-      "Press, 23 December 2025: the quant research system iterated fully to an AI stage, with over 70% of excess-return factors from AI learning across 19 index-enhancement funds totalling over RMB 12.084bn at end-Q3 2025 (company claims)",
-      "A production use case putting AI-derived factors behind live investment decisions on material capital; separately named in the 4 March 2025 census of completed private DeepSeek deployments",
+      "Press, 23 December 2025: the quant research system iterated fully to an AI stage, with over 70% of excess-return factors from AI learning across 19 index-enhancement funds totalling over RMB 12.084bn at end-Q3 2025 (company claims), a production use case on material capital",
       "October 2026 press: an 'AI researcher' AI Challenge module embedded in TIRD attends the research team's morning meeting and questions researchers whose views diverge from sell-side, buy-side and past internal research; it challenges rather than decides",
-      "Stops short of embedded: industry and style deviation is clamped very tightly around the AI factors rather than models running unsupervised, no source describes decisions taken without a human or an organisation redesigned around AI, and no daily-usage rate for TIRD is disclosed"
+      "December 2026 press carries the CIO's account of a three-layer engine privately deployed on the self-built THai platform, on which business teams build their own agents, with a research-report agent said to cut researchers' manual work by 70% (company claims)",
+      "Stops short of embedded: Tianhong states as a firm rule that AI does not make decisions directly or face end clients, deviation is clamped very tightly around the AI factors, and no source describes an organisation redesigned around AI; confidence med, every source relays Tianhong's own account"
     ],
     "Ping An Fund Management": [
       "A 31 May 2026 report has the IT head describe a large-model platform extracting report key points and comparing logic within seconds, giving research staff individualised Agent tools for stock, industry and advisory analysis (company claims)",
@@ -449,16 +464,18 @@
       "Stops short of piloting: that agent architecture, which would make the research process an autonomous, compliance-embedded digital production line, is explicitly future, no admissible source names a shipped AI use case, tool, AI use policy or governance committee, and its closed-loop control paragraph carries no AI vocabulary"
     ],
     "Penghua Fund Management": [
-      "A 24 December 2025 report, carrier tier unresolved, says the firm and a listed vendor jointly brought live the Alpha version of what they call the industry's first AI-native new-generation TA fund-clearing system, integrating the firm's self-developed large model (company claim)",
-      "The 16 August 2026 roundup carries the firm's account of a self-developed intelligent research platform giving portfolio managers real-time decision support, but that passage uses no AI, large-model or generative vocabulary",
-      "November 2026 press reports tenders for compute servers and a storage system and quotes a forward-looking plan for a commercial-plus-open-source model matrix and plug-in library built on models such as DeepSeek: a purchase and a plan",
-      "Stops short of piloting: the one named model deployment is an Alpha version inside a single back-office settlement system rather than a pilot across investment teams, no AI use policy, governance committee or use-case pipeline is disclosed, and the firm is verifiably absent from the 5 March 2025 census"
+      "A 24 December 2025 press report says the firm and a listed vendor brought live the Alpha version of an AI-native TA fund-clearing system that integrates Penghua's self-developed large model for intraday anomaly monitoring (company claim)",
+      "A 9 February 2026 press interview reports an asset-management business agent with an intelligent research assistant for researchers, and agents applied in compliance review of marketing materials and in advisory (company claim)",
+      "In its own signed November 2025 article Penghua says it applies AI in middle-platform management with a commercial plus open-source model matrix; November 2026 press reports tenders for compute servers and a storage system",
+      "Confidence med: the deployments are carried by two bylined national financial papers, but every fact in them is Penghua's or its vendor's own account",
+      "Stops short of piloting: no source discloses an AI use policy, a governance committee or a scoped use-case programme, which is piloting's second prong, and the named systems carry no user counts"
     ],
     "Korea Teachers Pension": [
-      "A 7 April 2026 management-innovation plan on its own newsroom sets the goal of becoming an AI- and digital-based intelligent pension and welfare service institution, a destination rather than a shipped use case",
-      "Three days later it announced an AI innovation advisor, called a first for a Korean public institution, with a human-AI cooperative governance model to be built (company claim); the innovation body launched 27 May 2026",
-      "Confidence med: all three events rest on the fund's own releases, unreadable past their titles, with no independent outlet reporting on its internal AI",
-      "Stops short of piloting: no source names an AI system, model or vendor running inside the fund's own work, the advisor announcement discloses no tool, user population or scope, and the investment-process AI it wants, AI-assisted allocation and early-warning risk indicators, is future-tense"
+      "Own 2026 work report to the Ministry of Education lists among 2025 results strategic asset allocation carried out with a generative-AI-based global asset-allocation platform, said to cut research time by 99% (company claim)",
+      "Governance build-out dated in the same report: an AI use roadmap (October 2025), an AI convergence security team (November 2025), a generative-AI contact-centre counselling-support system (December 2025) and a task team for a firm-wide AI transformation plan",
+      "Publicly, investment AI is still future tense: the January 2026 release says the fund will derive asset allocation from AI and ALM, and in April 2026 it appointed an AI innovation advisor to its innovation board (company claim)",
+      "Confidence med: everything rests on the fund's own documents, the platform has no product name or vendor, and no independent outlet has reported its internal AI use",
+      "Stops short of scaling: one unnamed investment platform plus back-office systems is contained use, firm-wide AI adoption is still a 2026 plan, and no usage figure or daily-use claim is given"
     ],
     "Invesco Great Wall Fund Management": [
       "Completed private on-premise deployment of the open-weight DeepSeek-R1 model, confirmed February 2025 by the firm's own IT head and corroborated a month later by press naming it among roughly twenty managers",
@@ -475,7 +492,7 @@
     ],
     "XTX Markets": [
       "Deep-learning models run as the production trading system; the 22 February 2024 release launching machine learning division XTY Labs sets its mission as integrating successful models into the market to enhance trading strategies",
-      "First-party compute: 100,000 cores and 20,000 A/V100 GPUs at launch, over 25,000 GPUs and 650 petabytes of usable storage by January 2025, and over EUR 1bn committed that month to a first owned data centre",
+      "First-party compute: 100,000 cores and 20,000 A/V100 GPUs at launch, over 25,000 GPUs and 650 petabytes of usable storage by January 2025, and over EUR 1bn committed to a first owned data-centre campus, whose first data centre opened in November 2026 housing its deep-learning compute",
       "A September 2025 post on in-house filesystem TernFS reports more than 500PB across three data centres, with all machine learning driven out of it by mid-2024",
       "Stops short of embedded: no source states XTX trades without a human in the loop or that the organisation was redesigned around AI, and the XTY Labs release frames the residency as a route into the core quant team"
     ],
@@ -486,15 +503,17 @@
       "Stops short of embedded: no fetchable source states HRT trades without a human framing and verifying the models, or that the firm was reorganised around AI"
     ],
     "Jane Street": [
-      "Its own undated machine learning page states that its team creates the neural network models driving trading strategies and that the firm runs tens of thousands of high-end GPUs against 400 billion daily filled dollars (company claim)",
+      "Its own undated machine learning page states that its team creates the neural network models driving trading strategies, run on tens of thousands of high-end GPUs (company claim); its tech blog dated the claim on 13 October 2026: 'Neural networks are a tool we use heavily in many trading strategies'",
       "Two dated vendor releases corroborate: an approximately $6 billion AI cloud agreement in April 2026, and a May 2026 post saying Jane Street has relied on that vendor since 2024 to train its next generation of trading models",
-      "A second use case in engineering: its own blog reports an in-house Claude Code-like tool, AIDE, in May 2026, and a designer iterating on internal apps with Claude instead of Figma",
-      "Stops short of embedded: no fetchable source states Jane Street trades without a human framing and verifying the models, or that the firm was reorganised around AI"
+      "A second use case in engineering: its own blog reports an in-house Claude Code-like tool, AIDE, in May 2026; a September 2026 post names an AI Assistants team and AIDE Mint, whose agents' code changes 'didn't consistently make it into production'",
+      "Stops short of embedded: no fetchable source states Jane Street trades without a human framing and verifying the models, or that the firm was reorganised around AI; confidence med, every counted source is Jane Street's own domain or its vendor's"
     ],
     "Flow Traders": [
-      "Own 4Q and FY 2025 results, 12 February 2026: expanded investment in intelligent system management, deploying a dedicated deep learning initiative applied to trading strategies, and accelerating deployment of AI-supported analytics, with no named tool, team or penetration figure",
-      "A 28 July 2026 vendor release names a co-head of the recently announced AI and deep learning division and confirms dedicated compute for training foundation models, while saying the firm is only now preparing to go live with that division",
-      "Stops short of piloting: the most recent own disclosure, 2Q 2026 results of 30 July 2026, contains no present-tense AI deployment, only talent attraction and a Horizon 2030 ambition with a progress update intended at full-year results, and no source names a shipped use case, pilot, AI policy or governance body"
+      "Half Year Report 2026 says AI and machine learning are 'increasingly embedded' across trading strategies, research processes and operational activities, refers to generative AI across internal functions, and says AI models fall under validation frameworks (company claim)",
+      "Annual Report 2025: Quantitative Research is 'leveraging machine learning and AI to generate and test new trading concepts', and the firm is moving beyond developer-productivity use cases toward workflow redesign",
+      "A dedicated deep learning initiative was described in February 2026 and CoreWeave's July 2026 release confirms dedicated compute for training foundation models; the same half-year report says the AI and deep learning division goes live in 2027",
+      "Confidence med: the record is Flow Traders' own reports plus its compute vendor's release",
+      "Stops short of piloting: no named tool, named team-level pilot, usage figure or production model trading live capital is disclosed, the generative-AI sentences sit in a risk section, and the firm's own timetable puts its main AI capability in 2027"
     ],
     "Optiver": [
       "Own 9 September 2025 post: already invested in Cursor and GitHub Copilot to explore how AI can support writing and reviewing code, and calls it still early days",
@@ -503,17 +522,18 @@
       "Stops short of scaling: its 27 April 2026 post says LLM systems are already widely used for analysis, prototyping and education but argues current AI trading models fall short, and no source names an AI use case in production trading, an adoption figure, or an AI use policy"
     ],
     "Quilter": [
-      "Own 2025 Annual Report: an enterprise-wide Copilot rollout with over 160 Copilot Champions upskilled and organisation-wide training, and an AI meeting-recording, transcription and summarisation tool rolled out to advisers",
-      "AI is also being integrated into CRM workflows and compliance file checking, per the same report",
+      "Own 2025 Annual Report: an enterprise-wide Copilot rollout with over 160 Copilot Champions upskilled, and an AI meeting-recording, transcription and summarisation tool rolled out to advisers; on the full-year 2025 call Quilter said that work now takes 10 to 15 minutes rather than hours",
       "Microsoft's May 2025 customer story documents the phased Copilot rollout reaching investment, legal, HR, finance and marketing; Aveni's March 2026 announcement records Aveni Assist deployed to all advisers across the network",
-      "Every disclosed figure measures provisioning or training rather than use: the 92% is the share completing an introductory module, not the share using a tool, and no group-wide penetration or daily-use figure is public",
-      "Stops short of scaling: capability and availability are counted separately from usage, and the lower stage is taken; confidence med on the firm's own report plus two vendor announcements"
+      "Half-year 2026 results add operational uses as slide bullets: AI-assisted software development, financial report processing and AI-enabled cyber security systems; CEO Steven Levin said the AI contribution to adviser productivity so far is 'very small' (company claims)",
+      "Every other disclosed figure measures provisioning or training rather than use: the 92% is the share completing an introductory module, not the share using a tool, and no group-wide penetration or daily-use figure is public",
+      "Stops short of scaling: capability and availability are counted separately from usage, the one time-saving figure covers a single adviser task, and the lower stage is taken; confidence med on the firm's own report, calls and presentations plus two vendor announcements"
     ],
     "Pictet Asset Management": [
-      "Runs client money on an in-house AI stock-selection model: Quest AI live since July 2023, with USD 1.7bn raised over 18 months behind a boosted-tree model on roughly 400 engineered features, retrained quarterly (own site, October 2025)",
+      "Runs client money on an in-house AI stock-selection model: Quest AI live since mid-2023, with USD 1.7bn raised over 18 months behind a boosted-tree model on roughly 400 engineered features, retrained quarterly (own site, October 2025)",
       "A February 2026 article by its Quest technology team documents deployment: features roughly doubled from about 200, observations rose more than tenfold, compute from under 100 CPUs to over 3,000, and the model reached US-listed AI-enhanced equity ETFs",
+      "An April 2026 article on Pictet's own site puts the market-neutral AI strategy above $1.3bn and Quest AI-Driven Global Equities above $2.8bn, and says internal generative AI tools and research copilots are available across investment, risk and distribution under group-wide AI policies (company claims)",
       "Group-level One.Chat, a GPT-powered internal assistant on Azure OpenAI, in production since December 2023 with 3,000 users and 1,200 weekly at go-live, is corroborating context covering the private bank too",
-      "Stops short of embedded: investment managers must validate recommended trades before execution and portfolio managers oversee the optimiser, no source shows the organisation restructured around AI, and confidence is med since load-bearing Quest AI statements are own-domain"
+      "Stops short of embedded: investment managers must validate recommended trades before execution, with a lighter exceptional-case check on one strategy's weekly rebalancing, no source shows the organisation restructured around AI, and confidence is med since load-bearing Quest AI statements are own-domain"
     ],
     "High-Flyer (幻方量化)": [
       "Its own undated site describes a hedge fund that uses AI to invest, with the first deep-learning-generated trading position live on 21 October 2016 and deep learning applied across trading from 2017 (company claims)",
@@ -549,11 +569,11 @@
       "Stops short of scaling: nothing establishes daily use across the organization, no second team or function is named, and no AI use policy or governance committee has been published"
     ],
     "Aware Super": [
-      "Governance and enablement build-out around a single named deployment: a Responsible AI Framework (2024), an AI Risk Management Framework (2025), AI masterclasses, a generative-AI and data-literacy training program and a new online learning platform",
+      "Governance and enablement build-out around a single named deployment: a Responsible AI Framework (2024), and in the 2026 reports an AI governance framework overseen by a management council, a board committee and the Board, with more than 1,000 staff trained in generative AI",
       "The one concrete operational use predates the generative wave: AI identifying unstructured member information in documents inside the 2023 Catalyst administration re-platform (company account via an awards profile)",
-      "Annual Report 2025 calls AI a central pillar of the innovation strategy and says solutions already deliver measurable benefits, naming no tool, team, use case or penetration figure (company claims)",
-      "On elevating its CTO in October 2025 the fund told iTnews that AI development and deployment were key deliverables still ahead and declined to give specifics",
-      "Stops short of piloting: the governance leg is met but the deployment leg is not — the only named use sits inside a 2023 administration platform and the rest is intent; confidence med, single-voice"
+      "Annual Report 2026 has the Chair write that AI is helping teams spend more time with members and giving the investment team insights (company claim; no tool, team or user count); the November 2026 members' meeting minutes record testing of proposed use cases",
+      "October 2026: the fund created a Head of Investment Innovation to lead the application of data, technology, AI and process innovation across the investment function, an appointment stated in the future tense",
+      "Stops short of piloting: the governance leg is met several times over but the deployment leg is not; the only named use sits inside a 2023 administration platform and Aware's own strategy still speaks of exploring AI's potential; confidence med, every substantive claim is Aware's own voice"
     ],
     "AustralianSuper": [
       "Microsoft's March 2024 account: one of about 600 organisations in the Copilot for Microsoft 365 Early Access Program, a trial begun in late 2023 that grew to around 260 active users (vendor account)",
@@ -565,9 +585,9 @@
     "Blackstone": [
       "Own 10-K (filed February 2025, repeated February 2026): employees can use internal generative-AI applications to summarise, search or translate documents (company claim; availability language)",
       "Institutional Investor, September 2023: AI tools build a first model 'while I'm still on the phone' and are already used throughout the private-equity business; the in-house platform cuts a first-task memo from days to hours; Sourcegraph Cody halves engineering work",
-      "Own September 2023 Q&A names in-house tools comparing lease and property data, Vectra for cyber-threat triage and 73 Strings for portfolio monitoring; a May 2026 CTO interview has PE and real-estate teams deploying targeted tools from raw deal documents to financial models, with AI screening the top of the funnel",
-      "Only one independent outlet, from 2023, corroborates internal use; the 2025-26 record is first-party with no penetration or daily-use figure",
-      "Stops short of embedded: every account keeps people deciding, no autonomous decision is claimed and no org redesign is shown; confidence med"
+      "Own September 2023 Q&A names in-house tools comparing lease and property data, Vectra for cyber-threat triage and 73 Strings for portfolio monitoring; a May 2026 CTO interview has PE and real-estate teams deploying targeted tools from raw deal documents to financial models",
+      "October 2026: Bloomberg, as relayed by PYMNTS, reported an AI chief investment officer that reviews nearly every proposed investment alongside deal teams and writes a second memo; it cannot approve or reject investments (company account)",
+      "Stops short of embedded: every account keeps people deciding, no autonomous decision is claimed and no org redesign is shown; confidence med, only one independent outlet, from 2023, corroborates internal use with its own reporting"
     ],
     "PSP Investments": [
       "Fiscal 2024 annual report: organisation-wide GenAI learning sessions and a Microsoft Copilot rollout (company claim; no licence count or usage rate)",
@@ -600,16 +620,16 @@
     "BNP Paribas Asset Management": [
       "Own March 2026 investor Deep Dive lists AI in present-tense production under the strategic enabler 'Tech, Digital & AI': a coding agent, ~70 specialised agents over unstructured data in investment workflows, GenAI content automation with ~15% productivity gains, and AI-assisted due diligence (company claims)",
       "Quant Equity CIO, May 2026: NLP sentiment and management-precision models from earnings-call transcripts feed the live quality signal; an internally hosted open-source LLM exposes the team's model code; a governance gate requires sign-off before any code reaches production",
-      "Two further dated disclosures put a 37-million-entity patent dataset inside the investment process and a proprietary LLM-plus-graph-theory model scoring company innovation",
-      "Every load-bearing statement is BNP Paribas's own voice — three bnpparibas-am.com articles and one group investor deck",
-      "Stops short of embedded: 'humans remain firmly in control', white-box systems trace every decision to its inputs, and end-to-end agentic automation sits in the deck's 'Vision' column, not 'Today'; confidence med"
+      "Further dated disclosures name a global patent dataset inside the investment process, a proprietary LLM-plus-graph-theory model scoring company innovation, and CENTRL GPT, a vendor co-pilot the Operational Due Diligence team uses on manager questionnaires (company claims)",
+      "Confidence med: every load-bearing statement is BNP Paribas's own voice, including the chief executive's November 2026 remarks, carried by Paperjam, that turning AI time savings into efficiencies requires redesigning entire processes",
+      "Stops short of embedded: 'humans remain firmly in control', white-box systems trace every decision to its inputs, and end-to-end agentic automation sits in the deck's 'Vision' column, not 'Today'"
     ],
     "Capital Group": [
       "Microsoft, March 2026: the SVP of Enterprise Technology says the firm has used Copilot since its 2024 launch and had early access to Copilot Cowork (company claim, vendor-hosted; no penetration figure); ITPro carried the same quotes the same day",
+      "Own December 2026 release: engineering uses Claude Code, and Claude Cowork has been rolled out to support investment professionals with research, analysis and day-to-day workflows (company claim; no user count, no named team)",
       "Governance from the firm itself: a 2025 'AI, Authenticity and Hiring' statement with four guiding pillars, disclosing that AI may transcribe internal recruiting notes",
-      "Own careers site describes an Enterprise AI team keeping a centralised inventory of AI use cases across all business lines, and an AI Insights team building multi-agent systems that answer investment questions with citations",
-      "In June 2026 the firm was still recruiting someone to monitor adoption, ROI and business impact — the measurement a scaling claim presupposes",
-      "Stops short of scaling: no user count, launch date or named shipped investment tool shows multiple use cases in daily firm-wide production; confidence med, the one deployment sentence vendor-hosted and unquantified"
+      "Own careers site describes an Enterprise AI team keeping a centralised inventory of AI use cases and an AI Insights team building multi-agent systems; in June 2026 the firm was still recruiting someone to monitor adoption, ROI and business impact",
+      "Stops short of scaling: nothing public shows multiple use cases in daily production across the firm, with no user count, launch date or named shipped investment tool; confidence med, the deployment sentences are vendor-hosted or the firm's own, and unquantified"
     ],
     "CDPQ (Caisse de dépôt et placement du Québec)": [
       "La Presse, November 2024: C$25 billion of depositors' money in global equity portfolios under systematic management relying on AI tools for two years; CEO Charles Emond put it at about C$30 billion of a C$120 billion equity book in September 2025 (company claims)",
@@ -679,9 +699,9 @@
     "Northern Trust Asset Management": [
       "2025 shareholder letter: a year of AI exploration by investment and distribution teams, a Municipal Bond Transcription AI in active testing, a Client Action Plan 'soon' to reach staff serving US institutional clients, and a broader rollout planned for Q1 2026",
       "2026 earnings calls: AI-assisted research and product-construction tools let asset-management teams process larger data sets (April); AI enhances investment research and idea generation, embedded most directly in the adaptive equity quant strategies (July) — company claims, no use-case count or penetration figure",
-      "The June 2026 NT Adaptive Equity UCITS launch confirms live strategies using natural language processing to find idiosyncratic opportunities; NTAM's president described NLP over patent and trademark databases and AI network mapping, adding 'never, ever let your model make the decision'",
-      "Governance sits at parent level: the 2026 proxy states the Board oversees the Corporation's use of AI",
-      "Stops short of scaling: no count of production use cases inside NTAM, no penetration or daily-use figure, no capital sized to the AI-driven strategies, and the firm's own account of 2025 is exploration plus two pilots; confidence med, nearly all Northern Trust's own voice"
+      "October 2026 call: client action plan agents 'now save relationship managers 2 to 3 hours on every client memo', a Corporation-level statement that does not name the asset-management unit (company claim)",
+      "The June 2026 NT Adaptive Equity launch confirms live strategies using natural language processing; governance sits at parent level, the 2026 proxy stating the Board oversees the Corporation's use of AI",
+      "Stops short of scaling: no count of production use cases inside NTAM, no penetration or daily-use figure for NTAM, no capital sized to the AI-driven strategies, and the firm's own account of 2025 is exploration plus two pilots; confidence med, nearly all Northern Trust's own voice"
     ],
     "Nuveen": [
       "Form ADV Part 2A, March 2026: NAM uses machine learning, generative AI and multi-step workflow technologies in investment and business processes — research, tax optimisation and trading support for certain strategies, plus support and administrative functions — under written policies, governance structures and human oversight, with portfolio managers keeping final decision authority",
@@ -697,29 +717,87 @@
       "Stops short of scaling: no source names multiple use cases in daily firm-wide production or a penetration figure, the 2025 report still describes experimenting across the organisation, and the May 2026 mandate to accelerate adoption is future tense; confidence med, every deployment detail OTPP's own reporting"
     ],
     "UTIMCO": [
-      "The only AI item in its own board materials since 2023: the Hedge Funds and Fixed Income team's 2025 Action Plan commits to 'explore' incorporating AI and Copilot into workflow — intent",
-      "Own job board, 2026: AI-tool proficiency a hard requirement for a hedge-fund director, ChatGPT and Microsoft Copilot named in a private-equity associate posting, and a Data & AI Solutions Engineer scoped to integrate Azure OpenAI and build retrieval-augmented generation over enterprise data inside UTIMCO's Azure environment",
-      "Pensions & Investments, March 2026: a five-tier, HR-led AI training framework for about 130 staff, described throughout in the future tense; the CHRO's one assertion of live use names no tool, team or deployment (company claim)",
-      "Stops short of piloting: no named pilot, tool or deployment in an identified team, no published AI use policy, and the engineer requisition treats responsible-AI evaluation and monitoring as work still to be built; confidence med, hiring language plus one exploratory board slide"
+      "Named tools deployed to staff in its own board books: the September 2025 strategic-plan progress slide lists 'Launched enterprise licenses for Copilot and ChatGPT' and support for AI use cases across business and technology",
+      "An internal AI programme: in September 2026 the CEO described an AI community of practice and a quarterly innovation competition, and the FY2027 budget carries a $681K line for 'New AI tools'",
+      "Pensions & Investments, March 2026: a five-tier, HR-led AI training framework for about 130 staff; 2026 requisitions make AI-tool proficiency a requirement and scope a Data & AI Solutions Engineer (hiring language)",
+      "Confidence med: every source is UTIMCO's own board material or job board, and the one independent article describes training",
+      "Stops short of scaling: no production use case is tied to a named team, no usage figure or daily-use claim is given, and UTIMCO publishes no AI use policy; the bodies named are a working group, a community of practice and a competition"
     ],
     "Texas Teacher Retirement System": [
       "Pensions & Investments: the $6.2 billion emerging manager programme has been using Microsoft Copilot in manager evaluation, research and engagement with prospective firms, largely via early-career staff, after setting AI integration as a 2025 goal; the programme head expects AI use to grow",
       "A second deployment at board level: from the 12 February 2026 meeting trustees can produce AI-generated summaries of agenda items and query an AI tool about materials, encouraged to use it to assist rather than replace their own review",
-      "Private markets is still at intent: in July 2025 its senior managing director said the team was looking at how AI might help forecast private-equity performance",
-      "Stops short of scaling: no source describes multiple AI use cases in production across the fund, daily use, or AI as a strategic priority, and the disclosed deployments are contained to one programme team and the boardroom; confidence med, a thin governance record and a single publisher"
+      "Own 'AI at TRS' page lists vetted and approved AI tools currently in use and states that all AI use is reviewed and approved before use; Top1000funds reported in October 2023 that TRS applies AI to private-markets memos and quant signals",
+      "Confidence high: two independent publishers, Pensions & Investments and Top1000funds, each report TRS's AI use from their own reporting, and TRS's own page states the governance leg",
+      "Stops short of scaling: no source gives daily use or the extent of use across the fund, the own page names tools without teams or counts, and the specific deployments disclosed are contained to a few teams and the boardroom"
     ],
     "Wellcome Trust": [
-      "Funding policy, updated April 2026: staff have access to a limited number of enterprise data-protected generative AI tools, assessed for security, into which grant-application information may be entered for processing such as eligibility or remit checks — while generative AI is not used to assess application quality or aid funding decisions",
-      "Research Professional News, June 2026: Wellcome and UKRI representatives said the Research Funders Policy Group would revise its joint statement so funders may use generative AI to process applications, with final decisions taken by humans",
-      "Own annual report to September 2025: an internal audit covering AI governance, AI-powered coaching in the staff learning platform, and a programme that only 'began' moving Wellcome Collection's systems to AI-enabled ones",
-      "Stops short of piloting: the firm-level action is 'exploring' AI, no named pilot, tool, team or usage figure appears, 'may be entered' states a permission rather than a deployment, and the internal AI policy promised for 2025 is nowhere confirmed; confidence med, two publishers, one of them Wellcome itself"
+      "A named generative-AI assistant deployed to staff: the Internet Archive holds 'Wellcome ChatGPT' live behind a Wellcome account login on 3 June 2024, and the address now says it has been replaced by Copilot Web for Wellcome staff",
+      "Funding policy, updated April 2026: staff have access to a limited number of enterprise data-protected generative AI tools into which grant-application information may be entered for eligibility or remit checks, while generative AI is not used to assess application quality or aid funding decisions",
+      "Own annual report to September 2025 records an internal audit of AI governance, AI-powered coaching in the staff learning platform and a review of its use of AI tools",
+      "Confidence med: the tool rests on Wellcome's own pages, corroborated only by an integrator's account, and the one independent outlet reports policy, not use",
+      "Stops short of scaling: no usage figure, named team or production use case beyond general staff assistants and a permitted eligibility check is disclosed, the annual report frames the firm-level position as exploring, and the internal AI policy promised for 2025 is not confirmed as launched"
     ],
     "The Carlyle Group": [
       "Business Insider, July 2025: the CIO and Head of Technology Transformation says AI fluency is a strategic priority, employees get AI training from day one, and 90% use tools like ChatGPT, Perplexity and Copilot (company claim; no usage-frequency figure)",
       "Named shipped work, not pilots: Project Catalyst workflow automation, custom tools over proprietary data letting credit investors assess a company in hours rather than weeks, legal-invoice review with 'real savings', and investment-committee memos required into an AI tool in some business lines",
-      "Anthropic's May 2026 announcement quotes the Chief Digital Officer calling Claude a core tool across investing, operations and portfolio management (company claim, vendor-published)",
-      "Decision authority stays human by Carlyle's own account: 'We never allow AI to make a final decision'",
+      "Vendor-published: OpenAI said in May 2024 that Carlyle was one of the first adopters of ChatGPT Enterprise, and Anthropic's May 2026 announcement quotes the Chief Digital Officer calling Claude a core tool across investing, operations and portfolio management",
+      "Decision authority stays human by Carlyle's own account: 'We never allow AI to make a final decision'; the co-president said in February 2026 that AI is 'not going to make the decision for you'",
       "Stops short of embedded: no org redesign around AI is shown, and the CEO's September 2026 MIT-consortium statement frames investment-decision AI as 'significant potential' — intent; confidence med, deployment detail resting on one publisher's interview"
+    ],
+    "APG": [
+      "Own Jaarverslag 2025 (March 2026) reports a completed Copilot M365 pilot in ten departments (company claim)",
+      "The same report describes ChatAPG, a knowledge assistant on Azure OpenAI that helps specialists find answers, and the preparation of Databricks Genie for self-service analytics in APG Asset Management",
+      "Governance: the tools sit under an AI policy with a mandatory learning track for every employee; an April 2025 APG publication adds that several pilots were running, including an AI assistant for a group of legal staff since 2024",
+      "Confidence med: every fact is APG's own account, in its annual report and its own publications",
+      "Stops short of scaling: the firm-wide Copilot rollout is stated as expected in Q1 2026, ChatAPG and Genie were being tested or prepared, and no source after March 2026 confirms any of them went live firm-wide"
+    ],
+    "Robeco": [
+      "Integrated Annual Report 2024: Robeco rolled out AI tools, including Microsoft's Copilot, across the company to automate everyday tasks (company claim)",
+      "Integrated Annual Report 2025 (April 2026): AI plays an increasingly integral role in research, risk management and operations, from earnings-call insights feeding investment decisions to liquidity-risk detection and automated reporting; an AI Hub for governance is announced",
+      "A June 2026 Robeco document describes ACE, its in-house AI platform for investments, generating preliminary F-score reports for credit analysts",
+      "Stops short of scaling: no usage or penetration figure is disclosed, and in July 2025 Robeco's head of Next Gen Research told Investor Daily that AI had mostly been an efficiency tool and not widely applied to investment decisions"
+    ],
+    "Baillie Gifford": [
+      "Sidekick, an internal AI tool over the firm's own research library: a January 2025 company video describes staff interrogating data stores across research going back 30 to 40 years",
+      "Börsen-Zeitung interview, December 2025: partner Stuart Dunbar describes an internal AI tool that searches the firm's own databases and summarises how an investment case has developed",
+      "Own June 2026 article: all staff have access to large language models, the firm built Sidekick+, and by the end of March 2026 more than 90% of staff had used an AI tool in the quarter and 70% were regular users (company claim)",
+      "Confidence med: the facts are the firm's own account, relayed once by an independent outlet",
+      "Stops short of scaling: the usage figures come from one firm-authored article that carries an advertising disclaimer, and no source describes AI in daily production across investment decisions"
+    ],
+    "D. E. Shaw & Co.": [
+      "Bloomberg's November 2026 profile reports the firm has built technology to replicate the pod-shop research workflow, with bots ingesting calls, and that its executive committee has discussed using AI to replicate the pod-shop approach",
+      "Own October 2026 release on D. E. Shaw India's 30 years says the firm has built high-performance data and compute infrastructure and innovative AI tools (company claim)",
+      "A 2025 American Banker piece describes a leader asking staff to report weekly on AI tools they tried, and the firm set up a generative-AI human-capital function in 2025",
+      "Confidence med: the facts come from the firm and its executives, one voice, reported by staff-written outlets",
+      "Stops short of scaling: no source names the research tools, gives their scale or says they are used daily across the firm, and Bloomberg frames the work as a committee project"
+    ],
+    "IMC Trading": [
+      "Own article (page created October 2026): in October 2025 IMC built its own AI harness for traders and researchers, adopted 'within weeks' by every researcher at the firm in every office (company claim)",
+      "A dedicated team evaluates new models and sets default configurations with model routing and cost controls, per the same article",
+      "CoreWeave, its compute vendor, said in August 2026 that IMC has run its clusters in production since 2025 (vendor-published)",
+      "Confidence low: one own-voice account, corroborated only by a vendor",
+      "Stops short of scaling: the adoption claim rests on one article in the firm's own voice, with no independent report and no description of AI in daily trading decisions beyond research"
+    ],
+    "Apollo Global Management": [
+      "FY2025 10-K (February 2026): employees can use internal generative AI-powered applications to summarize, search or translate documents, where the FY2024 10-K stated only intent (company claim)",
+      "At a February 2026 UBS conference the CFO, asked how Apollo uses AI, said 'all forms of apps' are in use and '95% of our company' use them every day; the sentence says apps, with AI only in the question and surrounding answer",
+      "Governance work is under way: the 10-K says Apollo expects to adopt usage policies for staff use of AI, and a group of senior people is working on how AI can support investment decision-making",
+      "Confidence low: every source is Apollo's own voice, and the usage figure is an unaudited conference remark",
+      "Stops short of scaling: no tool, team or investment-process use case is named"
+    ],
+    "Australian Retirement Trust": [
+      "Governance build-out in its own annual reports: a governance group formed in 2023-24 'to allow us to pilot AI enabled initiatives' within guardrails, and data and AI placed under the Chief Operating Officer in 2024-25 (company claims)",
+      "One named pilot, now paused: iTnews reported in November 2026 that the contact centre ran an AI quality-assurance proof-of-concept and then pilot, intended to analyse all member calls (company claim, given at a vendor event)",
+      "The December 2026 privacy policy says automated rules and AI tools may make or support certain member decisions, without saying which decisions use AI (company claim)",
+      "On the investment side the record points the other way: the CIO said in November 2024 that ART does not use AI in relation to investing in indexed funds",
+      "Stops short of piloting: the governance group was formed to allow pilots, which is intent, the one named pilot sits in a single team and is paused, and the privacy disclosure names no AI tool; confidence med, every fact is ART's own account"
+    ],
+    "Insight Partners": [
+      "Regulatory brochure (Form ADV Part 2A, March 2026): Insight 'has started to pilot several AI-driven enhancements to its diligence process' and has used AI to assist with certain investment research (company claims; no pilot named)",
+      "Managing Director Deven Parekh, on camera in an interview published by Altaroc: about ten full-time engineers build AI products for the firm, and the latest analyst class got an AI-powered tool listing companies to call (company claims; no usage figure)",
+      "Parekh's 2025 Upfront Summit talk, republished on Insight's own site, cites AI tools that cut time spent working out who to call; Business Insider quoted a vice president using AI to prepare for founder meetings",
+      "Confidence med: every source is Insight's own voice",
+      "Stops short of piloting: that bar asks for limited deployments plus a policy or governance build-out, and no AI use policy, committee or approved-tool list for Insight's own staff is disclosed; Parekh says cohort analysis is still done by people"
     ]
   }
 }

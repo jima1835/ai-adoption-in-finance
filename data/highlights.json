@@ -607,6 +607,97 @@
       "source_url": "https://www.gic.com.sg/uploads/2026/07/GIC_AR_2025-26_PRINT.pdf",
       "kind": "tool",
       "label": "Enterprise AI platform (Claude/GPT), AI Research Assistant and virtual IC member disclosed"
+    },
+    {
+      "institution": "National Pension Service (NPS)",
+      "date": "2026-11-09",
+      "source_url": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000001221&hmpgCd=01&hmpgBbsCd=BS20240145&sortSe=FR&pageIndex=1&searchText=&searchGbu=",
+      "kind": "tool",
+      "label": "N-GPT in-house assistant opened to all staff"
+    },
+    {
+      "institution": "BCI (British Columbia Investment Management Corporation)",
+      "date": "2026-06-25",
+      "source_url": "https://www.bci.ca/insights/article/fiscal-2026-ceo-cio-letter/",
+      "kind": "metric",
+      "label": "Over 90% of staff use AI tools weekly"
+    },
+    {
+      "institution": "Vanguard",
+      "date": "2025-12-24",
+      "source_url": "https://fortune.com/2025/12/24/vanguards-cio-niti-tandon-ai-digital-advisor/",
+      "kind": "metric",
+      "label": "97% of employees use AI tools; 50% daily"
+    },
+    {
+      "institution": "UTIMCO",
+      "date": "2025-09-25",
+      "source_url": "https://www.utimco.org/media/52rhydfd/book-board-of-directors-september-25-2025.pdf",
+      "kind": "tool",
+      "label": "Enterprise licenses for Copilot and ChatGPT launched"
+    },
+    {
+      "institution": "Blackstone",
+      "date": "2026-11-11",
+      "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/blackstones-ai-gets-a-voice-in-deals-but-not-a-vote/",
+      "kind": "tool",
+      "label": "AI chief investment officer reviews nearly every proposed deal"
+    },
+    {
+      "institution": "Millennium Management",
+      "date": "2026-09",
+      "source_url": "https://www.mlp.com/life-at-millennium/qa-with-diana-meditz-digital-twins-at-millennium/",
+      "kind": "metric",
+      "label": "More than 1,600 digital twins in use"
+    },
+    {
+      "institution": "Wellcome Trust",
+      "date": "2024-06-03",
+      "source_url": "https://web.archive.org/web/20240603095719/https://chatgpt.wellcome.org/",
+      "kind": "tool",
+      "label": "Wellcome ChatGPT staff instance live"
+    },
+    {
+      "institution": "MassPRIM (Massachusetts Pension Reserves Investment Management Board)",
+      "date": "2025-08-14",
+      "source_url": "https://www.mapension.com/wp-content/uploads/2025/12/Board-Meeting-Minutes-08142025.pdf",
+      "kind": "tool",
+      "label": "Microsoft Copilot rolled out to a small pilot group"
+    },
+    {
+      "institution": "Baillie Gifford",
+      "date": "2026-03",
+      "source_url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-article/2026-q2-keeping-pace-with-ai-10063831/",
+      "kind": "metric",
+      "label": "Over 90% of staff used an AI tool in the quarter"
+    },
+    {
+      "institution": "IMC Trading",
+      "date": "2025-10",
+      "source_url": "https://www.imc.com/in/articles/how-imc-is-adopting-ai-at-scale",
+      "kind": "tool",
+      "label": "Own AI harness adopted by every researcher"
+    },
+    {
+      "institution": "T. Rowe Price",
+      "date": "2026-11-10",
+      "source_url": "https://www.thebanner.com/economy/t-rowe-rice-embraces-ai-M4MSNQ2RVVE73AZLH4QW5HQPKY/",
+      "kind": "tool",
+      "label": "Claude offered to the workforce; ChatTRP retired"
+    },
+    {
+      "institution": "APG",
+      "date": "2026",
+      "source_url": "https://apg.nl/media/jmvblyk1/apg-jaarverslag-25.pdf",
+      "kind": "tool",
+      "label": "ChatAPG knowledge assistant on Azure OpenAI"
+    },
+    {
+      "institution": "Robeco",
+      "date": "2026-06",
+      "source_url": "https://www.robeco.com/files/docm/docu-202606-robeco-ace-in-credit-research.pdf",
+      "kind": "tool",
+      "label": "ACE, in-house AI platform for investments"
     }
   ]
 }

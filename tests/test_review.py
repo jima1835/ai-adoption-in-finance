@@ -55,6 +55,10 @@ def sandbox(tmp_path, monkeypatch):
     monkeypatch.setattr(review, "FROZEN_TEST", tmp_path / "test_frozen_corpus.py")
     monkeypatch.setattr(review, "UNFREEZE_RECORD", tmp_path / "RECODE_UNFREEZE.json")
     monkeypatch.setattr(review, "FREEZE_RECORD", tmp_path / "recode_freeze.json")
+    monkeypatch.setattr(review, "FIRST_REVIEW", tmp_path / "first_review.jsonl")
+    pv = tmp_path / "prompt_versions.jsonl"
+    pv.write_text('{"version": "v3.8"}\n', encoding="utf-8")
+    monkeypatch.setattr(review, "PROMPT_VERSIONS", pv)
     return tmp_path
 
 
@@ -479,6 +483,52 @@ def test_sweep_decision_log_records_the_confidence_outcome(sandbox):
     assert last["confidence_overruled"] is True
 
 
+def test_sweep_card_can_correct_type_and_aum_and_logs_both(sandbox):
+    """A principal trader filed as a hedge fund, or an empty AUM, is a curated-field
+    fix that goes through a card like any other; the enum still guards the type."""
+    review.CH_QUEUE.write_text(json.dumps([{
+        "name": "Example Fund", "sweep": "2026-12-11 field fixes",
+        "current_stage": "piloting", "current_confidence": "med",
+        "proposed_type": "proprietary-trading", "proposed_aum": "~$9B",
+        "correction": True, "reason": "type and AUM",
+    }]) + "\n", encoding="utf-8")
+    bad = review.apply_action({"action": "ch_approve", "name": "Example Fund",
+                               "fields": {"type": "market-maker"}})
+    assert "error" in bad
+    before = next(r for r in _rows(sandbox) if r["name"] == "Example Fund")
+    out = review.apply_action({"action": "ch_approve", "name": "Example Fund",
+                               "fields": {"type": "proprietary-trading", "aum": "~$9B"}})
+    assert out.get("ok"), out
+    row = next(r for r in _rows(sandbox) if r["name"] == "Example Fund")
+    assert (row["type"], row["aum"]) == ("proprietary-trading", "~$9B")
+    last = json.loads(review.DECISIONS.read_text(encoding="utf-8").splitlines()[-1])
+    assert last["type"] == "proprietary-trading"
+    assert last["type_from"] == before["type"]
+    assert (last["aum_from"], last["aum_to"]) == (before.get("aum"), "~$9B")
+
+
+def test_a_later_confidence_move_relabels_an_inferred_first_review(sandbox):
+    """A first-review confidence inferred from 'today's value' stops being true once a
+    later review moves the field: the value stands, the label says where it came from."""
+    rec = {"institution": "Example Fund", "first_review_confidence": "med",
+           "first_review_confidence_source": "today_value_no_logged_later_change"}
+    other = dict(rec, institution="Other Fund")
+    (sandbox / "first_review.jsonl").write_text(
+        json.dumps(rec) + "\n" + json.dumps(other) + "\n", encoding="utf-8")
+    review.CH_QUEUE.write_text(json.dumps([{
+        "name": "Example Fund", "sweep": "2026-12", "current_stage": "piloting",
+        "current_confidence": "med", "proposed_confidence": "high"}]) + "\n", encoding="utf-8")
+    row = next(r for r in _rows(sandbox) if r["name"] == "Example Fund")
+    assert row["confidence"] == "med"
+    out = review.apply_action({"action": "ch_approve", "name": "Example Fund",
+                               "fields": {"confidence": "high"}})
+    assert out.get("ok"), out
+    recs = [json.loads(x) for x in (sandbox / "first_review.jsonl").read_text().splitlines()]
+    assert recs[0]["first_review_confidence"] == "med"
+    assert recs[0]["first_review_confidence_source"] == "value_before_later_logged_change"
+    assert recs[1]["first_review_confidence_source"] == "today_value_no_logged_later_change"
+
+
 def test_intake_dossier_backs_a_sweep_row_with_no_ledger_section(sandbox, monkeypatch):
     """A row that entered through intake has no REVIEW.md section; the sweep
     card's ledger box falls back to its dossier. Live candidate folders beat
@@ -541,3 +591,96 @@ def test_sweep_log_marks_a_missing_agent_stamp_as_none(sandbox):
             review.DECISIONS.read_text(encoding="utf-8").splitlines() if line.strip()][-1]
     assert last["agent_model"] is None and last["prompt_version"] is None
 
+
+def _jsonl(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+
+
+def test_new_approve_writes_one_first_review_record(sandbox):
+    review.save_nc(review.NEW_QUEUE, [_new_candidate()])
+    assert review.apply_new({"action": "new_approve", "name": "New Foundation"}).get("ok")
+    (rec,) = _jsonl(sandbox / "first_review.jsonl")
+    assert rec["institution"] == "New Foundation"
+    assert rec["stage_provenance"] == "agent_proposed_accepted"
+    assert rec["first_review_stage"] == "piloting" and rec["agent_proposed_stage"] == "piloting"
+    assert rec["prompt_version_at_first_review"] == "v3.8"
+    assert rec["first_review_confidence"] == "med"
+
+
+def _appendix_entry():
+    return {"name": "New Foundation", "type": "endowment", "region": "US",
+            "outcome": "withdrawn-on-review", "reason": "One source only.",
+            "as_of": "2026-08-31"}
+
+
+def test_appendix_name_is_refused_without_the_promotion_flag(sandbox):
+    review.save_nc(review.NC_PUBLIC, [_appendix_entry()])
+    review.save_nc(review.NEW_QUEUE, [_new_candidate()])
+    res = review.apply_new({"action": "new_approve", "name": "New Foundation"})
+    assert "error" in res and "public appendix" in res["error"]
+    assert len(_rows(sandbox)) == 1
+
+
+def test_promotion_needs_evidence_date_and_url(sandbox):
+    review.save_nc(review.NC_PUBLIC, [_appendix_entry()])
+    review.save_nc(review.NEW_QUEUE, [dict(_new_candidate(), promote_from_appendix=True)])
+    res = review.apply_new({"action": "new_approve", "name": "New Foundation"})
+    assert "error" in res and "date_effective" in res["error"]
+    assert len(_rows(sandbox)) == 1 and len(review.load_nc(review.NC_PUBLIC)) == 1
+
+
+def test_promotion_publishes_removes_entry_and_keeps_the_prior_ruling(sandbox):
+    review.save_nc(review.NC_PUBLIC, [_appendix_entry()])
+    review.save_nc(review.NEW_QUEUE, [dict(
+        _new_candidate(), promote_from_appendix=True, sweep="2026-12",
+        date_effective="2026-06-12", evidence_url="https://publisher-b.example/two")])
+    res = review.apply_new({"action": "new_approve", "name": "New Foundation"})
+    assert res.get("ok"), res
+    assert [r["name"] for r in _rows(sandbox)] == ["Example Fund", "New Foundation"]
+    assert review.load_nc(review.NC_PUBLIC) == []
+    (t,) = _transitions(sandbox)
+    assert t["from"] == "not-classified" and t["to"] == "piloting"
+    assert t["date_effective"] == "2026-06-12"
+    assert t["prior_outcome"] == "withdrawn-on-review" and t["prior_as_of"] == "2026-08-31"
+    assert t["prior_reason"] == "One source only."
+    assert len(_jsonl(sandbox / "first_review.jsonl")) == 1
+
+
+def test_amending_a_public_appendix_reason_replaces_it_in_place(sandbox):
+    review.save_nc(review.NC_PUBLIC, [_appendix_entry()])
+    review.save_nc(review.NC_QUEUE, [dict(_appendix_entry(), reason="New wording.",
+                                          amends_public=True)])
+    fields = {k: v for k, v in _appendix_entry().items() if k != "as_of"}
+    fields["reason"] = "New wording."
+    res = review.apply_nc({"action": "nc_file", "name": "New Foundation", "fields": fields})
+    assert res.get("nc_amended") == "New Foundation", res
+    (e,) = review.load_nc(review.NC_PUBLIC)
+    assert e["reason"] == "New wording." and e["as_of"] == date.today().isoformat()
+    assert review.load_nc(review.NC_QUEUE) == []
+    logged = _jsonl(review.DECISIONS)[-1]
+    assert logged["action"] == "nc_amend" and logged["reason_before"] == "One source only."
+
+
+def test_filing_over_a_public_entry_without_the_amend_flag_is_refused(sandbox):
+    review.save_nc(review.NC_PUBLIC, [_appendix_entry()])
+    review.save_nc(review.NC_QUEUE, [dict(_appendix_entry(), reason="New wording.")])
+    fields = {k: v for k, v in _appendix_entry().items() if k != "as_of"}
+    res = review.apply_nc({"action": "nc_file", "name": "New Foundation", "fields": fields})
+    assert "error" in res and "already in the public appendix" in res["error"]
+
+
+def test_progress_lines_count_each_section(monkeypatch):
+    """The terminal shows, per review section, what this session ruled and what is left."""
+    monkeypatch.setattr(review, "SESSION_DONE", {
+        sec: {label: 0 for label in acts.values()}
+        for sec, acts in review.SECTION_ACTIONS.items()})
+    for action in ("ch_approve", "ch_reject", "ch_approve", "new_reject", "new_ruling"):
+        review.count_done(action)
+    st = {"changes_queue": [{}] * 4, "new_queue": [{"status": "ready"}, {"status": "evidence_gap"}],
+          "new_approved": [], "n_unreviewed": 0, "n_total": 111, "nc_queue": [{}] * 2}
+    lines = review.progress_lines(st)
+    assert "3 done (2 approved, 1 held) · 4 left" in lines[0]
+    assert "1 done (1 rejected) · 1 ready + 1 with gaps left" in lines[1]
+    assert "0 done · 0 left (111/111 reviewed)" in lines[2]
+    assert "0 done · 2 left" in lines[3]

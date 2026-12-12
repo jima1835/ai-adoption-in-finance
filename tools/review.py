@@ -4,6 +4,9 @@
 Run:  python3 tools/review.py            → opens http://127.0.0.1:7788
       python3 tools/review.py --freeze   → declare the blind-recode freeze and
                                          print the digests to pin
+      python3 tools/review.py --relabel-first-review
+                                       → one-shot: fix first_review.jsonl confidence labels
+                                         for confidence moves already in the decision log
 (local/review.py is a symlink to this file; local/ holds the private review state.)
 Writes institutions.json in monitor.py's exact format (indent=2, ensure_ascii=False,
 trailing newline), .bak before every write. Localhost only. Never touches git.
@@ -57,6 +60,17 @@ CH_QUEUE = ROOT / "local" / "CHANGES_QUEUE.json"
 # stays a record of the sector moving, not of the reviewer changing their mind.
 NEW_QUEUE = ROOT / "local" / "NEW_INSTITUTIONS_QUEUE.json"
 NEW_APPROVED = ROOT / "local" / "NEW_INSTITUTIONS_APPROVED.json"
+# A candidate staged with `"promote_from_appendix": true` is an appendix entry that
+# new evidence has re-opened. Approving it is the one path off the appendix: the
+# row is published, the appendix entry is removed, and TRANSITIONS gains a record
+# `from: "not-classified"` that keeps the prior outcome, date and reason, so the
+# earlier ruling stays in the public record (build_agreement counts a withdrawal
+# made before the promotion as a withdrawal still).
+NOT_CLASSIFIED_FROM = "not-classified"
+# Per published row, the first review (v1.2.3). Written here for every row that
+# enters through new_approve, so the file keeps one record per row.
+FIRST_REVIEW = ROOT / "data" / "first_review.jsonl"
+PROMPT_VERSIONS = ROOT / "data" / "prompt_versions.jsonl"
 # Intake dossiers (quotes, tiers, URLs) for rows that entered through the
 # new-institution path and therefore have no REVIEW.md section.
 INTAKE_DIR = ROOT / "local" / "intake"
@@ -86,7 +100,8 @@ HTML = Path(__file__).resolve().parent / "review.html"
 PORT = 7788
 STAGES = {"exploring", "piloting", "scaling", "embedded"}
 CONFS = {"high", "med", "low"}
-TYPES = {"asset-manager", "pension", "sovereign-wealth", "hedge-fund", "endowment"}
+TYPES = {"asset-manager", "pension", "sovereign-wealth", "hedge-fund", "proprietary-trading",
+         "endowment"}
 REGIONS = {"US", "Canada", "Europe", "Middle East", "Asia", "Other"}
 OUTCOMES = {"no-qualifying-evidence", "withdrawn-on-review"}
 ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -307,6 +322,48 @@ def state():
     }
 
 
+# Per-section progress for the terminal: what this session has ruled, and what is
+# still waiting. Every queue drops an item once it is ruled, so "left" is the
+# queue length (or, for rows, the count never reviewed).
+SECTION_ACTIONS = {
+    "sweep proposals": {"ch_approve": "approved", "ch_reject": "held"},
+    "new institutions": {"new_approve": "approved", "new_reject": "rejected",
+                         "new_to_appendix": "to appendix", "new_publish": "published"},
+    "unreviewed rows": {"approve": "approved", "pull": "pulled"},
+    "appendix drafts": {"nc_file": "filed", "nc_discard": "discarded"},
+}
+SESSION_DONE = {sec: {label: 0 for label in acts.values()}
+                for sec, acts in SECTION_ACTIONS.items()}
+
+
+def count_done(action):
+    for sec, acts in SECTION_ACTIONS.items():
+        if action in acts:
+            SESSION_DONE[sec][acts[action]] += 1
+
+
+def progress_lines(st):
+    new_q = st["new_queue"]
+    ready = sum(1 for e in new_q if e.get("status") == "ready")
+    left = {
+        "sweep proposals": f"{len(st['changes_queue'])} left",
+        "new institutions": f"{ready} ready + {len(new_q) - ready} with gaps left"
+                            + (f", {len(st['new_approved'])} approved awaiting publish"
+                               if st["new_approved"] else ""),
+        "unreviewed rows": f"{st['n_unreviewed']} left "
+                           f"({st['n_total'] - st['n_unreviewed']}/{st['n_total']} reviewed)",
+        "appendix drafts": f"{len(st['nc_queue'])} left",
+    }
+    width = max(map(len, SECTION_ACTIONS))
+    out = []
+    for sec, done in SESSION_DONE.items():
+        total = sum(done.values())
+        detail = ", ".join(f"{n} {label}" for label, n in done.items() if n)
+        out.append(f"  {sec:<{width}}  {total} done{f' ({detail})' if detail else ''}"
+                   f" · {left[sec]}")
+    return out
+
+
 def apply_nc(req):
     """File or discard a staged 'not classified' draft. Filing is the ONLY path
     by which data/not_classified.json gains an entry — the human gate."""
@@ -345,7 +402,21 @@ def apply_nc(req):
             return {"error": f"bad outcome {entry['outcome']!r}"}
         public = load_nc(NC_PUBLIC)
         low = entry["name"].lower()
-        if any(e.get("name", "").lower() == low for e in public):
+        at = next((i for i, e in enumerate(public) if e.get("name", "").lower() == low), None)
+        if at is not None and queue[idx].get("amends_public"):
+            # A reworded reason for an entry already public (staged with
+            # `"amends_public": true`). Replaced in place; the old wording is kept in
+            # the decision log. as_of becomes the date of this review.
+            old = public[at]
+            public[at] = entry
+            save_nc(NC_PUBLIC, public)
+            queue.pop(idx)
+            save_nc(NC_QUEUE, queue)
+            log_decision({"action": "nc_amend", "name": entry["name"],
+                          "outcome_before": old.get("outcome"), "outcome": entry["outcome"],
+                          "reason_before": old.get("reason"), "as_of_before": old.get("as_of")})
+            return {"ok": True, "nc_amended": entry["name"], "nc_filed": entry["name"]}
+        if at is not None:
             return {"error": f"{entry['name']} is already in the public appendix"}
         if any(r["name"].lower() == low for r in load_rows()):
             return {"error": f"{entry['name']} is on the dashboard — pull the row "
@@ -660,6 +731,17 @@ def apply_new(req):
     # click; recorded below with the decision.
     warnings = judgment_warnings(row, sources, item.get("status"))
     duplicate = _new_duplicate(row)
+    promoted = None
+    if (duplicate and item.get("promote_from_appendix")
+            and duplicate.endswith("(public appendix; use a promotion workflow)")):
+        promoted = next(e for e in load_nc(NC_PUBLIC)
+                        if e.get("name", "").casefold().strip() == row["name"].casefold().strip())
+        when = str(item.get("date_effective") or "")
+        url = str(item.get("evidence_url") or "")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", when) or not url.startswith("https://"):
+            return {"error": "a promotion from the appendix needs the candidate's date_effective "
+                             "(YYYY-MM-DD, the date of the new evidence) and an https evidence_url"}
+        duplicate = None
     if duplicate:
         return {"error": f"candidate conflicts with {duplicate}"}
     if any(e.get("row", {}).get("name") == name for e in approved):
@@ -688,9 +770,23 @@ def apply_new(req):
     rows = load_rows()
     rows.append(row)
     save_rows(rows)
+    if promoted:
+        save_nc(NC_PUBLIC, [e for e in load_nc(NC_PUBLIC) if e is not promoted
+                            and e.get("name") != promoted.get("name")])
+        append_transition({"name": row["name"], "type": row["type"], "region": row["region"],
+                           "from": NOT_CLASSIFIED_FROM, "to": row["stage"],
+                           "date_effective": item["date_effective"],
+                           "evidence_url": item["evidence_url"],
+                           "decided_on": date.today().isoformat(),
+                           "sweep": item.get("sweep"),
+                           "prior_outcome": promoted.get("outcome"),
+                           "prior_as_of": promoted.get("as_of"),
+                           "prior_reason": promoted.get("reason")})
+    _append_first_review(row, item)
     queue.remove(item)
     save_nc(NEW_QUEUE, queue)
     log_decision({"action": "new_approve", "name": name, "stage": row["stage"],
+                  "promoted_from_appendix": bool(promoted),
                   "agent_proposed_stage": proposed,
                   "label_provenance": row["label_provenance"],
                   # v1.2.3: confidence at first review, logged beside the stage, so the
@@ -709,6 +805,90 @@ def apply_new(req):
             "type": row["type"], "blind_recode_pending": freeze_active()}
 
 
+def _append_first_review(row, item):
+    """One data/first_review.jsonl record for a row published at this review."""
+    version = None
+    if PROMPT_VERSIONS.exists():
+        lines = [ln for ln in PROMPT_VERSIONS.read_text(encoding="utf-8").splitlines()
+                 if ln.strip()]
+        version = json.loads(lines[-1]).get("version") if lines else None
+    proposed_conf = item.get("row", {}).get("confidence") or None
+    rec = {"institution": row["name"],
+           "first_review_at": datetime.now().strftime("%Y-%m-%dT%H:%M"),
+           "prompt_version_at_first_review": version,
+           "stage_provenance": row["label_provenance"],
+           "agent_proposed_stage": row.get("agent_proposed_stage"),
+           "first_review_stage": row["stage"],
+           "first_review_stage_source": "decision_log",
+           "agent_proposed_confidence": proposed_conf,
+           "first_review_confidence": row.get("confidence"),
+           "confidence_proposal_source": "intake_dossier" if proposed_conf else None,
+           "first_review_confidence_source": "decision_log"}
+    line = json.dumps(rec, ensure_ascii=False)
+    json.loads(line)
+    with FIRST_REVIEW.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(line + "\n")
+
+
+INFERRED_FROM_TODAY = "today_value_no_logged_later_change"
+BEFORE_LATER_CHANGE = "value_before_later_logged_change"
+
+
+def _relabel_first_review(name, conf_before, conf_after):
+    """Keep a first-review confidence label true after the row's confidence moves.
+
+    Some first-review confidences were inferred from the row's value on the day the
+    record was built ("today_value_no_logged_later_change"). Once a later review moves
+    that confidence, "no logged later change" is false; the value still stands (it is
+    the value the change moved FROM), so only the label changes. Returns True if a
+    record was relabelled."""
+    if conf_before == conf_after or not FIRST_REVIEW.exists():
+        return False
+    lines = FIRST_REVIEW.read_text(encoding="utf-8").splitlines()
+    changed = False
+    for i, line in enumerate(lines):
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        if (rec.get("institution") == name
+                and rec.get("first_review_confidence_source") == INFERRED_FROM_TODAY
+                and rec.get("first_review_confidence") == conf_before):
+            rec["first_review_confidence_source"] = BEFORE_LATER_CHANGE
+            lines[i] = json.dumps(rec, ensure_ascii=False)
+            changed = True
+    if changed:
+        tmp = FIRST_REVIEW.with_suffix(".jsonl.tmp")
+        tmp.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        tmp.replace(FIRST_REVIEW)
+    return changed
+
+
+def relabel_cli():
+    """One-shot: apply _relabel_first_review to confidence moves already in the
+    decision log (rows whose confidence moved before this rule existed)."""
+    if not DECISIONS.exists():
+        print("no decision log")
+        return 1
+    n = 0
+    for line in DECISIONS.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        d = json.loads(line)
+        if d.get("action") == "ch_approve":
+            before, after = d.get("confidence_from"), d.get("confidence_to")
+        elif d.get("action") == "approve":
+            c = (d.get("changes") or {}).get("confidence") or {}
+            before, after = c.get("old"), c.get("new")
+        else:
+            continue
+        if before and after and _relabel_first_review(d.get("name"), before, after):
+            print(f"relabelled {d.get('name')}: first-review confidence {before} "
+                  f"(moved to {after} on {d.get('ts', '?')[:10]})")
+            n += 1
+    print(f"{n} record(s) relabelled")
+    return 0
+
+
 def _set_fields(row, fields):
     """Validate and apply editable fields in place. Returns an error dict, or None.
     Shared by `approve` and `ch_approve` so a refresh proposal can never take a
@@ -721,6 +901,12 @@ def _set_fields(row, fields):
         if fields["confidence"] not in CONFS:
             return {"error": f"bad confidence {fields['confidence']!r}"}
         row["confidence"] = fields["confidence"]
+    if "type" in fields:
+        # A type correction (e.g. a principal trader filed as a hedge fund) is a
+        # curated-field fix like AUM; the same enum as intake guards it.
+        if fields["type"] not in TYPES:
+            return {"error": f"bad type {fields['type']!r}"}
+        row["type"] = fields["type"]
     for key in ("rationale", "footnote", "aum"):
         if key in fields and isinstance(fields[key], str):
             row[key] = fields[key]
@@ -866,6 +1052,8 @@ def _apply(req):
             )
         row["as_of_reviewed"] = date.today().isoformat()
         save_rows(rows)
+        if already_reviewed:
+            _relabel_first_review(name, before.get("confidence"), row.get("confidence"))
         if agent_row:
             changes = {k: {"old": before[k], "new": row.get(k)}
                        for k in before if row.get(k) != before[k]}
@@ -893,6 +1081,7 @@ def _apply(req):
         proposed_conf = entry.get("proposed_confidence")
         before_stage = row["stage"]
         before_conf = row.get("confidence")
+        before_type, before_aum = row.get("type"), row.get("aum")
 
         if action == "ch_reject":
             # The human looked and kept the row as it stands. That IS a review,
@@ -931,6 +1120,7 @@ def _apply(req):
         save_nc(CH_QUEUE, queue)
         moved = after_stage != before_stage
         after_conf = row.get("confidence")
+        _relabel_first_review(name, before_conf, after_conf)
         log_decision({"action": "ch_approve", "name": name, "type": row.get("type"),
                       "sweep": entry.get("sweep"),
                       **_agent_meta(entry),
@@ -944,6 +1134,9 @@ def _apply(req):
                       "confidence_overruled": (proposed_conf is not None
                                                and proposed_conf != after_conf),
                       "correction": correction,
+                      **({"type_from": before_type} if row.get("type") != before_type else {}),
+                      **({"aum_from": before_aum, "aum_to": row.get("aum")}
+                         if row.get("aum") != before_aum else {}),
                       "transition_logged": moved and not correction})
         return {"ok": True, "ch_approved": name,
                 "transition": moved and not correction,
@@ -989,9 +1182,9 @@ class Handler(BaseHTTPRequestHandler):
             result = {"error": str(e)}
         result["state"] = state()
         if "error" not in result:
-            st = result["state"]
-            print(f"  {st['n_total'] - st['n_unreviewed']}/{st['n_total']} reviewed "
-                  f"| {st['n_unreviewed']} left", flush=True)
+            count_done(req.get("action"))
+            print(f"[{datetime.now():%H:%M}] {req.get('action')} {req.get('name', '')}".rstrip())
+            print("\n".join(progress_lines(result["state"])), flush=True)
         self._send(200 if "error" not in result else 400, result)
 
     def log_message(self, fmt, *args):  # quiet
@@ -1057,11 +1250,12 @@ def freeze_cli(argv=()):
 if __name__ == "__main__":
     if "--freeze" in sys.argv[1:]:
         sys.exit(freeze_cli(sys.argv[1:]))
+    if "--relabel-first-review" in sys.argv[1:]:
+        sys.exit(relabel_cli())
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     url = f"http://127.0.0.1:{PORT}/"
     _st = state()
     print(f"reviewer at {url}  (Ctrl-C to stop)")
-    print(f"  {_st['n_total'] - _st['n_unreviewed']}/{_st['n_total']} reviewed "
-          f"| {_st['n_unreviewed']} left")
+    print("\n".join(progress_lines(_st)), flush=True)
     webbrowser.open(url)
     server.serve_forever()

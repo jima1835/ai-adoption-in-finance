@@ -17,6 +17,6 @@
     "agent_proposed_confidence": { "type": ["string", "null"], "enum": ["high", "med", "low", null] },
     "first_review_confidence": { "type": ["string", "null"], "enum": ["high", "med", "low", null] },
     "confidence_proposal_source": { "type": ["string", "null"], "enum": ["decision_log", "intake_dossier", null] },
-    "first_review_confidence_source": { "type": ["string", "null"], "enum": ["decision_log", "later_logged_change_undone", "today_value_no_logged_later_change", "audit_note_2026-09-26 (later lowering not logged)", null] }
+    "first_review_confidence_source": { "type": ["string", "null"], "enum": ["decision_log", "later_logged_change_undone", "today_value_no_logged_later_change", "value_before_later_logged_change", "audit_note_2026-09-26 (later lowering not logged)", null] }
   }
 }

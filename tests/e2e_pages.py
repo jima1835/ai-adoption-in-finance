@@ -175,7 +175,7 @@ def main():
         page.goto(BASE + "/")
         page.wait_for_selector(".inst-card")
         rows = page.locator("tbody tr").count()
-        check("dashboard rows", rows == 111, f"{rows} table rows")
+        check("dashboard rows", rows == 119, f"{rows} table rows")
         page.get_by_role("button", name=re.compile(r"^Low\b")).first.click()
         low = page.locator("tbody tr").count()
         check("confidence filter", low == 5, f"Low filter shows {low} rows, expected 5")

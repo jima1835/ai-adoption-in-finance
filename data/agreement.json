@@ -1,47 +1,47 @@
 {
  "_readme": "Human-vs-agent disagreement record for the corpus. A research agent drafts each row from public sources and proposes an adoption stage; a human reviewer then checks the row against those sources and accepts, revises, or removes it. This file counts what the reviewer did at that FIRST review (label_provenance); later corrections and evidence-dated transitions are listed under since_first_review and never folded into the rate. IMPORTANT: the reviewer saw the agent's proposed stage and its written reasoning before deciding, so these figures are ANCHORED, non-independent agreement and should not be read as an inter-rater reliability estimate. No kappa is reported here and none should be inferred. Re-read passes (data/rereads.jsonl) are summarised under rereads: who drafted the change cards, the scope, the direction checked and every decision; a re-read is anchored too. The confidence block compares the confidence the agent proposed with the confidence the reviewer set at first review (anchored too), and first_review_sessions sets both fields side by side per review date with the agent prompt version in force. Derived from data/institutions.json, data/not_classified.json, data/transitions.jsonl, data/rereads.jsonl and data/first_review.jsonl; rebuild with tools/build_agreement.py.",
- "as_of": "2026-11-23",
+ "as_of": "2026-12-11",
  "corpus": {
-  "rows": 111,
-  "reviewed": 111,
+  "rows": 119,
+  "reviewed": 119,
   "not_yet_reviewed": 0
  },
  "provenance": {
-  "agent_proposed_accepted": 95,
+  "agent_proposed_accepted": 103,
   "human_originated": 9,
   "human_revised": 5,
   "unknown_pre_capture": 2
  },
  "stage_agreement": {
   "basis": "first review: label_provenance, set once when a human first ruled on the agent's proposal; later corrections and transitions do not move it",
-  "n": 100,
-  "unchanged": 95,
+  "n": 108,
+  "unchanged": 103,
   "revised": 5,
-  "rate": 0.95,
+  "rate": 0.9537,
   "by_distance": {
-   "0": 95,
+   "0": 103,
    "1": 5
   },
   "first_review_stage_undetermined": 0
  },
  "proposal_accepted": {
-  "n": 106,
-  "accepted_unchanged": 95,
+  "n": 114,
+  "accepted_unchanged": 103,
   "stage_revised": 5,
   "withdrawn_on_review": 6,
-  "rate": 0.8962
+  "rate": 0.9035
  },
  "current_label": {
   "basis": "agent_proposed_stage against the row's stage today; moves with corrections and evidence-dated transitions, so it is not the anchored first decision",
-  "n": 100,
-  "matches": 93,
-  "rate": 0.93
+  "n": 108,
+  "matches": 96,
+  "rate": 0.8889
  },
  "matrix": [
   {
    "proposed": "exploring",
    "final": "exploring",
-   "n": 17
+   "n": 19
   },
   {
    "proposed": "piloting",
@@ -51,7 +51,7 @@
   {
    "proposed": "piloting",
    "final": "piloting",
-   "n": 51
+   "n": 57
   },
   {
    "proposed": "piloting",
@@ -72,7 +72,7 @@
    "final": "scaling",
    "direction": "up",
    "distance": 1,
-   "as_of_reviewed": "2026-09-24",
+   "as_of_reviewed": "2026-12-11",
    "later": {
     "reread": "2026-09-24-scaling",
     "date": "2026-09-24",
@@ -98,7 +98,7 @@
    "final": "exploring",
    "direction": "down",
    "distance": 1,
-   "as_of_reviewed": "2026-08-26"
+   "as_of_reviewed": "2026-12-08"
   },
   {
    "institution": "Manulife Investment Management",
@@ -106,7 +106,7 @@
    "final": "scaling",
    "direction": "up",
    "distance": 1,
-   "as_of_reviewed": "2026-11-23"
+   "as_of_reviewed": "2026-12-11"
   },
   {
    "institution": "Quilter",
@@ -114,7 +114,7 @@
    "final": "scaling",
    "direction": "up",
    "distance": 1,
-   "as_of_reviewed": "2026-09-24",
+   "as_of_reviewed": "2026-12-10",
    "later": {
     "reread": "2026-09-24-scaling",
     "date": "2026-09-24",
@@ -125,11 +125,25 @@
  "since_first_review": {
   "transitions_on_new_evidence": [
    {
+    "institution": "MassPRIM (Massachusetts Pension Reserves Investment Management Board)",
+    "from": "exploring",
+    "to": "piloting",
+    "date_effective": "2026-08-06",
+    "agent_proposed_move": "piloting"
+   },
+   {
     "institution": "Amundi",
     "from": "piloting",
     "to": "scaling",
     "date_effective": "2026-07-30",
     "agent_proposed_move": "scaling"
+   },
+   {
+    "institution": "DWS Group",
+    "from": "exploring",
+    "to": "piloting",
+    "date_effective": "2026-07-29",
+    "agent_proposed_move": "piloting"
    },
    {
     "institution": "J.P. Morgan Asset Management",
@@ -151,6 +165,27 @@
     "to": "piloting",
     "date_effective": "2026-09-06",
     "agent_proposed_move": "piloting"
+   },
+   {
+    "institution": "Korea Teachers Pension",
+    "from": "exploring",
+    "to": "piloting",
+    "date_effective": "2026-01-09",
+    "agent_proposed_move": "piloting"
+   },
+   {
+    "institution": "UTIMCO",
+    "from": "exploring",
+    "to": "piloting",
+    "date_effective": "2025-09-25",
+    "agent_proposed_move": "piloting"
+   },
+   {
+    "institution": "Wellcome Trust",
+    "from": "exploring",
+    "to": "piloting",
+    "date_effective": "2024-06-03",
+    "agent_proposed_move": "piloting"
    }
   ],
   "corrections_after_acceptance": [
@@ -164,6 +199,44 @@
    "Daiwa Asset Management",
    "E Fund Management",
    "Quilter"
+  ],
+  "promoted_from_appendix": [
+   {
+    "institution": "APG",
+    "prior_outcome": "withdrawn-on-review",
+    "to": "piloting",
+    "date_effective": "2026-03-31"
+   },
+   {
+    "institution": "Robeco",
+    "prior_outcome": "withdrawn-on-review",
+    "to": "piloting",
+    "date_effective": "2026-04-28"
+   },
+   {
+    "institution": "Baillie Gifford",
+    "prior_outcome": "no-qualifying-evidence",
+    "to": "piloting",
+    "date_effective": "2025-12-30"
+   },
+   {
+    "institution": "D. E. Shaw & Co.",
+    "prior_outcome": "no-qualifying-evidence",
+    "to": "piloting",
+    "date_effective": "2026-11-14"
+   },
+   {
+    "institution": "IMC Trading",
+    "prior_outcome": "withdrawn-on-review",
+    "to": "piloting",
+    "date_effective": "2026-10-30"
+   },
+   {
+    "institution": "Apollo Global Management",
+    "prior_outcome": "no-qualifying-evidence",
+    "to": "piloting",
+    "date_effective": "2026-02-25"
+   }
   ]
  },
  "rereads": [
@@ -204,11 +277,11 @@
  ],
  "confidence": {
   "basis": "first review: the confidence the agent proposed against the confidence the reviewer set when first approving the row; anchored (the reviewer saw the proposal); confidence rates the public evidence for the stage, not label accuracy",
-  "n": 101,
+  "n": 109,
   "rows_without_recoverable_proposal": 10,
   "raised_at_first_review": 31,
-  "lowered_at_first_review": 0,
-  "unchanged_at_first_review": 70,
+  "lowered_at_first_review": 1,
+  "unchanged_at_first_review": 77,
   "matrix": [
    {
     "proposed": "high",
@@ -223,7 +296,12 @@
    {
     "proposed": "med",
     "first_review": "med",
-    "n": 59
+    "n": 64
+   },
+   {
+    "proposed": "med",
+    "first_review": "low",
+    "n": 1
    },
    {
     "proposed": "low",
@@ -238,7 +316,7 @@
    {
     "proposed": "low",
     "first_review": "low",
-    "n": 4
+    "n": 6
    }
   ],
   "by_first_review_date": [
@@ -283,17 +361,24 @@
     "n": 8,
     "raised": 1,
     "lowered": 0
+   },
+   {
+    "date": "2026-12-10",
+    "n": 8,
+    "raised": 0,
+    "lowered": 1
    }
   ],
   "since_first_review": {
-   "lowered": 20,
-   "raised": 0
+   "lowered": 22,
+   "raised": 2
   },
   "first_review_source": {
    "audit_note_2026-09-26 (later lowering not logged)": 2,
-   "decision_log": 75,
+   "decision_log": 83,
    "later_logged_change_undone": 4,
-   "today_value_no_logged_later_change": 20
+   "today_value_no_logged_later_change": 19,
+   "value_before_later_logged_change": 1
   }
  },
  "first_review_sessions": [
@@ -389,13 +474,27 @@
    "prompt_versions": [
     "v3.6"
    ]
+  },
+  {
+   "date": "2026-12-10",
+   "rows": 8,
+   "stage_proposals": 8,
+   "stage_revised_up": 0,
+   "stage_revised_down": 0,
+   "confidence_proposals": 8,
+   "confidence_raised": 0,
+   "confidence_lowered": 1,
+   "prompt_versions": [
+    "v3.8"
+   ]
   }
  ],
  "withdrawals": [
   {
    "institution": "APG",
    "as_of": "2026-08-31",
-   "reason": "Initially listed, withdrawn on human review: a single usable source, limited to one business line, could not support a firm-level stage classification."
+   "reason": "Initially listed, withdrawn on human review: a single usable source, limited to one business line, could not support a firm-level stage classification.",
+   "later_staged": "piloting"
   },
   {
    "institution": "Hg",
@@ -405,12 +504,13 @@
   {
    "institution": "IMC Trading",
    "as_of": "2026-08-31",
-   "reason": "Unclear about use cases from public domain. All present tense production claim is undated."
+   "reason": "Unclear about use cases from public domain. All present tense production claim is undated.",
+   "later_staged": "piloting"
   },
   {
    "institution": "PFA Pension",
-   "as_of": "2026-09-01",
-   "reason": "Production signal does not come from investments decision. all news are out of date thus no staging."
+   "as_of": "2026-12-10",
+   "reason": "PFA's documented AI use is a model, in use since 2020, that identifies members at risk of long-term illness so staff can contact them early. That is a service to members, outside this corpus's scope of internal use. Its data-and-AI policy (December 2025) and staff AI training are one dated governance step, below the two-event minimum."
   },
   {
    "institution": "Point72",
@@ -420,7 +520,8 @@
   {
    "institution": "Robeco",
    "as_of": "2026-08-31",
-   "reason": "Initially listed, withdrawn on human review: the public record covers AI governance and AI in client-facing products rather than adoption inside the firm's own investment process."
+   "reason": "Initially listed, withdrawn on human review: the public record covers AI governance and AI in client-facing products rather than adoption inside the firm's own investment process.",
+   "later_staged": "piloting"
   }
  ],
  "limitation": "Anchored, not blind: the reviewer saw the agent's proposed stage and its rationale before deciding, and is also the author of the classification rules. The figures are not independent of the proposal; never read them as a reliability coefficient."

@@ -1,4 +1,4 @@
-"""The 100-row corpus freeze for the blind re-code.
+"""The corpus freeze for the blind re-code.
 
 METHODOLOGY §6 commits this project to establishing reliability with a blind
 re-code: the same evidence, stripped of the proposed stage and its reasoning,
@@ -27,9 +27,8 @@ What is frozen, and what deliberately is NOT:
   strings, `_readme` and `limitation`. The file is derived — rebuilt from
   `institutions.json` and `not_classified.json` — and the re-code reads the
   counts, never the caveat wording. A whole-file digest went red the first time
-  that caveat was reworded without a single figure moving. The digest below was
-  computed at the v1.0.3 tag and again after the rewording and is the same
-  either way, so narrowing this pin re-froze nothing.
+  that caveat was reworded without a single figure moving. Rewording the caveat
+  therefore re-freezes nothing.
 - `institutions.json` is pinned only on the fields the re-code actually reads —
   `name`, `stage`, `rationale`, `events` — plus its row count. A whole-file
   digest would have gone red the first time monitor.py refreshed a
@@ -70,28 +69,26 @@ pytestmark = pytest.mark.skipif(
            "(python3 tools/review.py --freeze); the corpus is in its expansion phase",
 )
 
-# These hashes are the release baseline. At the declaration, the maintainer
-# replaces them — once — with the digests `review.py --freeze` prints, then keeps
-# them fixed for the blind re-code.
+# These are the values recorded at the declaration on 11 December 2026 (release
+# v1.5.0, 119 rows), as `review.py --freeze` computed them. They stay fixed for
+# the blind re-code.
 FROZEN_FILES = {
-    "not_classified.json": "d5b2bcaebebada083c6a84ecd540e32158c0f8cb8a9cd9a52a109d1a2c6cbf4f",
-    # Empty file: the panel starts absent and fills prospectively. Its first
-    # record will fail this test, which is the correct moment to stop and think
-    # about whether the freeze still applies.
-    "transitions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "not_classified.json": "238f5c8cf41bdb2403799dc141e1ba750b08bb01ca16c8f211740bbdb7896ebb",
+    # 17 records at the declaration. Any new record will fail this test, which
+    # is the correct moment to stop and think about whether the freeze still
+    # applies.
+    "transitions.jsonl": "a97138cd557d1a8b347d809dd49523dd5ca65ef379a09ce0b066b59584dd80c2",
 }
 
 # sha256 over agreement.json with the two prose keys dropped, sorted-keys JSON —
-# the published figures, and nothing else. Identical at the v1.0.3 tag and after
-# the caveat rewording: this pins the released numbers, it is not a re-pin.
+# the published figures, and nothing else, as recorded at the declaration.
 AGREEMENT_PROSE_KEYS = ("_readme", "limitation")
-AGREEMENT_FIGURES_SHA = "67a44ddb5b6ced88e911edc31ba370303460955295f221c7b42c18e2bd82ce09"
+AGREEMENT_FIGURES_SHA = "02fee9ce578d1257c8b12a2992e718c6ae733f2f16324005805cd07b39937651"
 
 # sha256 over [{name, stage, rationale, events}] sorted-keys JSON. The row count
-# is captured at the declaration; until then the module-level skip keeps the
-# historical release values from acting as an expansion gate.
-INSTITUTIONS_CORE_SHA = "300c15ffebd0747d07d4c35577d3d07b46937a505e72cb75000f0b23a930bea7"
-INSTITUTIONS_ROWS = 84
+# is the one captured at the declaration.
+INSTITUTIONS_CORE_SHA = "de6e799c3e8720785e106525d9867cb3878f83a93ccba57c57165456f2c839fe"
+INSTITUTIONS_ROWS = 119
 
 UNFREEZE = (
     "The corpus is frozen for the blind re-code (METHODOLOGY §6). If this "
