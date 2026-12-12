@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Key evidence — the timeline entries flagged in highlights.json (v1.5.0,
+   11 Dec 2026). They read as the important ones at a glance: a title one step
+   up the type scale, a roomier box, a bigger label and a bigger marker on the
+   rail. Ordinary entries keep their sizes. The accent stays on the box edge,
+   the label and the marker, never a filled block.
+
+   Cascade: main.jsx imports App (and through it this file) BEFORE styles.css,
+   so every rule here is scoped under .timeline (or .tl-strip) to outrank the
+   rules in styles.css. The static institution pages link the same built
+   stylesheet, so they pick these rules up too.
+
+   Vertical rhythm: the box starts 4px above the row (margin -4, border 1,
+   padding-top 12), so the label's first line sits ~9px lower than an ordinary
+   entry's title. The date column and the 13px dot move down to match.
+   ========================================================================== */
+
+.timeline .tl-item[data-highlight] .tl-content {
+  gap: 6px;
+  margin: -4px -10px 16px;
+  padding: 12px 14px 14px 11px;
+  border-left-width: 3px;
+  border-radius: 6px;
+}
+.timeline .tl-item[data-highlight]:last-child .tl-content {
+  margin-bottom: 0;
+}
+.timeline .tl-item[data-highlight] .tl-kind {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.timeline .tl-item[data-highlight] .tl-title {
+  font-size: var(--fs-lead);
+  font-weight: 700;
+  line-height: var(--lh-lead);
+}
+
+/* Marker: 13px against the ordinary 9px, centred on the label's line. */
+.timeline .tl-item[data-highlight] .tl-when {
+  padding-top: 9px;
+}
+.timeline .tl-item[data-highlight] .tl-dot {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin-top: 13px;
+}
+/* The rail starts and ends at the dot's centre (~20px, not 10px). */
+.timeline > .tl-item[data-highlight]:first-child .tl-rail::before {
+  top: 20px;
+}
+.timeline .tl-item[data-highlight]:last-child .tl-rail::before {
+  height: 20px;
+}
+
+/* Phones: the date folds above the box and the rail spans both rows, so the
+   dot centres on the date row again. */
+@media (max-width: 640px) {
+  .timeline .tl-item[data-highlight] .tl-when {
+    padding-top: 0;
+  }
+  .timeline .tl-item[data-highlight] .tl-dot {
+    margin-top: 4px;
+  }
+  .timeline > .tl-item[data-highlight]:first-child .tl-rail::before {
+    top: 10px;
+  }
+  .timeline .tl-item[data-highlight]:last-child .tl-rail::before {
+    height: 10px;
+  }
+}
+
+/* Evidence strip above the timeline: key dots a step larger (15px → 18px). */
+.tl-strip .tl-strip-dots {
+  min-height: 18px;
+}
+.tl-strip .tl-strip-dots i[data-key] {
+  width: 18px;
+  height: 18px;
+}

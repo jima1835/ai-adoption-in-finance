@@ -1,0 +1,491 @@
+/* Releases (#/releases) and Methodology (#/methodology) pages.
+   Imported from Releases.jsx and Methodology.jsx, so it loads BEFORE
+   styles.css: every rule that meets a styles.css rule is scoped under
+   .pg-releases / .pg-methodology / .m-layout to win on specificity. Colour is
+   reserved for the four stages; motion runs only in answer to a click and only
+   when the reader has not asked for reduced motion. */
+
+/* ---------------- Releases: feature block ---------------- */
+.prose.pg-releases .rel-feature {
+  margin: 0 0 28px;
+  padding: 24px 24px 20px;
+  background: var(--panel);
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.prose.pg-releases .rel-feature-kicker {
+  margin: 0 0 6px;
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.prose.pg-releases .rel-feature-title {
+  margin: 0 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  font-weight: 600;
+}
+.rel-feature-version {
+  font-family: var(--mono);
+  font-size: var(--fs-display);
+  line-height: var(--lh-title);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.rel-feature-date {
+  font-family: var(--sans);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  color: var(--text-dim);
+}
+.prose.pg-releases .rel-feature-summary {
+  margin: 0 0 20px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+}
+.prose.pg-releases .rel-tiles {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: 10px;
+}
+.prose.pg-releases .rel-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 14px 14px 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.rel-tile-figure {
+  font-family: var(--mono);
+  font-size: var(--fs-title);
+  line-height: 1;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.rel-tile-label {
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-dim);
+}
+.prose.pg-releases .rel-feature-links {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+}
+.prose.pg-releases .rel-feature-links a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------------- Releases: notes as bullets ---------------- */
+.prose.pg-releases .release-table .release-notes {
+  font-size: var(--fs-small);
+}
+.prose.pg-releases .release-bullets {
+  margin: 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.prose.pg-releases .release-bullets li {
+  margin: 0 0 6px;
+  padding-left: 2px;
+  line-height: 1.55;
+}
+.prose.pg-releases .release-bullets li:last-child {
+  margin-bottom: 0;
+}
+.prose.pg-releases .release-bullets li::marker {
+  color: var(--text-faint);
+}
+
+/* ---------------- Releases: show earlier ---------------- */
+.prose.pg-releases .rel-more {
+  margin: 12px 0 20px;
+  min-height: 40px;
+  padding: 8px 16px;
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.prose.pg-releases .rel-more:hover {
+  background: var(--panel-hover);
+}
+.prose.pg-releases .rel-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pg-releases .rel-earlier:not([hidden]) tr {
+    animation: pg-rise 0.24s ease-out both;
+  }
+}
+@keyframes pg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------- Methodology: layout + "On this page" ---------------- */
+/* .m-layout holds the prose sections and the sticky list as grid siblings, so
+   the list un-sticks where the prose ends; the appendix (.m-appendix-wrap)
+   follows the wrapper at full content width and the list never reaches it. */
+.m-page,
+.m-layout {
+  width: 100%;
+}
+.m-page > .m-appendix-wrap {
+  margin-top: 40px;
+}
+.m-toc {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .m-layout {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, min(680px, var(--measure)))
+      minmax(0, 1fr);
+    column-gap: 32px;
+  }
+  .m-layout > .prose {
+    grid-column: 2;
+    width: 100%;
+  }
+  .m-layout > .m-toc {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 128px;
+    max-width: 220px;
+    margin-top: 12px;
+    padding-left: 14px;
+    border-left: 1px solid var(--border);
+    font-family: var(--sans);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+}
+.m-toc-title {
+  margin: 0 0 8px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.m-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.m-toc li {
+  margin: 0 0 4px;
+}
+.m-toc a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  color: var(--text-dim);
+}
+.m-toc a:hover {
+  color: var(--text);
+}
+
+/* ---------------- Methodology: stage ladder ---------------- */
+.prose.pg-methodology .m-ladder-wrap {
+  margin: 0 0 32px;
+}
+.prose.pg-methodology .m-ladder {
+  --ladder-gap: 32px;
+  --ladder-line: var(--text-faint);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ladder-gap);
+}
+/* 640px and up: a 2x2 read as a U (1 -> 2 across the top, 3 under 2, 4 under 1).
+   DOM order stays 1-4; only grid placement moves cards 3 and 4. */
+@media (min-width: 640px) {
+  .prose.pg-methodology .m-ladder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+  .m-rung:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .m-rung:nth-child(4) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+/* connectors: ::after is the line, ::before the arrowhead (decorative) */
+.m-rung::before,
+.m-rung::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.m-rung::after {
+  background: var(--ladder-line);
+}
+.m-rung::before {
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+}
+.m-rung:last-child::before,
+.m-rung:last-child::after {
+  display: none;
+}
+/* down: stage 1-3 on a phone, and 2 -> 3 on the right side */
+.m-rung::after {
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: var(--ladder-gap);
+  margin-left: -1px;
+}
+.m-rung::before {
+  left: 50%;
+  top: 100%;
+  margin: calc(var(--ladder-gap) - 8px) 0 0 -5px;
+  border-top: 8px solid var(--ladder-line);
+  border-bottom: 0;
+}
+@media (min-width: 640px) {
+  .m-rung:nth-child(1)::after {
+    left: 100%;
+    top: 50%;
+    width: var(--ladder-gap);
+    height: 2px;
+    margin: -1px 0 0;
+  }
+  .m-rung:nth-child(1)::before {
+    left: 100%;
+    top: 50%;
+    margin: -5px 0 0 calc(var(--ladder-gap) - 8px);
+    border: 5px solid transparent;
+    border-left: 8px solid var(--ladder-line);
+    border-right: 0;
+  }
+  .m-rung:nth-child(3)::after {
+    left: auto;
+    right: 100%;
+    top: 50%;
+    width: var(--ladder-gap);
+    height: 2px;
+    margin: -1px 0 0;
+  }
+  .m-rung:nth-child(3)::before {
+    left: auto;
+    right: 100%;
+    top: 50%;
+    margin: -5px calc(var(--ladder-gap) - 8px) 0 0;
+    border: 5px solid transparent;
+    border-right: 8px solid var(--ladder-line);
+    border-left: 0;
+  }
+}
+.prose.pg-methodology .m-rung {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 16px 18px 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--rung-c);
+  border-radius: var(--radius);
+  font-family: var(--sans);
+  overflow-wrap: anywhere;
+  position: relative;
+}
+.m-rung[data-stage='exploring'] {
+  --rung-c: var(--stage-exploring);
+}
+.m-rung[data-stage='piloting'] {
+  --rung-c: var(--stage-piloting);
+}
+.m-rung[data-stage='scaling'] {
+  --rung-c: var(--stage-scaling);
+}
+.m-rung[data-stage='embedded'] {
+  --rung-c: var(--stage-embedded);
+}
+.m-rung-step {
+  font-size: var(--fs-small);
+  line-height: var(--lh-caption);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.m-rung-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  line-height: var(--lh-title);
+  /* every name in --text, so Exploring and Embedded do not read dimmer than
+     Piloting and Scaling; the stage colour stays on the border and the mark */
+  color: var(--text);
+}
+.m-rung-name::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rung-c);
+}
+.m-rung[data-stage='embedded'] .m-rung-name::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--rung-c);
+}
+.m-rung-gloss {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 500;
+  color: var(--text);
+}
+.m-rung-def {
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  max-width: 62ch;
+  color: var(--text-dim);
+}
+@media (max-width: 639px) {
+  .m-rung-step,
+  .m-rung-gloss,
+  .m-rung-def {
+    font-size: 16px;
+  }
+}
+
+/* ---------------- Methodology: folded sections ---------------- */
+.prose.pg-methodology .m-fold {
+  border-top: 1px solid var(--border);
+}
+.prose.pg-methodology .m-fold:last-of-type {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+.prose.pg-methodology .m-fold > summary {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  column-gap: 8px;
+  padding: 16px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.prose.pg-methodology .m-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.prose.pg-methodology .m-fold > summary::before {
+  content: '▸';
+  grid-row: 1;
+  color: var(--text-dim);
+  font-size: var(--fs-body);
+  line-height: 1.35;
+}
+.prose.pg-methodology .m-fold[open] > summary::before {
+  content: '▾';
+}
+.prose.pg-methodology .m-fold > summary:hover .m-fold-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose.pg-methodology .m-fold > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.prose.pg-methodology .m-fold-title {
+  grid-column: 2;
+  margin: 0;
+}
+.prose.pg-methodology .m-fold-gist {
+  grid-column: 2;
+  margin-top: 4px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-dim);
+}
+/* Open, the section begins with the same sentence: the gist steps aside. */
+.prose.pg-methodology .m-fold[open] .m-fold-gist {
+  display: none;
+}
+.prose.pg-methodology .m-fold-body {
+  padding: 0 4px 12px 30px;
+}
+@media (max-width: 520px) {
+  .prose.pg-methodology .m-fold-body {
+    padding-left: 4px;
+  }
+}
+.prose.pg-methodology .m-fold,
+.prose.pg-methodology #m-appendix {
+  scroll-margin-top: 120px;
+}
+
+/* ---------------- Methodology: appendix table ---------------- */
+/* Name and type wrap to two lines (never truncated); the reason takes the
+   width they give up. */
+.m-appendix-wrap .nc-table .nc-col-name {
+  width: 15ch;
+  min-width: 11ch;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.m-appendix-wrap .nc-table .nc-col-type {
+  width: 10ch;
+  min-width: 9ch;
+  white-space: normal;
+}
+.m-appendix-wrap .nc-table th.nc-col-type,
+.m-appendix-wrap .nc-table th.nc-col-name {
+  white-space: nowrap;
+}
+.m-appendix-wrap .nc-table td.nc-reason {
+  min-width: 46ch;
+  max-width: none;
+}
+@media (max-width: 720px) {
+  .m-appendix-wrap .nc-table td.nc-reason {
+    min-width: 30ch;
+  }
+}

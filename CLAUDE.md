@@ -38,7 +38,7 @@ board materials). A daily automated job updates it. Hosted entirely on GitHub
   "source_url": ""
 }
 ```
-- `type` ∈ `asset-manager | pension | sovereign-wealth | hedge-fund | endowment`
+- `type` ∈ `asset-manager | pension | sovereign-wealth | hedge-fund | proprietary-trading | endowment`
 - `region` ∈ `US | Canada | Europe | Middle East | Asia | Other` — HQ region of
   the managing entity, placed immediately after `type`.
 - `stage` ∈ `exploring | piloting | scaling | embedded`
@@ -59,7 +59,9 @@ board materials). A daily automated job updates it. Hosted entirely on GitHub
   `rationale` as context; it is never an `events` entry.
 - Each event has exactly one `source_url` (singular).
 - Type mapping: PE / alternatives managers → `asset-manager`; foundations →
-  `endowment`.
+  `endowment`; firms that trade only their own capital as principal (market makers,
+  proprietary trading firms) → `proprietary-trading`. A fund that takes outside
+  investors' money is a `hedge-fund` however it trades.
 
 `data/feed.json` — the STREAM (recent signals + drill-down source). Array, newest
 first, capped at 200. Each item carries the institution tag so the front end can

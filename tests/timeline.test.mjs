@@ -68,8 +68,8 @@ test('same-date sources remain distinct and malformed summaries retain original 
     (e) =>
       e.institution === 'Aberdeen Group (abrdn)' && e.date === '2026-07-29',
   )
-  assert.equal(variants.length, 2)
-  assert.notEqual(variants[0].title, variants[1].title)
+  assert.ok(variants.length >= 2)
+  assert.equal(new Set(variants.map((e) => e.title)).size, variants.length)
   for (const entry of variants) {
     assert.equal(
       timelineSummary(index, entry.institution, {

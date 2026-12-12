@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22247885.svg)](https://doi.org/10.5281/zenodo.22247885)
 
-**A public, sourced classification of where major institutional investors sit on AI adoption right now** — pensions, sovereign-wealth funds, endowments, asset managers and hedge funds. Every row is drafted by an AI research agent from public evidence, and **every row is verified by a human before it publishes**. The rate at which those two disagree is published too.
+**A public, sourced classification of where major institutional investors sit on AI adoption right now** — pensions, sovereign-wealth funds, endowments, asset managers, hedge funds and proprietary trading firms. Every row is drafted by an AI research agent from public evidence, and **every row is verified by a human before it publishes**. The rate at which those two disagree is published too.
 
 ### → [**View the live dashboard**](https://ai-adoption-in-finance.org/) ←
 
@@ -10,7 +10,7 @@
 
 ## What it is
 
-Most "AI in finance" coverage is vendor hype, listicles, or self-reported surveys. This project answers a sharper question for each named institution: **where are they actually on the adoption curve — exploring, piloting, scaling, or embedded?** Each placement carries a written rationale, a dated timeline, a confidence flag, and links to the public sources behind it.
+Most "AI in finance" coverage is vendor hype, listicles, or self-reported surveys. This project answers a sharper question for each named institution: **where does the public record place them on the adoption curve — exploring, piloting, scaling, or embedded?** Each placement carries a written rationale, a dated timeline, a confidence flag, and links to the public sources behind it.
 
 Three things make it different from a bigger tracker:
 
@@ -57,10 +57,11 @@ Two figures, because one alone would flatter the pipeline:
 
 **This is anchored, non-independent agreement, and it should not be read as an inter-rater reliability estimate.** The reviewer saw the proposed stage and the agent's written reasoning before deciding, and there is one reviewer who also wrote the classification rules. No kappa is computed from this file and none should be quoted from it; establishing reliability needs a blind re-code against stripped evidence, which is a separate exercise. See [METHODOLOGY §6](METHODOLOGY.md#6-the-disagreement-record).
 
-The expansion phase ran past its 100-row target: the corpus stands at 111
-human-reviewed institutions. The blind re-code freeze is declared by the maintainer
-(`python3 tools/review.py --freeze`), not triggered by the row count; until it is
-declared, reviewer approvals and new admissions continue.
+The expansion phase ran past its 100-row target: the corpus stands at 119
+human-reviewed institutions. The maintainer declared the blind re-code freeze on 11
+December 2026, at release 1.5.0 (`python3 tools/review.py --freeze`); no row count
+triggers it. Until the re-code is published, the frozen fields do not change and public
+approvals wait, while research continues locally.
 
 ## The classification
 
@@ -73,7 +74,7 @@ Four stages, applied as a strict bar — each higher stage requires everything t
 | **scaling** | Multiple use cases in production, firm-wide rollout, AI as a strategic pillar with deployment evidence. |
 | **embedded** | AI is core infrastructure across the business. **Empty as observed** — the bar was applied to every institution and none met it. Not a held position: the most advanced institutions tracked publicly state they keep humans in control of investment decisions. |
 
-Institution types: `asset-manager` · `pension` · `sovereign-wealth` · `hedge-fund` · `endowment`. Regions: US · Canada · Europe · Middle East · Asia · Other.
+Institution types: `asset-manager` · `pension` · `sovereign-wealth` · `hedge-fund` · `proprietary-trading` · `endowment`. Regions: US · Canada · Europe · Middle East · Asia · Other.
 
 Full rules — scope exclusions, the sourcing bar, decision discipline, and how this differs from commercial indices and self-assessment questionnaires — are in [METHODOLOGY.md](METHODOLOGY.md).
 
@@ -184,7 +185,7 @@ Row construction happens in a gitignored `local/` directory that never leaves th
 
 ## Status
 
-🚧 Active. The dashboard is **live**; the corpus is under human review row by row, and the review queue is drained before each release. **Not yet built:** scheduled automation of the monitoring engine, and the in-UI "Recent Signals" feed panel (`data/feed.json` exists; it isn't rendered yet).
+Maintained. Releases follow [Semantic Versioning](https://semver.org/), each is recorded in [CHANGELOG.md](CHANGELOG.md) and archived on Zenodo under the concept DOI above ([`CITATION.cff`](CITATION.cff) says how to cite it). Every public data file is validated against a JSON Schema in `schemas/`, and CI runs the test suite, the linters and a site build on every push to `main` and every pull request. The current release is **v1.5.0**: 119 institutions, every one reviewed by a human. The corpus is frozen for the blind re-code ([METHODOLOGY.md](METHODOLOGY.md), §6), so reviewer approvals of public changes are paused until the re-code is recorded. **Not built:** scheduled runs of the monitoring engine (`monitor.py` runs only by hand), and the "Recent Signals" panel in the UI (`data/feed.json` exists; it is not rendered).
 
 ## Independence
 
@@ -208,15 +209,18 @@ under [CC BY 4.0](data/LICENSE). Use of either by others is governed by those li
 alone; the Project charges nothing for such use, and the Author has derived no revenue or
 compensation from it.
 
-**(e) Public sources only.** No non-public information from the Author's professional work
-informs any classification, and institutions with which the Author has a professional
-affiliation are excluded from coverage entirely. The Project was built without the use of
-any employer's resources or working time.
+**(e) Public sources only.** Every classification rests on the public sources it cites and
+can be checked against them. No non-public information from the Author's professional work
+informs any classification. The Author's employer is excluded from coverage entirely. The
+Author's work brings him into contact with other institutions, including some covered here;
+nothing learned through that contact is used. The Project was built without the use of any
+employer's resources or working time.
 
-**(f) No advice.** Nothing in the Project constitutes investment, legal or other
-professional advice.
+**(f) No advice, no ranking.** Nothing in the Project constitutes investment, legal or other
+professional advice. The Project is not a ranking or rating of any institution; it describes
+what the public record shows about each institution's own use of AI.
 
-*Statement current as of 27 September 2026. It is updated whenever any fact in it changes.*
+*Statement current as of 10 December 2026. It is updated whenever any fact in it changes.*
 
 ## Contributors
 
@@ -241,6 +245,7 @@ Built by Jiajun Ma — [github.com/jima1835](https://github.com/jima1835).
 For questions and inquiries, please contact info[at]ai-adoption-in-finance.org.
 
 ## Publications
+- **Forthcoming, December 2026** — Ma, J. *AI on the Public Record: Asset Owners and Managers Compared*. Working paper, to be posted on SSRN. Its figures are computed on release v1.5.0.
 - **2026-11-06** — Ma, J. *Publish the Disagreement: Instrumented Human Verification in an Agentic Research Pipeline*. Proceedings of the AAAI Symposium Series 10(1): 339–343. Argues that an agentic research pipeline should publish its human–agent disagreement record, with this corpus as the worked example; its figures are those of release v1.1.0 ([doi:10.5281/zenodo.22847558](https://doi.org/10.5281/zenodo.22847558)). [doi:10.1609/aaaiss.v10i1.43424](https://doi.org/10.1609/aaaiss.v10i1.43424)
 
 ## Public comments and submissions

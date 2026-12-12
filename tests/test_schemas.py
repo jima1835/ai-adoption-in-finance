@@ -27,7 +27,8 @@ REQUIRED = (CURATED - {"footnote"}) | AUTO
 EVENT_KEYS = {"date", "event", "source_url"}  # exactly one source_url, nothing else
 NOT_CLASSIFIED_KEYS = {"name", "type", "region", "outcome", "reason", "as_of"}
 
-TYPES = {"asset-manager", "pension", "sovereign-wealth", "hedge-fund", "endowment"}
+TYPES = {"asset-manager", "pension", "sovereign-wealth", "hedge-fund", "proprietary-trading",
+         "endowment"}
 REGIONS = {"US", "Canada", "Europe", "Middle East", "Asia", "Other"}
 STAGES = {"exploring", "piloting", "scaling", "embedded"}
 CONFIDENCES = {"high", "med", "low"}

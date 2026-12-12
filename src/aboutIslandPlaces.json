@@ -1,0 +1,96 @@
+{
+  "_note": "Places on the About-page island (AboutMap.jsx). All positions are fractions of the picture (x of its width, y of its height); r is a fraction of its width. x/y: the landmark's anchor dot; focus: the centre the map zooms in on; r: the landmark's radius, which sizes the bright circle left outside the spotlight's shade; label: where its chip is centred, on open sea; lamp (releases): the lighthouse lamp, the only ambient glow; fx (author, methodology): where that place's focus effect sits (the campfire's embers, the hall's lantern glow). Generated with the pictures from the source illustration; edit by hand only to move a chip.",
+  "size": [3840, 2160],
+  "places": {
+    "author": {
+      "x": 0.1844,
+      "y": 0.7375,
+      "r": 0.062,
+      "focus": {
+        "x": 0.1862,
+        "y": 0.7222
+      },
+      "label": {
+        "x": 0.1259,
+        "y": 0.9093
+      },
+      "fx": {
+        "x": 0.1818,
+        "y": 0.7648
+      }
+    },
+    "independence": {
+      "x": 0.3255,
+      "y": 0.713,
+      "r": 0.042,
+      "focus": {
+        "x": 0.3294,
+        "y": 0.713
+      },
+      "label": {
+        "x": 0.3406,
+        "y": 0.9356
+      }
+    },
+    "publications": {
+      "x": 0.4479,
+      "y": 0.181,
+      "r": 0.042,
+      "focus": {
+        "x": 0.444,
+        "y": 0.2106
+      },
+      "label": {
+        "x": 0.607,
+        "y": 0.2185
+      }
+    },
+    "contact": {
+      "x": 0.688,
+      "y": 0.8062,
+      "r": 0.058,
+      "focus": {
+        "x": 0.6875,
+        "y": 0.7593
+      },
+      "label": {
+        "x": 0.7609,
+        "y": 0.9495
+      }
+    },
+    "methodology": {
+      "x": 0.2266,
+      "y": 0.4653,
+      "r": 0.058,
+      "focus": {
+        "x": 0.2253,
+        "y": 0.5116
+      },
+      "label": {
+        "x": 0.0999,
+        "y": 0.3704
+      },
+      "fx": {
+        "x": 0.2255,
+        "y": 0.5069
+      }
+    },
+    "releases": {
+      "x": 0.8745,
+      "y": 0.4551,
+      "r": 0.05,
+      "focus": {
+        "x": 0.8672,
+        "y": 0.5417
+      },
+      "label": {
+        "x": 0.8736,
+        "y": 0.3352
+      },
+      "lamp": {
+        "x": 0.8745,
+        "y": 0.4811
+      }
+    }
+  }
+}

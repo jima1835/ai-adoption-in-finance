@@ -713,16 +713,6 @@
     },
     {
       "institution": "MassPRIM (Massachusetts Pension Reserves Investment Management Board)",
-      "date": "2024-12-01",
-      "source_url": "https://www.mapension.com/wp-content/uploads/2024/12/AA-Website-Package-02132025.pdf",
-      "source_note": "Updates on \"Aiperion,\" a consultant focus on next generation risk and asset allocation tool (not directly AI related)",
-      "title": "Aiperion risk-tool update provides adjacent context",
-      "bullets": [
-        "The consultant’s risk and asset-allocation work is explicitly not directly AI-related."
-      ]
-    },
-    {
-      "institution": "MassPRIM (Massachusetts Pension Reserves Investment Management Board)",
       "date": "2025-02-11",
       "source_url": "https://www.ai-cio.com/news/massprim-reports-9-1-return-in-2024-assets-reach-109-7b/",
       "source_note": "Reporting on PRIM's annual board meeting, Chief Investment Officer states \"Last year, PRIM began exploring uses for artificial intelligence\" and that for 2025 \"PRIM wants to continue to explore potential applications of AI in investment analysis and monitoring processes, as well as how AI can be used across the fund's business functions\"",
@@ -1249,16 +1239,6 @@
       "title": "Cloud migration frees resources for AI",
       "bullets": [
         "DWS says moving applications into Deutsche Bank’s environment creates capacity for automation and AI work."
-      ]
-    },
-    {
-      "institution": "DWS Group",
-      "date": "2026-04-30",
-      "source_url": "https://www.investing.com/news/transcripts/earnings-call-transcript-dws-group-q1-2026-earnings-beat-expectations-stock-surges-93CH-4650649",
-      "source_note": "On the Q1 2026 call CEO Stefan Hoops says DWS is only now ready to apply AI to investment management — \"challenging PMs, not just summarizing what the Fed said yesterday\" — after years spent getting data and processes in order; CFO Kobler cites \"a range of initiatives focused on automation, artificial intelligence, and process simplification\"",
-      "title": "Investment AI readiness follows data preparation",
-      "bullets": [
-        "Management describes readiness and initiatives after years of process work; no named production tool is disclosed."
       ]
     },
     {
@@ -4335,6 +4315,1247 @@
       "bullets": [
         "China Fund News relays the firm (company claim): generation, coding-agent, multimodal and OCR services are live; an agent-collaboration deep-research workflow with human key-node control is being explored and built.",
         "Its pension intelligent-management platform runs AI through annuity investment, with automated rule checks and multi-scenario duration and return calculations; it won second prize in a People's Bank of China fintech award."
+      ]
+    },
+    {
+      "institution": "CalPERS",
+      "date": "2025-07-15",
+      "source_url": "https://www.calpers.ca.gov/documents/202507-full-day-2-6-3-presentation-enterprise-strategy-session-2025-july-offsite-final/download",
+      "source_note": "Enterprise Strategy Session deck to the Board of Administration reports that CalPERS created two AI pilots in January 2025, PERSy (“CalPERS’ new AI Assistant to boost team member productivity … secured within CalPERS’ environment”) and Computron, listed among completed member-service process improvements; updated its Acceptable Use Policy with AI and generative-AI guidelines (March–April 2025); and established a cross-functional AI governance process (April–June 2025) (company claim).",
+      "title": "CalPERS board deck reports two AI pilots and governance process",
+      "bullets": [
+        "Company claim: PERSy, an AI assistant secured within CalPERS' environment, and Computron were created as pilots in January 2025; Computron is listed among completed member-service process improvements.",
+        "The deck also reports AI and generative-AI guidelines added to the Acceptable Use Policy (March–April 2025) and a cross-functional AI governance process (April–June 2025)."
+      ]
+    },
+    {
+      "institution": "CalPERS",
+      "date": "2025-07-15",
+      "source_url": "https://www.calpers.ca.gov/documents/202507-full-day-2-6-3-presentation-enterprise-strategy-session-2025-july-offsite-final/download",
+      "source_note": "The same deck lists four AI use cases CalPERS is “currently evaluating and/or piloting”: PEARL Bot for Public Employees' Retirement Law analysis, Microsoft Copilot, an Investment Office research tool (“INVO Research”) and contact-centre call summarisation.",
+      "title": "CalPERS lists four AI use cases under evaluation or pilot",
+      "bullets": [
+        "The same deck names PEARL Bot for retirement-law analysis, Microsoft Copilot, an Investment Office research tool (INVO Research) and contact-centre call summarisation as “currently evaluating and/or piloting”."
+      ]
+    },
+    {
+      "institution": "CalPERS",
+      "date": "2026-06",
+      "source_url": "https://www.calpers.ca.gov/documents/202606-risk-agenda-item5b-01-a/download",
+      "source_note": "Office of Audit Services' FY2026-27 audit plan schedules an audit “to evaluate the adequacy and effectiveness of the artificial intelligence governance structure” (Information Security Office and Information Technology Services Branch).",
+      "title": "CalPERS audit plan schedules a review of AI governance",
+      "bullets": [
+        "The Office of Audit Services' FY2026-27 plan schedules an audit of the adequacy and effectiveness of the AI governance structure, covering the Information Security Office and Information Technology Services Branch."
+      ]
+    },
+    {
+      "institution": "CalPERS",
+      "date": "2026-11-17",
+      "source_url": "https://www.calpers.ca.gov/documents/202611-finance-agenda-transcript/download",
+      "source_note": "At the Finance and Administration Committee, the investment data lead says he hopes “to bring some of our AI capabilities online, not just within the Investment Office, but across the enterprise” once the data platform is in place — investment-side AI still prospective.",
+      "title": "CalPERS investment data lead hopes to bring AI capabilities online",
+      "bullets": [
+        "At the Finance and Administration Committee he says he hopes to bring AI capabilities online across the enterprise once the data platform is in place; investment-side AI is still prospective."
+      ]
+    },
+    {
+      "institution": "CPP Investments",
+      "date": "2026-05",
+      "source_url": "https://www.cppinvestments.com/wp-content/uploads/attachments/CPP-Investments-F26-Annual-Report-English.pdf",
+      "source_note": "F26 Annual Report: CPP Investments “Expanded AI adoption across the organization through the roll-out of multiple AI tools, organization-wide training, forums, tool pilots, and hackathons”, put AI on a knowledge platform for “chat-based inquiry and analysis of the knowledge pool by colleagues across the organization”, and reports that its Board “deepened its oversight of how artificial intelligence is being used within the organization”; F27 objective: scale AI “from experimentation and individual productivity to demonstrable impact on processes and investment decision-making” (company claims)",
+      "title": "CPP Investments reports expanded AI adoption across the organization",
+      "bullets": [
+        "Company claims in the F26 Annual Report: multiple AI tools rolled out with organization-wide training, pilots and hackathons; AI added to a knowledge platform for chat-based inquiry; the Board deepened its AI oversight.",
+        "F27 objective, a plan: scale AI from experimentation and individual productivity to demonstrable impact on processes and investment decision-making."
+      ]
+    },
+    {
+      "institution": "Vanguard",
+      "date": "2025-12-24",
+      "source_url": "https://fortune.com/2025/12/24/vanguards-cio-niti-tandon-ai-digital-advisor/",
+      "source_note": "Fortune interviews CIO Nitin Tandon: generative AI “touches every single employee” (Microsoft Copilot, coding assistants, content creation, meeting transcription), “97% of Vanguard’s employees are using AI tools, with weekly usage at 75% and daily usage at 50%”, and employees use Writer and Norm Ai internally (company claim; Tandon's own figures)",
+      "title": "Vanguard CIO tells Fortune 97% of employees use AI tools",
+      "bullets": [
+        "Company claim, Tandon's own figures: 97% of employees use AI tools, 75% weekly and 50% daily, across Microsoft Copilot, coding assistants, content creation and meeting transcription.",
+        "Employees also use Writer and Norm Ai internally."
+      ]
+    },
+    {
+      "institution": "Vanguard",
+      "date": "2026-05-13",
+      "source_url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/responsibly-scaling-ai-to-better-serve-our-clients.html",
+      "source_note": "Vanguard says its crew use generative AI tools for “software development and content creation to meeting summaries and research support”, tools that “augment human judgment, rather than replace it”, restating the Fortune interview (company claim; no usage figure)",
+      "title": "Vanguard restates crew use of generative AI tools",
+      "bullets": [
+        "Company claim with no usage figure: crew use generative AI for software development, content creation, meeting summaries and research support, tools said to augment human judgment; it restates the Fortune interview."
+      ]
+    },
+    {
+      "institution": "Bridgewater Associates",
+      "date": "2026-05-19",
+      "source_url": "https://www.bridgewater.com/aia-labs",
+      "source_note": "Bridgewater's AIA Labs publishes “How Bridgewater Built PAT, The AI Pocket Analyst Tool”: an automated analyst that “enables our investors to complete hours of exploratory research in minutes” (company claim)",
+      "title": "Bridgewater's AIA Labs describes PAT, its AI Pocket Analyst Tool",
+      "bullets": [
+        "Company claim: PAT is an automated analyst that “enables our investors to complete hours of exploratory research in minutes”."
+      ]
+    },
+    {
+      "institution": "Man Group",
+      "date": "2026-06-26",
+      "source_url": "https://www.fia.org/marketvoice/articles/man-groups-forterre-tremendously-excited-agentic-ai",
+      "source_note": "FIA MarketVoice reports CFO and COO Antoine Forterre (speaking at IDX on 17 June) saying Man's deployment of agentic AI in its research process, with “humans in the loop”, cuts the time that analysis takes by 80%, and that the firm is exploring agentic AI to streamline operations (company claim)",
+      "title": "Man Group CFO says agentic AI cuts research analysis time 80%",
+      "bullets": [
+        "Company claim reported by FIA MarketVoice: Antoine Forterre says agentic AI in the research process, with humans in the loop, cuts the time analysis takes by 80%.",
+        "He says the firm is exploring agentic AI to streamline operations."
+      ]
+    },
+    {
+      "institution": "Man Group",
+      "date": "2026-10-07",
+      "source_url": "https://www.marketsmedia.com/man-group-accelerates-ai-transformation/",
+      "source_note": "Markets Media reports Antoine Forterre (Bloomberg summit, 29 September 2026): Man released its own multi-model AI harness in September 2026; users build agents “permissioned for teams”; some discretionary portfolio managers “are reinventing their processes with agentic means”; operations “is testing agent-to-agent workflow” with an external administrator and custodian; access is controlled through Man's Gen AI policy (company claim)",
+      "title": "Man Group releases its own multi-model AI harness",
+      "bullets": [
+        "Company claim reported by Markets Media: the harness was released in September 2026; users build agents “permissioned for teams”, with access controlled through Man's Gen AI policy.",
+        "Forterre says some discretionary portfolio managers are reinventing processes with agentic means, and operations is testing agent-to-agent workflow with an external administrator and custodian."
+      ]
+    },
+    {
+      "institution": "Schroders",
+      "date": "2025-06-20",
+      "source_url": "https://www.schroders.com/nl-nl/nl/professionele/inzichten/how-we-re-using-ai-to-enhance-our-investment-edge-in-public-markets/",
+      "source_note": "Schroders states that “AI tools, including Genie, M365 Copilot and ChatGPTE are used by 3500 people in the business every week”, listing live use cases including private-equity deal assessment and investment-memo drafting at Schroders Capital and client onboarding (company claim)",
+      "title": "Schroders says 3500 people use its AI tools weekly",
+      "bullets": [
+        "Company claim: AI tools including Genie, M365 Copilot and ChatGPTE are used by 3500 people in the business every week.",
+        "Live use cases listed include private-equity deal assessment and investment-memo drafting at Schroders Capital, and client onboarding."
+      ]
+    },
+    {
+      "institution": "Schroders",
+      "date": "2025-07-02",
+      "source_url": "https://www.schroders.com/de-de/de/institutionelle/media-center/schroders-capital-erweitert-ki-toolkit-mit-virtuellem-investment-committee-agent-/",
+      "source_note": "Schroders Capital launches a virtual “Investment Committee Agent” and reports that GAiiA has been used on more than 40 investment cases and adopted by its primary and secondary teams, extending it to all types of private-equity investment; every investment decision remains with experienced professionals (company claim; German-language release)",
+      "title": "Schroders Capital launches a virtual Investment Committee Agent",
+      "bullets": [
+        "Company claim in a German-language release: GAiiA has been used on more than 40 investment cases, adopted by primary and secondary teams, and is being extended to all private-equity investment types.",
+        "Every investment decision remains with experienced professionals."
+      ]
+    },
+    {
+      "institution": "Schroders",
+      "date": "2026-03-16",
+      "source_url": "https://www.schroders.com/en-us/us/institutional/insights/beyond-productivity-ai-s-structural-shift-in-active-management/",
+      "source_note": "Schroders writes that its public-markets AI tools — ChatGPT Enterprise, Bloomberg DSX, a proprietary analyst co-pilot and ContextAI — “have since become embedded across our equity and credit desks” and that LLMs and its other tools are “part of the daily workflow for hundreds of analysts and portfolio managers” (company claim)",
+      "title": "Schroders says AI tools are embedded across equity and credit desks",
+      "bullets": [
+        "Company claim: ChatGPT Enterprise, Bloomberg DSX, a proprietary analyst co-pilot and ContextAI “have since become embedded” on those desks, part of the daily workflow for hundreds of analysts and portfolio managers."
+      ]
+    },
+    {
+      "institution": "T. Rowe Price",
+      "date": "2026-11-10",
+      "source_url": "https://www.thebanner.com/economy/t-rowe-rice-embraces-ai-M4MSNQ2RVVE73AZLH4QW5HQPKY/",
+      "source_note": "The Baltimore Banner reports that T. Rowe Price offers Claude to its workforce and “is retiring ChatTRP”, its in-house assistant, while some employees also have ChatGPT and Microsoft Copilot; employees receive token allowances, and the firm's AI lab, “The Lab”, has about 68 staff in New York plus eight at a Baltimore AI hub opened in September 2026",
+      "title": "T. Rowe Price offers Claude to staff and retires ChatTRP",
+      "bullets": [
+        "Reported by The Baltimore Banner: the firm offers Claude to its workforce and is retiring its in-house assistant ChatTRP; some employees also have ChatGPT and Microsoft Copilot, with token allowances.",
+        "Its AI lab, “The Lab”, has about 68 staff in New York plus eight at a Baltimore AI hub opened in September 2026."
+      ]
+    },
+    {
+      "institution": "MacArthur Foundation",
+      "date": "2026-09-23",
+      "source_url": "https://www.macfound.org/about/our-policies/artificial-intelligence",
+      "source_note": "MacArthur's Institutional Policy Committee approves the revised AI policy (adopted 18 December 2023; revised June 2025 and July 2026), which establishes an AI Steering Committee to keep authorised and prohibited AI-tool lists for staff and an AI Learning Resource Network of departmental representatives, replacing the earlier AI Tool Recommendation and Use Committee.",
+      "title": "MacArthur policy committee approves revised AI policy",
+      "bullets": [
+        "The policy, adopted 18 December 2023 and revised June 2025 and July 2026, establishes an AI Steering Committee to keep authorised and prohibited AI-tool lists for staff.",
+        "It also sets up an AI Learning Resource Network of departmental representatives, replacing the earlier AI Tool Recommendation and Use Committee."
+      ]
+    },
+    {
+      "institution": "MacArthur Foundation",
+      "date": "2026-04",
+      "source_url": "https://www.macfound.org/media/article_pdfs/approach-to-due-diligence-4-26.pdf",
+      "source_note": "MacArthur's “Our Approach to Due Diligence” states that “we may use AI tools to gather publicly available information, but we review and verify what we find” (company claim; no tool named).",
+      "title": "MacArthur says it may use AI tools in due diligence",
+      "bullets": [
+        "Company claim with no tool named: “we may use AI tools to gather publicly available information, but we review and verify what we find”."
+      ]
+    },
+    {
+      "institution": "PGGM",
+      "date": "2026-05-28",
+      "source_url": "https://www.pggm.nl/en/blogs/ai-as-a-foundation-for-future-proof-pension-management",
+      "source_note": "PGGM's Manager Data & Analytics Rob van Dijk writes that Pension Management began an AI strategy “at the start of 2025”, has with appointed AI ambassadors “identified more than 150 use cases”, runs an AI Value Office to take use cases “in a controlled way towards production”, and is “actively exploring the use of AI agents” (use cases identified and agents under investigation; an onboarding AI agent is described without a stated status)",
+      "title": "PGGM manager describes AI strategy and 150 identified use cases",
+      "bullets": [
+        "Rob van Dijk writes that Pension Management began an AI strategy at the start of 2025, identified more than 150 use cases with AI ambassadors, and runs an AI Value Office.",
+        "Status: use cases identified and AI agents under investigation; an onboarding AI agent is described without a stated status."
+      ]
+    },
+    {
+      "institution": "PGGM",
+      "date": "2026-06-09",
+      "source_url": "https://www.pggm.nl/en/blogs/are-we-really-in-control-ingrid-bakker-explains-how-we-work-on-responsible-innovation-at-pggm",
+      "source_note": "PGGM's Senior Enterprise Risk Manager Ingrid Bakker describes its AI governance — an AI policy, an AI register and risk classification run by Enterprise Risk Management and Model Validation, “The fundamentals are in place: policy, processes, roles and expertise” — says an application assessed as high-risk under the EU AI Act was not taken into use because “the business ultimately decided not to use the application”, and that the policy update adds requirements for agentic AI",
+      "title": "PGGM risk manager describes AI policy, register and risk classification",
+      "bullets": [
+        "Ingrid Bakker says the fundamentals are in place, run by Enterprise Risk Management and Model Validation, and that the policy update adds requirements for agentic AI.",
+        "An application assessed as high-risk under the EU AI Act was not taken into use because the business decided not to use it."
+      ]
+    },
+    {
+      "institution": "OMERS",
+      "date": "2026-02",
+      "source_url": "https://assets.ctfassets.net/iifcbkds7nke/2DgTXUTvI126wD3iOb7g4B/3781d8074fd8f0ada487d9a9cbec98e5/OMERS_2025_AR.pdf",
+      "source_note": "OMERS 2025 Annual Report lists among the CEO's 2025 achievements implementing new enterprise-wide AI and analytic tools to elevate the user experience and improve the efficiency of employees (p.142), and says the Model Risk Framework was enhanced to support the responsible use of artificial intelligence tools (p.47) (company claim; no tool named, no usage figure)",
+      "title": "OMERS annual report cites new enterprise-wide AI and analytic tools",
+      "bullets": [
+        "Company claim with no tool named and no usage figure: implementing the tools is listed among the CEO's 2025 achievements (p.142).",
+        "The Model Risk Framework was enhanced to support the responsible use of AI tools (p.47)."
+      ]
+    },
+    {
+      "institution": "OMERS",
+      "date": "2026-05-21",
+      "source_url": "https://www.omers.com/meeting-summaries",
+      "source_note": "OMERS Governance Committee re-approves the Trusted AI Policy, effective 1 June 2026, at its annual review; the summary calls the policy the foundation of the AI Governance Program",
+      "title": "OMERS Governance Committee re-approves the Trusted AI Policy",
+      "bullets": [
+        "Re-approved at its annual review, effective 1 June 2026; the summary calls the policy the foundation of the AI Governance Program."
+      ]
+    },
+    {
+      "institution": "BCI (British Columbia Investment Management Corporation)",
+      "date": "2025-11-20",
+      "source_url": "https://www.bci.ca/insights/article/jennifer-hartfield-data-that-delivers-from-insight-to-investing-advantage/",
+      "source_note": "BCI's SVP of corporate data and operations describes “the AI-powered model we developed for private equity that extracts key data from unstructured sources like PDFs”, giving the broader investment team high-quality, filterable datasets “eliminating the need for manual reviews” (company claim)",
+      "title": "BCI describes AI model extracting private-equity data from documents",
+      "bullets": [
+        "Company claim by the SVP of corporate data and operations: an AI-powered model developed for private equity extracts key data from unstructured sources like PDFs, giving the investment team filterable datasets without manual reviews."
+      ]
+    },
+    {
+      "institution": "BCI (British Columbia Investment Management Corporation)",
+      "date": "2026-06-25",
+      "source_url": "https://www.bci.ca/insights/article/fiscal-2026-ceo-cio-letter/",
+      "source_note": "BCI's Fiscal 2026 CEO/CIO letter: “Over 90% of our people now use AI tools weekly, setting up the bigger shift we are starting: redesigning how work gets done” (company claim)",
+      "title": "BCI says over 90% of staff use AI tools weekly",
+      "bullets": [
+        "Company claim in the Fiscal 2026 CEO/CIO letter: “Over 90% of our people now use AI tools weekly”, described as setting up a redesign of how work gets done."
+      ]
+    },
+    {
+      "institution": "BCI (British Columbia Investment Management Corporation)",
+      "date": "2026-10-29",
+      "source_url": "https://www.bci.ca/insights/article/from-data-to-decisions/",
+      "source_note": "BCI reports that its private-equity deal teams use a CRM connected to BCI's AI and analytics tools “daily”, for automated pipeline tracking and AI-powered queries, and that an executive in an investment meeting can generate a full fund-level report “all in one place and on demand” (company claim)",
+      "title": "BCI says private-equity deal teams use an AI-connected CRM daily",
+      "bullets": [
+        "Company claim: the CRM is connected to BCI's AI and analytics tools for automated pipeline tracking and AI-powered queries.",
+        "An executive in an investment meeting can generate a full fund-level report on demand."
+      ]
+    },
+    {
+      "institution": "National Pension Service (NPS)",
+      "date": "2026-09-09",
+      "source_url": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000001018&hmpgCd=01&hmpgBbsCd=BS20240145&sortSe=FR&pageIndex=1&searchText=&searchGbu=",
+      "source_note": "NPS selects 100 employees as the “NPS AI Frontier”, a pre-launch group using N-GPT, the generative AI built inside NPS, in their actual work to verify its accuracy and applicability before the formal opening.",
+      "title": "NPS selects 100 staff to test N-GPT before launch",
+      "bullets": [
+        "The “NPS AI Frontier” group uses N-GPT, the generative AI built inside NPS, in actual work to verify its accuracy and applicability before the formal opening."
+      ]
+    },
+    {
+      "institution": "National Pension Service (NPS)",
+      "date": "2026-11-09",
+      "source_url": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000001221&hmpgCd=01&hmpgBbsCd=BS20240145&sortSe=FR&pageIndex=1&searchText=&searchGbu=",
+      "source_note": "NPS reports that its in-house generative-AI service N-GPT, built on an air-gapped internal network, opened to all staff at the end of September 2026 and that within a month about 4,000 employees had used it, with 200,000 cumulative uses (company claim); work-specific AI bots are to follow within the year.",
+      "title": "NPS opens N-GPT to all staff",
+      "bullets": [
+        "Company claim: the in-house generative-AI service, built on an air-gapped internal network, opened to all staff at the end of September 2026; about 4,000 employees used it within a month, with 200,000 cumulative uses.",
+        "Work-specific AI bots are to follow within the year."
+      ]
+    },
+    {
+      "institution": "National Pension Service (NPS)",
+      "date": "2026-08-14",
+      "source_url": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000000899&hmpgCd=01&hmpgBbsCd=BS20240145&sortSe=FR&pageIndex=1&searchText=&searchGbu=",
+      "source_note": "NPS reports receiving the National Information Society Agency's AI-ethics compliance mark on 10 August 2026, citing the NPS AI Ethics Charter adopted in 2025 with five principles for AI use.",
+      "title": "NPS receives national AI-ethics compliance mark",
+      "bullets": [
+        "NPS reports receiving the National Information Society Agency's mark on 10 August 2026, citing its AI Ethics Charter adopted in 2025 with five principles for AI use."
+      ]
+    },
+    {
+      "institution": "MassPRIM (Massachusetts Pension Reserves Investment Management Board)",
+      "date": "2024-02-15",
+      "source_url": "https://www.mapension.com/wp-content/uploads/2024/05/Board-Meeting-Minutes-02152024.pdf",
+      "source_note": "CIO tells the Board that “the first PRIM AI project is already under way”: a generative-AI, large-language-model “PRIM-centric knowledge source” over “a very limited, nonfinancial PRIM dataset”, to search, aggregate and report on historical data (company claim).",
+      "title": "PRIM CIO tells Board the first AI project is under way",
+      "bullets": [
+        "Company claim: a generative-AI “PRIM-centric knowledge source” over a very limited, nonfinancial PRIM dataset, to search, aggregate and report on historical data."
+      ]
+    },
+    {
+      "institution": "MassPRIM (Massachusetts Pension Reserves Investment Management Board)",
+      "date": "2025-02-27",
+      "source_url": "https://www.mapension.com/wp-content/uploads/2025/05/Board-Meeting-Minutes-02272025.pdf",
+      "source_note": "Board minutes record a probabilistic liquidity enhancement to PRIM's strategic asset allocation built with “Aiperion, an AI-based software system that we hire to assist in this work”, and a new AI use policy on the CIO's desk ahead of planned AI tools in the Microsoft Office suite (company claim).",
+      "title": "PRIM minutes record AI-based liquidity tool and new AI policy",
+      "bullets": [
+        "Company claim: a probabilistic liquidity enhancement to strategic asset allocation was built with Aiperion, an AI-based software system PRIM hires.",
+        "A new AI use policy is on the CIO's desk ahead of planned AI tools in the Microsoft Office suite."
+      ]
+    },
+    {
+      "institution": "MassPRIM (Massachusetts Pension Reserves Investment Management Board)",
+      "date": "2025-08-14",
+      "source_url": "https://www.mapension.com/wp-content/uploads/2025/12/Board-Meeting-Minutes-08142025.pdf",
+      "source_note": "CIO tells the Board that PRIM established AI governance and staff policies in fiscal 2025 and “rolled out Microsoft's AI tool, Copilot … to a small pilot group within PRIM. I'm one of those pilot users”, with a firm-wide rollout the next step (company claim).",
+      "title": "PRIM rolls out Microsoft Copilot to a small pilot group",
+      "bullets": [
+        "Company claim: the CIO tells the Board PRIM established AI governance and staff policies in fiscal 2025 and gave Copilot to a small pilot group that includes the CIO.",
+        "A firm-wide rollout is described as the next step."
+      ]
+    },
+    {
+      "institution": "MassPRIM (Massachusetts Pension Reserves Investment Management Board)",
+      "date": "2026-02-12",
+      "source_url": "https://www.mapension.com/wp-content/uploads/2026/05/Admin-and-Audit-2026-Minutes-Admin-and-Audit-02122026.pdf",
+      "source_note": "Administration and Audit Committee minutes: “A policy and framework have been created to guide staff in the use of AI”; several AI tools are “currently being evaluated”.",
+      "title": "PRIM committee minutes record AI policy and tools under evaluation",
+      "bullets": [
+        "A policy and framework have been created to guide staff in the use of AI; several AI tools are “currently being evaluated”."
+      ]
+    },
+    {
+      "institution": "MassPRIM (Massachusetts Pension Reserves Investment Management Board)",
+      "date": "2026-08-06",
+      "source_url": "https://www.mapension.com/wp-content/uploads/2026/11/Admin-and-Audit-2026-Minutes-Admin-and-Audit-080626.pdf",
+      "source_note": "Administration and Audit Committee minutes: “Several tools across the organization are currently being used or tested”, and PRIM “will continue to deploy Artificial Intelligence (AI)” (company claim).",
+      "title": "PRIM minutes say several AI tools are used or tested",
+      "bullets": [
+        "Company claim: “Several tools across the organization are currently being used or tested”, and PRIM “will continue to deploy” AI."
+      ]
+    },
+    {
+      "institution": "EQT",
+      "date": "2026",
+      "source_url": "https://cdn.sanity.io/files/30p7so6x/eqt-public-web-prod/12a6ac6e65526707f74094bfdcb66889d249b796.pdf",
+      "source_note": "EQT's Annual and Sustainability Report 2025, CEO letter: “Over the past year, AI adoption accelerated across EQT … we deployed advanced solutions that support better decision-making”, and in 2026 AI is expected to automate routine work, enabled by an “agentic AI platform, which allows scalable, compliant solutions to be built across the firm” (company claim; the 2026 automation is a plan)",
+      "title": "EQT's CEO letter says AI adoption accelerated across the firm",
+      "bullets": [
+        "Company claim in the Annual and Sustainability Report 2025: EQT deployed advanced solutions that support better decision-making.",
+        "The 2026 automation of routine work, enabled by an agentic AI platform, is a plan."
+      ]
+    },
+    {
+      "institution": "Amundi",
+      "date": "2025-07-08",
+      "source_url": "https://about.amundi.com/files/nuxeo/dl/2af6140a-c9cd-43b4-91dd-a720cdd89e9f",
+      "source_note": "Amundi approves its Artificial Intelligence Policy (Group scope): a Group AI Steering Committee “supported at the Executive Committee level” gives “go/no go decisions” for each project and must approve every new AI system in advance, and “Employees are not authorized to use non approved AI systems for professional purposes”",
+      "title": "Amundi approves a Group Artificial Intelligence Policy",
+      "bullets": [
+        "A Group AI Steering Committee, supported at Executive Committee level, gives go/no-go decisions for each project and must approve every new AI system in advance.",
+        "Employees are not authorized to use non-approved AI systems for professional purposes."
+      ]
+    },
+    {
+      "institution": "Citadel",
+      "date": "2026-05-18",
+      "source_url": "https://fortune.com/2026/05/18/billionaire-ken-griffin-ai-garbage-depressed-dramatic-impact-society/",
+      "source_note": "Fortune reports chief executive Ken Griffin telling a Stanford audience that “work that we would usually do with people with master’s and PhDs in finance over the course of weeks or months is being done by AI agents over the course of hours or days”, and putting AI's software-engineering productivity gains at 15% to 25% (company claim; no team, tool or business line named)",
+      "title": "Fortune reports Griffin describing AI agents doing advanced finance work",
+      "bullets": [
+        "Company claim at Stanford, with no team, tool or business line named: work done by master's and PhD staff over weeks or months is done by AI agents in hours or days.",
+        "He puts AI's software-engineering productivity gains at 15% to 25%."
+      ]
+    },
+    {
+      "institution": "CSOP Asset Management",
+      "date": "2025-12",
+      "source_url": "https://sf16-resources.bytepluscdn.com/obj/byteplus-public-aiso/onebyte/byte-plus-csop-case-study-v-3-191225-e50e4570-5659-4a67-a059-46e42919c287.pdf",
+      "source_note": "BytePlus (ByteDance) case study on CSOP: multi-agent workflows across fundamental, technical and valuation analysis are combined into full research reports — “The system automatically produces ETF strategy briefs and weekly reports” — and an MCP hub has cut investment-research data retrieval “from hours to minutes”; CSOP's Head of Architect & Innovation says “final investment decisions remain guided by human expertise” (vendor-published; dated by PDF metadata)",
+      "title": "BytePlus case study describes CSOP's multi-agent research workflows",
+      "bullets": [
+        "Vendor-published, dated by PDF metadata: agents across fundamental, technical and valuation analysis produce full research reports, ETF strategy briefs and weekly reports; an MCP hub cut data retrieval from hours to minutes.",
+        "CSOP's Head of Architect & Innovation says final investment decisions remain guided by human expertise."
+      ]
+    },
+    {
+      "institution": "Millennium Management",
+      "date": "2026-09",
+      "source_url": "https://www.mlp.com/life-at-millennium/qa-with-diana-meditz-digital-twins-at-millennium/",
+      "source_note": "Millennium's own Q&A on digital twins: a twin made available that month to every employee who wants one; “more than 1,600 Digital Twins in use across the firm”; 97% of the first 150+ users interacted with their twin daily; and the first “AI Teammates” — agents built for a team or business function that operate “autonomously within boundaries that the team sets” — “live and in production” (company claims)",
+      "title": "Millennium offers every employee a digital twin",
+      "bullets": [
+        "Company claims in its own Q&A: more than 1,600 Digital Twins in use across the firm; 97% of the first 150+ users interacted with theirs daily.",
+        "The first “AI Teammates”, team agents operating autonomously within boundaries the team sets, are described as live and in production."
+      ]
+    },
+    {
+      "institution": "M&G",
+      "date": "2026-09-03",
+      "source_url": "https://group.mandg.com/~/media/Files/M/mandg-corp/corp/documents/homepage/mg-plc-half-year-2026-results-presentation.pdf",
+      "source_note": "Half-year 2026 results presentation sets out “M&G AI strategic pillars” — personal productivity “through co-pilot, enterprise and colleague-built agents” and process transformation — and lists initial processes with figures including “Asset Management research: 30% cycle time reduction”, “Software Development: +40% in quality and capacity” and “Asset Management RFP: +10% capacity creation”, alongside an opportunity for BPA pricing and a target for complaints (company claims)",
+      "title": "M&G sets out AI strategic pillars with process figures",
+      "bullets": [
+        "Company claims in the half-year 2026 results presentation: asset-management research 30% cycle time reduction, software development +40% in quality and capacity, asset-management RFP +10% capacity creation.",
+        "Pillars are personal productivity through co-pilot and colleague-built agents, and process transformation; BPA pricing is listed as an opportunity and complaints as a target."
+      ]
+    },
+    {
+      "institution": "M&G",
+      "date": "2026-09-03",
+      "source_url": "https://group.mandg.com/~/media/Files/M/mandg-corp/corp/documents/investors/results-and-announcements/financial-results-reports-and-presentations-archive/2026/mgplc-half-year-2026-results-transcript-with-qa.pdf",
+      "source_note": "On the half-year 2026 results call CEO Andrea Rossi says “Our research and asset sourcing teams have reduced their cycle times without compromising on quality” and that AI is used in BPA pricing and institutional RFPs, adding “It's a bit too early to start talking about what the returns are” (company claims)",
+      "title": "M&G CEO says research and sourcing teams cut cycle times",
+      "bullets": [
+        "Company claims on the half-year 2026 results call: cycle times fell without compromising on quality, and AI is used in BPA pricing and institutional RFPs.",
+        "Rossi adds it is “a bit too early to start talking about what the returns are”."
+      ]
+    },
+    {
+      "institution": "AllianceBernstein",
+      "date": "2026-04-28",
+      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/04/28/alliancebernstein-ab-q1-2026-earnings-transcript/",
+      "source_note": "On the Q1 2026 earnings call AB says it is “integrating Generative AI capabilities into daily adviser workflows”, and Onur Erzan describes AI used for client-meeting preparation, client-servicing efficiencies, RFPs (“We use technology and AI heavily in that”) and AI-driven marketing, adding “I cannot put a number on it yet” and “still the early innings of AI” (company claims)",
+      "title": "AllianceBernstein describes generative AI in adviser workflows",
+      "bullets": [
+        "Company claims on the Q1 2026 earnings call: AI is used for client-meeting preparation, client servicing, RFPs and marketing, and is being integrated into daily adviser workflows.",
+        "Onur Erzan adds “I cannot put a number on it yet” and calls it “still the early innings of AI”."
+      ]
+    },
+    {
+      "institution": "AllianceBernstein",
+      "date": "2026-10",
+      "source_url": "https://www.alliancebernstein.com/content/dam/global/insights/insights-whitepapers/final_gen-8673-0926-us_v3.pdf",
+      "source_note": "Chief AI Officer Andrew Chin's white paper “Unlocking AI's Advantages in Investing” says AB is “building an investment intelligence platform” and that “Our investment teams are developing applications that help identify signals, synthesize research, challenge investment theses and streamline document-intensive processes” (company claim; build-stage language, nothing stated as shipped)",
+      "title": "AllianceBernstein white paper says it is building an investment intelligence platform",
+      "bullets": [
+        "Company claim in build-stage language, nothing stated as shipped: investment teams are developing applications to identify signals, synthesize research, challenge investment theses and streamline document-intensive processes."
+      ]
+    },
+    {
+      "institution": "Aberdeen Group (abrdn)",
+      "date": "2026-07-29",
+      "source_url": "https://www.aberdeenplc.com/docs?documentid=AA-280726-211102-9",
+      "source_note": "Half-year 2026 results presentation lists “AI in operation across our businesses today” — enterprise-wide MS Copilot adoption plus call summarisation, contact sentiment, process automation, code generation and review, fund commentary generation, and equities research and insights — and reports usage up 2x since November 2025, one hour of average user time saved per day, Copilot Premium available to 100% of colleagues and 97% of users “Active”, the last “Based on initial pilot across the business of >1.2k people” (company claims)",
+      "title": "Aberdeen lists AI in operation across its businesses",
+      "bullets": [
+        "Company claims in the half-year 2026 results presentation: enterprise-wide MS Copilot plus call summarisation, code generation, fund commentary generation and equities research; usage up 2x since November 2025.",
+        "It reports one hour of average user time saved per day and 97% of users “Active”, the last based on an initial pilot of more than 1.2k people."
+      ]
+    },
+    {
+      "institution": "Legal & General",
+      "date": "2026-02",
+      "source_url": "https://www.legalandgeneral.com/asset/492121/globalassets/employer/inside-legal--general/inside-lg-february-2026.pdf",
+      "source_note": "L&G's February 2026 DC Digest for employers says “Copilot Chat is now available to everyone”, with “new training, guidance and best-practice resources supporting colleagues to use AI securely and confidently” (company claim; availability, no usage figure)",
+      "title": "L&G says Copilot Chat is available to everyone",
+      "bullets": [
+        "Company claim in the February 2026 DC Digest for employers: availability with new training and guidance, with no usage figure."
+      ]
+    },
+    {
+      "institution": "DWS Group",
+      "date": "2025-08-22",
+      "source_url": "https://www.boersen-zeitung.de/banken-finanzen/jetzt-geht-es-darum-auch-zu-ueberholen",
+      "source_note": "In a Börsen-Zeitung interview, CEO Stefan Hoops says DWS currently uses AI “vor allem als Werkzeug zur Effizienzsteigerung” — mainly as an efficiency tool for processing large volumes of data and producing reports — and that AI-generated investment theses are still far off (company claim).",
+      "title": "DWS chief executive says AI is mainly an efficiency tool",
+      "bullets": [
+        "Company claim in a Börsen-Zeitung interview: Stefan Hoops says DWS uses AI mainly for processing large volumes of data and producing reports, and that AI-generated investment theses are still far off."
+      ]
+    },
+    {
+      "institution": "DWS Group",
+      "date": "2026-03",
+      "source_url": "https://download.dws.com/download/asset/8560611e-a5f4-4d6e-a687-455513c33ab1",
+      "source_note": "Annual Report 2025: “Our teams are using AI productivity tools and Generative AI platforms such as M365 Copilot within Microsoft applications allowing us to reduce manual effort” (company claim).",
+      "title": "DWS annual report says teams use M365 Copilot",
+      "bullets": [
+        "Company claim in the Annual Report 2025: teams are using AI productivity tools and generative-AI platforms such as M365 Copilot within Microsoft applications to reduce manual effort."
+      ]
+    },
+    {
+      "institution": "DWS Group",
+      "date": "2026-07-29",
+      "source_url": "https://download.dws.com/download/asset/cce48ce4-881c-4e27-9fc5-d715551e1f59",
+      "source_note": "Half Year Report 2026, under the priority “Future of Finance”: “We have also rolled out Copilot company-wide, thereby significantly broadening the use of artificial intelligence in everyday work” (company claim).",
+      "title": "DWS says it rolled out Copilot company-wide",
+      "bullets": [
+        "Company claim in the Half Year Report 2026, under the priority “Future of Finance”: the rollout is said to significantly broaden the use of AI in everyday work."
+      ]
+    },
+    {
+      "institution": "DWS Group",
+      "date": "2026-10-28",
+      "source_url": "https://download.dws.com/download/asset/55a85ab3-8077-4d7f-b768-903efaeaf36d",
+      "source_note": "Q3 2026 results presentation lists “IT & Ops Optimization: Automation, AI, and near-shoring” among DWS's cost-reduction priorities (plan).",
+      "title": "DWS lists AI among its cost-reduction priorities",
+      "bullets": [
+        "Plan: the Q3 2026 results presentation lists “IT & Ops Optimization: Automation, AI, and near-shoring” among cost-reduction priorities."
+      ]
+    },
+    {
+      "institution": "Victory Capital",
+      "date": "2026-02-26",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1570827/000119312526077057/vctr-20251231.htm",
+      "source_note": "FY2025 Form 10-K states “We use, and are expanding our use of, machine learning and AI technologies in our research and processes relating to our business”, and describes AI initiatives and predictive analytics used to target financial advisors in distribution (company claim).",
+      "title": "Victory Capital's 10-K says it uses machine learning and AI",
+      "bullets": [
+        "Company claim in the FY2025 Form 10-K: “We use, and are expanding our use of” machine learning and AI in research and business processes.",
+        "It also describes AI initiatives and predictive analytics used to target financial advisors in distribution."
+      ]
+    },
+    {
+      "institution": "Victory Capital",
+      "date": "2026-03-27",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1570827/000119312526127653/vctr-20260325.htm",
+      "source_note": "2026 proxy statement credits the Chief Legal Officer with “the continued evolution of the Company's framework for the use of Artificial Intelligence” and the product function with “deploying AI to improve productivity” in 2025.",
+      "title": "Victory Capital proxy credits executives with AI framework and deployment",
+      "bullets": [
+        "The 2026 proxy statement credits the Chief Legal Officer with the continued evolution of the company's AI-use framework and the product function with “deploying AI to improve productivity” in 2025."
+      ]
+    },
+    {
+      "institution": "TPG Inc.",
+      "date": "2026-07-07",
+      "source_url": "https://www.youtube.com/watch?v=SRXJevuTnNI",
+      "source_note": "OpenAI publishes “How TPG Is Accelerating Investment Research with ChatGPT”, quoting TPG's David Bessel: “My team uses ChatGPT on a daily basis… for market studies and desktop information scrapes… It enables us to get smart on industries really, really quickly” (vendor-published; quote from the video's description)",
+      "title": "OpenAI publishes TPG case study on ChatGPT in investment research",
+      "bullets": [
+        "Vendor-published; the quote comes from the video's description: TPG's David Bessel says his team uses ChatGPT daily for market studies and desktop information scrapes."
+      ]
+    },
+    {
+      "institution": "TPG Inc.",
+      "date": "2026-10-29",
+      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/10/30/tpg-tpg-q3-2026-earnings-call-transcript/",
+      "source_note": "On TPG's Q3 2026 earnings call, the chief financial officer cites “additional productivity benefits from our firm-wide AI initiatives that are really focused on streamlining some of our data and kind of workflow intensive operations” as a driver of margin growth (company claim)",
+      "title": "TPG finance chief cites productivity benefits from firm-wide AI initiatives",
+      "bullets": [
+        "Company claim on the Q3 2026 earnings call: the initiatives, focused on streamlining data and workflow-intensive operations, are cited as a driver of margin growth."
+      ]
+    },
+    {
+      "institution": "Azimut Holding",
+      "date": "2026-11",
+      "source_url": "https://backend.azimut.it/documents/d/azimut-group/azimut-ir-presentation-last",
+      "source_note": "Azimut's November 2026 investor-relations presentation names “Azimut Finder”, a “Generative AI chatbot” using retrieval-augmented generation through which advisers “can pose complex financial questions, portfolio specific or market related”, as a recent operational-efficiency development, restates Goal Based Plan, and describes an Azimut Innovation Lab to “scale proven initiatives, pilot emerging ideas” (company claims)",
+      "title": "Azimut names Azimut Finder, a generative AI chatbot for advisers",
+      "bullets": [
+        "Company claims in the November 2026 investor-relations presentation: a retrieval-augmented chatbot through which advisers can pose complex financial questions, named as a recent operational-efficiency development.",
+        "It restates Goal Based Plan and describes an Azimut Innovation Lab to “scale proven initiatives, pilot emerging ideas”."
+      ]
+    },
+    {
+      "institution": "Ilmarinen",
+      "date": "2025-02",
+      "source_url": "https://www.ilmarinen.fi/media_global/liitepankki/ilmarinen/taloudellisia-tietoja/toimintakertomus-ja-tilinpaatos/tp24/ilmarinen_report_on_operations_2024.pdf",
+      "source_note": "Report on Operations 2024: an AI expert working group set up in 2024 identified “several dozen use cases for AI”; “Some of these have already been put into production, and several more are in the development phase”; AI training arranged for all employees (company claim; no use case named).",
+      "title": "Ilmarinen says some AI use cases are in production",
+      "bullets": [
+        "Company claim with no use case named: an AI expert working group set up in 2024 identified several dozen use cases; some are in production and several more in development.",
+        "AI training was arranged for all employees."
+      ]
+    },
+    {
+      "institution": "Ilmarinen",
+      "date": "2026-02",
+      "source_url": "https://www.ilmarinen.fi/media_global/liitepankki/ilmarinen/taloudellisia-tietoja/tulostiedotus/2025/4/tilinpaatos_2025.pdf",
+      "source_note": "Financial statements 2025: Ilmarinen completed strategic investments in data platforms and “investoimme merkittävästi liiketoimintaprosessien parantamiseen tekoälyn keinoin” (invested significantly in improving business processes by means of AI) (company claim).",
+      "title": "Ilmarinen reports significant investment in AI for business processes",
+      "bullets": [
+        "Company claim in the 2025 financial statements: Ilmarinen completed strategic investments in data platforms and invested significantly in improving business processes by means of AI."
+      ]
+    },
+    {
+      "institution": "ADIA (Abu Dhabi Investment Authority)",
+      "date": "2026-09-10",
+      "source_url": "https://www.adia.ae/en/pr/2025/pdf/ADIA%20Annual%20Review%202025_FINAL.pdf",
+      "source_note": "ADIA's 2025 Review reports that during 2025 its Real Estate Department was “piloting tools to improve productivity and generate insights to inform decision-making”, and that its Fixed Income Department continued developing “AI-driven research platforms” (company claim; no tool named).",
+      "title": "ADIA says its Real Estate Department piloted AI productivity tools",
+      "bullets": [
+        "Company claim in the 2025 Review, with no tool named: Real Estate was piloting tools to improve productivity and generate insights during 2025.",
+        "Fixed Income continued developing “AI-driven research platforms”."
+      ]
+    },
+    {
+      "institution": "Sumitomo Mitsui DS Asset Management",
+      "date": "2025-12",
+      "source_url": "https://www.smd-am.co.jp/corporate/vision/fiduciary/pdf/sustainability_report_2025-2026_for_printing.pdf",
+      "source_note": "SMDAM's Sustainability Report 2025–2026 says its in-house generative-AI research environment has been introduced across the whole investment department (「運用部門全体に導入」, p.8), not two groups (company claim; no usage figure)",
+      "title": "SMDAM says its AI research environment covers the whole investment department",
+      "bullets": [
+        "Company claim with no usage figure: the Sustainability Report 2025–2026 (p.8) says the in-house generative-AI research environment has been introduced across the whole investment department, not two groups."
+      ]
+    },
+    {
+      "institution": "Tianhong Asset Management",
+      "date": "2026-12-04",
+      "source_url": "https://www.cls.cn/detail/2553449",
+      "source_note": "财联社 carries CIO 迟哲's account of Tianhong's AI stack: a MaaS + TaaS + AaaS engine privately deployed on the self-built THai platform, on which business teams build their own vertical agents; AI in research retrieval and writing and compliance Q&A, with a research-report agent said to cut researchers' manual work by 70%; and a firm rule that 「AI不直接产生决策，不直接面向终端客户」 (AI does not make decisions itself, does not facing end customer directly) (company claims)",
+      "title": "Tianhong CIO describes the firm's AI stack and THai platform",
+      "bullets": [
+        "Company claims: a MaaS + TaaS + AaaS engine privately deployed on the self-built THai platform, where business teams build vertical agents; a research-report agent is said to cut researchers' manual work by 70%.",
+        "AI is used in research retrieval, writing and compliance Q&A, under a firm rule that AI does not make decisions itself or face end customers directly."
+      ]
+    },
+    {
+      "institution": "Penghua Fund Management",
+      "date": "2025-11-25",
+      "source_url": "https://www.cs.com.cn/xwzx/hg/202511/t20251125_6524909.html",
+      "source_note": "In a signed article in 中国证券报, Penghua says it applies AI in middle-platform management, integrating a 「“商用+开源”大模型矩阵」 (commercial plus open-source large-model matrix) and developing an AI plug-in library for each business scenario (company claim).",
+      "title": "Penghua says it applies AI in middle-platform management",
+      "bullets": [
+        "Company claim in a signed newspaper article: Penghua integrates a commercial plus open-source large-model matrix and is developing an AI plug-in library for each business scenario."
+      ]
+    },
+    {
+      "institution": "Penghua Fund Management",
+      "date": "2026-02-09",
+      "source_url": "https://epaper.cs.com.cn/zgzqb/images/2026-02/09/J06/zqXB0409.pdf",
+      "source_note": "中国证券报 reports that Penghua's asset-management business agent includes an 智能投研助手 (intelligent research assistant) that researchers use to pull announcements, news sentiment and broker research into one interface, and that its agents 「已应用于合规审核（如营销物料审查）和投顾场景」 — applied in compliance review of marketing materials and in advisory (company claim).",
+      "title": "Penghua's business agent includes an intelligent research assistant",
+      "bullets": [
+        "Company claim: researchers use the assistant to pull announcements, news sentiment and broker research into one interface.",
+        "Its agents are said to be applied in compliance review of marketing materials and in advisory."
+      ]
+    },
+    {
+      "institution": "Korea Teachers Pension",
+      "date": "2026-01-09",
+      "source_url": "https://www.tp.or.kr/tp-kr/bbs/i-151/detail.do?ntt_sn=3739",
+      "source_note": "Work report to the Ministry of Education lists among 2025 results that fund management carried out strategic asset allocation using an “AI research platform”, a generative-AI-based global asset-allocation platform said to cut research time by 99% (company claim).",
+      "title": "Korea Teachers Pension reports AI research platform in asset allocation",
+      "bullets": [
+        "Company claim in a work report to the Ministry of Education: fund management carried out strategic asset allocation using a generative-AI-based global asset-allocation platform said to cut research time by 99%."
+      ]
+    },
+    {
+      "institution": "Korea Teachers Pension",
+      "date": "2026-01-09",
+      "source_url": "https://www.tp.or.kr/tp-kr/bbs/i-151/detail.do?ntt_sn=3739",
+      "source_note": "The same report dates the fund's AI build-out: an AI use strategy roadmap (October 2025), an AI convergence security team in the Digital Innovation Office (November 2025), a generative-AI contact-centre counselling-support system and a task team for a firm-wide AI transformation plan (December 2025).",
+      "title": "Korea Teachers Pension dates its AI build-out",
+      "bullets": [
+        "The same report lists an AI use strategy roadmap (October 2025) and an AI convergence security team (November 2025).",
+        "December 2025 brought a generative-AI contact-centre counselling-support system and a task team for a firm-wide AI transformation plan."
+      ]
+    },
+    {
+      "institution": "Korea Teachers Pension",
+      "date": "2026-01-30",
+      "source_url": "https://www.tp.or.kr/tp-kr/bbs/i-152/detail.do?ntt_sn=1081",
+      "source_note": "Release on 2026 goals says the fund will derive its asset-allocation strategy from AI and ALM and introduce AI early-warning indicators for risk management — investment AI stated as a plan.",
+      "title": "Korea Teachers Pension plans AI-derived asset allocation",
+      "bullets": [
+        "Plan: the release on 2026 goals says the fund will derive its asset-allocation strategy from AI and ALM and introduce AI early-warning indicators for risk management."
+      ]
+    },
+    {
+      "institution": "XTX Markets",
+      "date": "2026-11-24",
+      "source_url": "https://www.xtxmarkets.com/news/2026-xtx-markets-opens-first-data-centre",
+      "source_note": "XTX opens the first data centre of its Kajaani campus: the compute for its deep-learning price-forecasting models is “for the first time … housed in the firm's own data centre infrastructure”, after a team moved 417 petabytes of storage; the firm “uses those forecasts to trade” and trades over $250bn a day across 35 countries (company claims)",
+      "title": "XTX opens the first data centre of its Kajaani campus",
+      "bullets": [
+        "Company claims: compute for its deep-learning price-forecasting models is housed in the firm's own data centre for the first time, after a team moved 417 petabytes of storage.",
+        "The firm says it uses those forecasts to trade, and trades over $250bn a day across 35 countries."
+      ]
+    },
+    {
+      "institution": "Jane Street",
+      "date": "2026-09-30",
+      "source_url": "https://blog.janestreet.com/wrought-2026-sp/",
+      "source_note": "Own blog on the 2026 software-engineering interns: an AI Assistants team studies how people at Jane Street use “our AI tools”, including AIDE Mint, “a popular tool among developers that turns a Slack conversation into a task for an AI agent to complete asynchronously”, whose code changes “didn’t consistently make it into production”",
+      "title": "Jane Street blog describes its AI Assistants team and AIDE Mint",
+      "bullets": [
+        "Own blog: the team studies how staff use “our AI tools”, including AIDE Mint, which turns a Slack conversation into an asynchronous AI-agent task.",
+        "Its code changes “didn’t consistently make it into production”."
+      ]
+    },
+    {
+      "institution": "Flow Traders",
+      "date": "2026-03",
+      "source_url": "https://www.flowtraders.com/media/itid3d0e/flow-traders-annual-report-2025.pdf",
+      "source_note": "Annual Report 2025: Quantitative Research is “leveraging machine learning and AI to generate and test new trading concepts”, and the firm is “moving beyond software developer productivity use cases” toward agentic workflows across trading, finance and operations (company claim).",
+      "title": "Flow Traders says quantitative research uses machine learning and AI",
+      "bullets": [
+        "Company claim in the Annual Report 2025: Quantitative Research uses machine learning and AI to generate and test new trading concepts.",
+        "The firm says it is moving beyond developer-productivity use cases toward agentic workflows across trading, finance and operations."
+      ]
+    },
+    {
+      "institution": "Flow Traders",
+      "date": "2026-07-30",
+      "source_url": "https://www.flowtraders.com/media/3l4fhfyk/half-year-report-2026_final.pdf",
+      "source_note": "Half Year Report 2026: AI and machine learning are “increasingly embedded across its trading strategies, research processes, and operational activities”, generative AI is used “across internal functions”, and AI models fall under model governance and validation frameworks; the AI and deep learning division goes live in 2027 (company claim).",
+      "title": "Flow Traders says AI is increasingly embedded across trading and research",
+      "bullets": [
+        "Company claim in the Half Year Report 2026: AI and machine learning are “increasingly embedded” across trading strategies, research and operations, and AI models fall under model governance and validation frameworks.",
+        "The AI and deep learning division goes live in 2027."
+      ]
+    },
+    {
+      "institution": "Quilter",
+      "date": "2026-03-04",
+      "source_url": "https://plc.quilter.com/siteassets/documents/transcriptions/quilter-2025-full-year-results-transcription.pdf",
+      "source_note": "On the full-year 2025 results call Quilter says it has “already rolled out an AI solution for advisors that allows them to record, transcribe and summarise meetings and actions. Work that took hours now takes 10 to 15 minutes” (company claim)",
+      "title": "Quilter says it rolled out an AI meeting tool for advisors",
+      "bullets": [
+        "Company claim on the full-year 2025 results call: the tool records, transcribes and summarises meetings and actions; “Work that took hours now takes 10 to 15 minutes”."
+      ]
+    },
+    {
+      "institution": "Quilter",
+      "date": "2026-08-06",
+      "source_url": "https://plc.quilter.com/siteassets/documents/transcriptions/quilter-2026-half-year-results-transcription.pdf",
+      "source_note": "On the half-year 2026 results call CEO Steven Levin says “We're embedding AI across our entire business” and that AI tools are saving advisers time, but that their contribution to adviser productivity so far is “very small” and “the AI benefit is still to come” (company claims)",
+      "title": "Quilter CEO says the AI benefit is still to come",
+      "bullets": [
+        "Company claims on the half-year 2026 results call: Steven Levin says “We're embedding AI across our entire business” and that AI tools are saving advisers time.",
+        "He says their contribution to adviser productivity so far is “very small”."
+      ]
+    },
+    {
+      "institution": "Quilter",
+      "date": "2026-08-06",
+      "source_url": "https://plc.quilter.com/siteassets/documents/presentations/quilter-plc-half-year-results-2026-presentation.pdf",
+      "source_note": "Half-year 2026 results presentation lists “AI-assisted software development”, “Financial report processing and automated validation” and “AI-enabled cyber security systems” as AI overlaid “throughout Quilter” (company claim)",
+      "title": "Quilter lists AI overlaid throughout the business",
+      "bullets": [
+        "Company claim in the half-year 2026 results presentation: AI-assisted software development, financial report processing and automated validation, and AI-enabled cyber security systems."
+      ]
+    },
+    {
+      "institution": "Pictet Asset Management",
+      "date": "2026-04-09",
+      "source_url": "https://am.pictet.com/sg/en/investment-views/active-equity/2026/innovation-with-intent",
+      "source_note": "Pictet AM's own site (article by Fund Selector Asia's Andrew Crooke): “Internal generative AI tools and research copilots are available across investment, risk and distribution functions” under group-wide AI policies; Quest's market-neutral AI strategy has passed $1.3bn and Quest AI-Driven Global Equities $2.8bn; on weekly rebalancing, human oversight allows “targeted intervention only in exceptional cases” (company claims)",
+      "title": "Pictet AM says internal AI tools span investment, risk and distribution",
+      "bullets": [
+        "Company claims on its own site, in an article by Fund Selector Asia's Andrew Crooke: internal generative AI tools and research copilots are available across those functions under group-wide AI policies.",
+        "Quest's market-neutral AI strategy has passed $1.3bn and Quest AI-Driven Global Equities $2.8bn; human oversight allows intervention only in exceptional cases."
+      ]
+    },
+    {
+      "institution": "Aware Super",
+      "date": "2026-09",
+      "source_url": "https://aware.com.au/content/dam/aware/au/en/documents/member/reports/annual-reports/2026/Aware-Super-Annual-Report-2026.pdf",
+      "source_note": "Aware Super's Annual Report 2026 (issued September 2026) has the Chair state that AI \"is helping our teams spend more time with members who need extra support as well as giving our investment team insights to make better investment decisions on members’ behalf\", with \"strong governance in place before we expand its use and a policy of maintaining human oversight in any AI solution\" (company claim: no tool, team, use case or user count is named). The report says more than 1,000 staff have completed training in generative AI, data literacy and critical thinking, backed by an internal AI Champion network. Its strategy page still frames the year ahead as \"We’ll invest in exploring AI’s potential responsibly and guided by our AI governance framework\", and it reports a member-facing \"first AI assistant\" as \"in development\"",
+      "title": "Aware Super's Chair says AI is helping member and investment teams",
+      "bullets": [
+        "Company claim in the Annual Report 2026, with no tool, team, use case or user count named; the Chair cites strong governance before expanding use and a human-oversight policy.",
+        "More than 1,000 staff have completed AI and data training; the strategy page still speaks of exploring AI, and a member-facing AI assistant is “in development”."
+      ]
+    },
+    {
+      "institution": "Aware Super",
+      "date": "2026-09",
+      "source_url": "https://aware.com.au/content/dam/aware/au/en/documents/member/reports/annual-reports/2026/Aware-Super-Governance-Report-2026.pdf",
+      "source_note": "Aware Super's Governance Report 2026 (issued September 2026) states \"We developed an AI governance framework and established a multi-layered governance approach to how we assess, test and use AI. The approach is overseen by a dedicated management council, our Risk, Compliance and Technology Committee, and the Aware Super Board\". A board committee's remit includes overseeing \"member-facing technology, including digital servicing and Artificial Intelligence (AI) tools for members\". The report names governance structures, not deployments",
+      "title": "Aware Super reports an AI governance framework overseen by its Board",
+      "bullets": [
+        "The Governance Report 2026 describes a multi-layered approach to assessing, testing and using AI, overseen by a management council, a board committee and the Board.",
+        "The report names governance structures, not deployments."
+      ]
+    },
+    {
+      "institution": "Aware Super",
+      "date": "2026-10-29",
+      "source_url": "https://aware.com.au/member/about-us/newsroom/october-2026/aware-super-puts-data-and-ai-at-the-core-of-how-it-invests",
+      "source_note": "Aware Super creates the role of Head of Investment Innovation, appointing Murray Keir to \"lead the application of data, technology, AI and process innovation across Aware Super’s investment function\". CIO Simon Warner says \"Data and AI won't replace investment judgement, but they will sharpen it\". This is a leadership appointment stated in the future tense, and the A$25 billion internal systematic equity platform Keir previously led is described as using \"data-driven, rules-based models.\"",
+      "title": "Aware Super appoints Murray Keir Head of Investment Innovation",
+      "bullets": [
+        "A leadership appointment stated in the future tense: the new role is to lead the application of data, technology, AI and process innovation across the investment function.",
+        "The A$25 billion internal systematic equity platform Keir previously led is described as using data-driven, rules-based models."
+      ]
+    },
+    {
+      "institution": "Aware Super",
+      "date": "2026-11-12",
+      "source_url": "https://aware.com.au/content/dam/aware/au/en/documents/member/annual-members-meeting/2026/2026-AMM-Minutes.pdf",
+      "source_note": "Minutes of Aware Super's 12 November 2026 Annual Members' Meeting record that \"Aware Super’s use of AI was supported by policies and controls, testing of proposed use cases, staff education and appropriate human oversight\", and that, \"Looking ahead\", the fund was investing in the responsible use of AI to improve service delivery and personalise member responses. The minutes describe use-case testing under governance and name no deployed use case",
+      "title": "Aware Super's members' meeting minutes describe AI controls and testing",
+      "bullets": [
+        "The 12 November 2026 minutes record policies and controls, testing of proposed use cases, staff education and human oversight; they name no deployed use case.",
+        "Looking ahead, the fund says it is investing in responsible AI to improve service delivery and personalise member responses."
+      ]
+    },
+    {
+      "institution": "Blackstone",
+      "date": "2026-11-11",
+      "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/blackstones-ai-gets-a-voice-in-deals-but-not-a-vote/",
+      "source_note": "PYMNTS, relaying Bloomberg's October 2026 report: Blackstone “has introduced an artificial intelligence (AI) chief investment officer that reviews nearly every proposed investment alongside its human deal teams”, drawing on 14+ years of internal investment memos and committee debates; nearly every deal now carries a deal-team memo and an AI-generated one, and the AI “cannot approve or reject investments” (company account relayed by Bloomberg)",
+      "title": "Blackstone introduces an AI chief investment officer to review deals",
+      "bullets": [
+        "Company account relayed by Bloomberg and carried by PYMNTS: the AI reviews nearly every proposed investment alongside deal teams, drawing on 14+ years of internal memos and committee debates.",
+        "Nearly every deal now carries a deal-team memo and an AI-generated one; the AI “cannot approve or reject investments”."
+      ]
+    },
+    {
+      "institution": "BNP Paribas Asset Management",
+      "date": "2026-05-27",
+      "source_url": "https://select.axa-im.com/insights/all-insights/ai-solutions-build-house-or-partner-externally",
+      "source_note": "BNPP AM's Operational Due Diligence team, which analyses 400 to 500 funds a year, uses CENTRL GPT, “a virtual co-pilot for analysts and managers”, to assess the quality and relevance of partner managers' questionnaire responses “in a few minutes” against internally defined criteria (company claim; vendor tool)",
+      "title": "BNPP AM's due diligence team uses CENTRL GPT",
+      "bullets": [
+        "Company claim about a vendor tool: the Operational Due Diligence team, which analyses 400 to 500 funds a year, uses it to assess partner managers' questionnaire responses “in a few minutes” against internal criteria."
+      ]
+    },
+    {
+      "institution": "BNP Paribas Asset Management",
+      "date": "2026-11-24",
+      "source_url": "https://en.paperjam.lu/article/bnps-ceo-higher-margin-alternatives-can-offset-the-etf-fee-squeeze",
+      "source_note": "Paperjam reports chief executive Sandro Pierri saying early AI applications are saving portions of employees' time, that turning those gains into efficiencies requires redesigning entire processes, and that the merger's savings targets contain little allowance for AI benefits: “If you put AI in a messy process, you just make the mess a bit faster without generating efficiency”",
+      "title": "BNPP AM chief says AI gains require redesigning whole processes",
+      "bullets": [
+        "Reported by Paperjam: Sandro Pierri says early AI applications are saving portions of employees' time, and that turning those gains into efficiencies requires redesigning entire processes.",
+        "He says the merger's savings targets contain little allowance for AI benefits."
+      ]
+    },
+    {
+      "institution": "Capital Group",
+      "date": "2026-12-02",
+      "source_url": "https://www.prnewswire.com/news-releases/as-ai-becomes-the-new-front-door-for-advisors-capital-group-brings-its-leading-insights-into-claude-302955022.html",
+      "source_note": "Capital Group says its engineering organization uses Claude Code and that it has rolled out Claude Cowork to support investment professionals with research, analysis and day-to-day workflows, in its release announcing a connector to Claude for Financial Advisors; the release also discloses that Capital Group is an investor in Anthropic (company claim; no user count)",
+      "title": "Capital Group says engineers use Claude Code, investors Claude Cowork",
+      "bullets": [
+        "Company claim with no user count: engineering uses Claude Code, and Claude Cowork has been rolled out to support investment professionals with research, analysis and day-to-day workflows.",
+        "The release, announcing a connector to Claude for Financial Advisors, also discloses that Capital Group is an investor in Anthropic."
+      ]
+    },
+    {
+      "institution": "Northern Trust Asset Management",
+      "date": "2026-10-21",
+      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/10/21/northern-trust-ntrs-q3-2026-earnings-call-transcript/",
+      "source_note": "On the Q3 2026 earnings call, O'Grady says “our employees have access to some of the most advanced models available”, that Northern Trust is “utilizing AI in just about everything that we're doing”, and that “Our client action plan agents now save relationship managers 2 to 3 hours on every client memo” — the first usage figure for the Client Action Plan, stated at Corporation level without naming the asset-management unit (company claims)",
+      "title": "Northern Trust says client action plan agents save hours per memo",
+      "bullets": [
+        "Company claims on the Q3 2026 earnings call: agents save relationship managers 2 to 3 hours on every client memo, the first usage figure for the Client Action Plan.",
+        "The figure is stated at Corporation level without naming the asset-management unit."
+      ]
+    },
+    {
+      "institution": "UTIMCO",
+      "date": "2025-09-25",
+      "source_url": "https://www.utimco.org/media/52rhydfd/book-board-of-directors-september-25-2025.pdf",
+      "source_note": "Strategic-plan progress slide in UTIMCO's board book reports, under Technology, “Launched enterprise licenses for Copilot and ChatGPT” and “Support AI use cases across business and technology” (company claim).",
+      "title": "UTIMCO launches enterprise licenses for Copilot and ChatGPT",
+      "bullets": [
+        "Company claim on a strategic-plan progress slide in the board book, under Technology; the slide also lists “Support AI use cases across business and technology”."
+      ]
+    },
+    {
+      "institution": "UTIMCO",
+      "date": "2026-06-18",
+      "source_url": "https://www.utimco.org/media/53kfyh0x/book-board-of-directors-june-18-2026_for-web.pdf",
+      "source_note": "FY2027 budget presented to the board carries a $681K line for “New AI tools” within data and subscriptions.",
+      "title": "UTIMCO budgets $681K for new AI tools",
+      "bullets": [
+        "The FY2027 budget presented to the board carries a $681K line for “New AI tools” within data and subscriptions."
+      ]
+    },
+    {
+      "institution": "UTIMCO",
+      "date": "2026-09-24",
+      "source_url": "https://www.utimco.org/media/5uklftv0/book-board-of-directors-december-10-2026.pdf",
+      "source_note": "Board minutes: the CEO describes “UTIMCO's efforts to accelerate adoption of artificial intelligence tools, including the establishment of an AI community of practice and a quarterly innovation competition”, and recognises six staff winners of the competition (company claim).",
+      "title": "UTIMCO chief describes efforts to accelerate AI tool adoption",
+      "bullets": [
+        "Company claim in board minutes: the efforts include an AI community of practice and a quarterly innovation competition, whose six staff winners the CEO recognises."
+      ]
+    },
+    {
+      "institution": "Texas Teacher Retirement System",
+      "date": "2026-02",
+      "source_url": "https://www.trs.texas.gov/files/2026-03/Board%20Meeting%20Summary%20February%202026%201.pdf",
+      "source_note": "TRS's February 2026 board summary says “The use of Artificial Intelligence technology is one of TRS’ top priorities” and that Pension Services plans an AI tool that “can produce summary notes for completed phone calls” (plan; company claim)",
+      "title": "Texas TRS calls AI a top priority and plans call-summary tool",
+      "bullets": [
+        "Plan and company claim: the February 2026 board summary says Pension Services plans an AI tool that can produce summary notes for completed phone calls."
+      ]
+    },
+    {
+      "institution": "Wellcome Trust",
+      "date": "2024-06-03",
+      "source_url": "https://web.archive.org/web/20240603095719/https://chatgpt.wellcome.org/",
+      "source_note": "Wellcome runs “Wellcome ChatGPT”, its own staff instance of a generative-AI assistant at chatgpt.wellcome.org, behind “Login with your Wellcome account” (Internet Archive capture; status-200 captures continue to March 2025).",
+      "title": "Wellcome runs its own staff ChatGPT instance",
+      "bullets": [
+        "“Wellcome ChatGPT” sits at chatgpt.wellcome.org behind a Wellcome account login, per an Internet Archive capture; status-200 captures continue to March 2025."
+      ]
+    },
+    {
+      "institution": "Wellcome Trust",
+      "date": "2025-04",
+      "source_url": "https://web.archive.org/web/20250419232652/https://wellcome.org/research-funding/guidance/policies-grant-conditions/use-of-generative-ai",
+      "source_note": "Wellcome's generative-AI funding policy states that “Wellcome staff have access to our own instance of a generative AI tool”, used only for purposes unrelated to the application process (archived 19 April 2025).",
+      "title": "Wellcome funding policy says staff have a generative AI tool",
+      "bullets": [
+        "The generative-AI funding policy, archived 19 April 2025, says staff have access to Wellcome's own instance, used only for purposes unrelated to the application process."
+      ]
+    },
+    {
+      "institution": "Wellcome Trust",
+      "date": "2026-04-02",
+      "source_url": "https://chatgpt.wellcome.org/",
+      "source_note": "Wellcome retires its staff ChatGPT instance: chatgpt.wellcome.org now reads “Wellcome ChatGPT has been shut down” and “has been replaced by Copilot Web — a more secure, capable, and up-to-date AI assistant for Wellcome staff” (date from the page's Last-Modified header).",
+      "title": "Wellcome retires its staff ChatGPT instance for Copilot Web",
+      "bullets": [
+        "The page now reads “Wellcome ChatGPT has been shut down” and says it has been replaced by Copilot Web for Wellcome staff; the date comes from the page's Last-Modified header."
+      ]
+    },
+    {
+      "institution": "The Carlyle Group",
+      "date": "2024-05-14",
+      "source_url": "https://openai.com/index/collaborating-with-carlyle-to-chart-the-future-of-private-equity/",
+      "source_note": "OpenAI writes that “Carlyle was one of the first adopters of ChatGPT Enterprise” and that their partnership will focus on “testing and deploying advanced AI solutions both within Carlyle and across Carlyle’s investment portfolio” (vendor-published)",
+      "title": "OpenAI says Carlyle was an early ChatGPT Enterprise adopter",
+      "bullets": [
+        "Vendor-published: OpenAI says the partnership will focus on testing and deploying advanced AI solutions within Carlyle and across its investment portfolio."
+      ]
+    },
+    {
+      "institution": "The Carlyle Group",
+      "date": "2026-02-06",
+      "source_url": "https://ionanalytics.com/insights/debtwire/creditflux/ais-impact-on-workflow-will-be-felt-in-months-not-years-carlyle-co-president-mark-jenkins/",
+      "source_note": "Creditflux, summarising a podcast with co-president Mark Jenkins: Carlyle “is already using AI to help its investment group be more efficient, and to consume massive amounts of data”, and AI is “not going to make the decision for you” (company account)",
+      "title": "Carlyle co-president says AI helps its investment group",
+      "bullets": [
+        "Company account, summarised by Creditflux from a podcast: Carlyle is already using AI to make its investment group more efficient and to consume massive amounts of data.",
+        "Mark Jenkins says AI is “not going to make the decision for you”."
+      ]
+    },
+    {
+      "institution": "APG",
+      "date": "2024",
+      "source_url": "https://apg.nl/publicatie/je-moet-weten-wat-je-wel-en-niet-aan-ai-kunt-vragen/",
+      "source_note": "An APG interview for its 2024 annual report says several AI pilots are running, including an AI assistant within the APG environment for a group of legal staff, started in 2024",
+      "title": "APG says several AI pilots are running",
+      "bullets": [
+        "An interview for the 2024 annual report says the pilots include an AI assistant within the APG environment for a group of legal staff, started in 2024."
+      ]
+    },
+    {
+      "institution": "APG",
+      "date": "2025",
+      "source_url": "https://apg.nl/media/jmvblyk1/apg-jaarverslag-25.pdf",
+      "source_note": "Jaarverslag 2025: after a successful Copilot M365 pilot in ten departments, a phased firm-wide rollout is expected in Q1 2026; every employee follows a mandatory AI learning track under an AI policy",
+      "title": "APG expects firm-wide Copilot rollout after ten-department pilot",
+      "bullets": [
+        "Jaarverslag 2025: after a successful Copilot M365 pilot in ten departments, a phased firm-wide rollout is expected in Q1 2026.",
+        "Every employee follows a mandatory AI learning track under an AI policy."
+      ]
+    },
+    {
+      "institution": "APG",
+      "date": "2026",
+      "source_url": "https://apg.nl/media/jmvblyk1/apg-jaarverslag-25.pdf",
+      "source_note": "Jaarverslag 2025: ChatAPG, combining APG's knowledge base with Azure OpenAI, supports specialists in finding answers to complex questions",
+      "title": "APG's ChatAPG supports specialists with complex questions",
+      "bullets": [
+        "Jaarverslag 2025: ChatAPG combines APG's knowledge base with Azure OpenAI to help specialists find answers to complex questions."
+      ]
+    },
+    {
+      "institution": "Robeco",
+      "date": "2024",
+      "source_url": "https://www.robeco.com/files/docm/docu-robeco-integrated-annual-report-2024.pdf",
+      "source_note": "Integrated Annual Report 2024: Robeco rolled out AI tools, including Microsoft Copilot, across the company to automate everyday tasks",
+      "title": "Robeco rolls out AI tools including Microsoft Copilot company-wide",
+      "bullets": [
+        "Integrated Annual Report 2024: the tools were rolled out across the company to automate everyday tasks."
+      ]
+    },
+    {
+      "institution": "Robeco",
+      "date": "2025",
+      "source_url": "https://www.robeco.com/files/docm/docu-robeco-integrated-annual-report-2025.pdf",
+      "source_note": "Integrated Annual Report 2025 (28 April 2026): AI is used in research, risk and operations, from earnings-call insights that feed investment decisions to liquidity-risk detection and automated reporting; an AI Hub is to govern it",
+      "title": "Robeco reports AI use in research, risk and operations",
+      "bullets": [
+        "Integrated Annual Report 2025 (28 April 2026): uses run from earnings-call insights that feed investment decisions to liquidity-risk detection and automated reporting.",
+        "An AI Hub is to govern it."
+      ]
+    },
+    {
+      "institution": "Robeco",
+      "date": "2026-06",
+      "source_url": "https://www.robeco.com/files/docm/docu-202606-robeco-ace-in-credit-research.pdf",
+      "source_note": "Robeco describes ACE, its in-house AI platform for investments, generating structured preliminary F-score reports for credit analysts",
+      "title": "Robeco describes ACE, its in-house AI platform for investments",
+      "bullets": [
+        "Robeco says ACE generates structured preliminary F-score reports for credit analysts."
+      ]
+    },
+    {
+      "institution": "Baillie Gifford",
+      "date": "2025-01-27",
+      "source_url": "https://www.bailliegifford.com/insights/ic-video/2025-q1-ai-revolution-behind-the-overnight-success-10052861/",
+      "source_note": "A Baillie Gifford client-service director describes Sidekick, an internal tool for interrogating the firm's data stores and its 30-to-40-year research library",
+      "title": "Baillie Gifford director describes Sidekick, an internal research tool",
+      "bullets": [
+        "A client-service director describes Sidekick as an internal tool for interrogating the firm's data stores and its 30-to-40-year research library."
+      ]
+    },
+    {
+      "institution": "Baillie Gifford",
+      "date": "2025-12-30",
+      "source_url": "https://www.boersen-zeitung.de/banken-finanzen/ki-koennte-die-managementgebuehren-dramatisch-druecken",
+      "source_note": "Börsen-Zeitung interview: partner Stuart Dunbar describes an internal AI tool that searches the firm's own databases and summarises how an investment case has developed over 10 to 20 years",
+      "title": "Baillie Gifford partner describes internal AI tool for investment cases",
+      "bullets": [
+        "In a Börsen-Zeitung interview, Stuart Dunbar describes a tool that searches the firm's own databases and summarises how an investment case has developed over 10 to 20 years."
+      ]
+    },
+    {
+      "institution": "Baillie Gifford",
+      "date": "2026-03",
+      "source_url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-article/2026-q2-keeping-pace-with-ai-10063831/",
+      "source_note": "Baillie Gifford says all staff have LLM access and that by the end of March 2026 more than 90% had used an AI tool in the quarter and 70% were regular users; it built an internal platform, Sidekick+",
+      "title": "Baillie Gifford says over 90% of staff used an AI tool",
+      "bullets": [
+        "Baillie Gifford says all staff have LLM access; by the end of March 2026 more than 90% had used an AI tool in the quarter and 70% were regular users.",
+        "It says it built an internal platform, Sidekick+."
+      ]
+    },
+    {
+      "institution": "D. E. Shaw & Co.",
+      "date": "2025-07",
+      "source_url": "https://www.americanbanker.com/news/5-ways-financial-firms-nudge-staff-to-use-ai-more",
+      "source_note": "American Banker reports that a D. E. Shaw leader runs a weekly team round on AI tools staff have tried, as part of encouraging internal AI use",
+      "title": "D. E. Shaw leader runs a weekly round on AI tools",
+      "bullets": [
+        "Reported by American Banker: staff share AI tools they have tried in a weekly team round, as part of encouraging internal AI use."
+      ]
+    },
+    {
+      "institution": "D. E. Shaw & Co.",
+      "date": "2026-10-07",
+      "source_url": "https://www.deshaw.com/assets/articles/D_E_Shaw_India_Celebrates_30_Years_Announces_New_Hyderabad_Office.pdf",
+      "source_note": "D. E. Shaw's own release on D. E. Shaw India's 30 years says the firm has built high-performance data and compute infrastructure and innovative AI tools",
+      "title": "D. E. Shaw says it has built innovative AI tools",
+      "bullets": [
+        "The firm's own release on D. E. Shaw India's 30 years says it has built high-performance data and compute infrastructure and innovative AI tools."
+      ]
+    },
+    {
+      "institution": "D. E. Shaw & Co.",
+      "date": "2026-11-14",
+      "source_url": "https://www.thestar.com.my/business/business-news/2026/11/14/hedge-fund-pioneer-tweaks-playbook",
+      "source_note": "Bloomberg profile: D. E. Shaw has built technology to replicate the pod-shop research workflow, with bots ingesting calls",
+      "title": "Bloomberg profile says D. E. Shaw automates pod-shop research workflow",
+      "bullets": [
+        "Bloomberg reports the firm has built technology to replicate the pod-shop research workflow, with bots ingesting calls."
+      ]
+    },
+    {
+      "institution": "IMC Trading",
+      "date": "2025-10",
+      "source_url": "https://www.imc.com/in/articles/how-imc-is-adopting-ai-at-scale",
+      "source_note": "IMC builds its own AI harness for traders and researchers; within weeks every researcher at the firm, in every office, has adopted it (IMC's own account)",
+      "title": "IMC builds its own AI harness for traders and researchers",
+      "bullets": [
+        "IMC's own account: within weeks every researcher at the firm, in every office, had adopted it."
+      ]
+    },
+    {
+      "institution": "IMC Trading",
+      "date": "2026",
+      "source_url": "https://www.imc.com/in/articles/how-imc-is-adopting-ai-at-scale",
+      "source_note": "IMC says a dedicated team evaluates new AI models and sets default configurations with model routing and context handling to manage cost",
+      "title": "IMC says a dedicated team evaluates new AI models",
+      "bullets": [
+        "IMC says the team sets default configurations with model routing and context handling to manage cost."
+      ]
+    },
+    {
+      "institution": "IMC Trading",
+      "date": "2026-08-06",
+      "source_url": "https://www.coreweave.com/news/imc-selects-coreweave-as-firm-deepens-research-investment",
+      "source_note": "CoreWeave, IMC's compute vendor, says IMC has run several CoreWeave clusters in production since 2025 and is expanding the commitment (vendor-published)",
+      "title": "CoreWeave says IMC runs its clusters in production",
+      "bullets": [
+        "Vendor-published: CoreWeave, IMC's compute vendor, says IMC has run several CoreWeave clusters in production since 2025 and is expanding the commitment."
+      ]
+    },
+    {
+      "institution": "Apollo Global Management",
+      "date": "2026-02-10",
+      "source_url": "https://ir.apollo.com/_assets/_7141c2881c441dbe66a897ef3e9a29d2/apollo/db/2220/22860/file/CORRECTED+TRANSCRIPT++Apollo+Global+Management%2C+Inc.%28APO-US%29%2C+UBS+Financial+Services+Conference%2C+10-February-2026+8+50+AM+ET.pdf",
+      "source_note": "At the UBS Financial Services Conference, Apollo's CFO, asked how the firm uses AI, says \"all forms of apps\" are in use around the company and \"95% of our company\" use apps every day (the sentence does not say AI apps), and that a senior group is working on how AI can support investment decision-making and information gathering (company claim).",
+      "title": "Apollo's finance chief says apps are in use across the company",
+      "bullets": [
+        "Company claim at the UBS Financial Services Conference: “95% of our company” use apps every day; the sentence does not say AI apps.",
+        "A senior group is working on how AI can support investment decision-making and information gathering."
+      ]
+    },
+    {
+      "institution": "Apollo Global Management",
+      "date": "2026-02-25",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000013/apo-20251231.htm",
+      "source_note": "Apollo's FY2025 10-K states that employees can use internal generative-AI applications to summarize, search or translate documents and gather information, and that it expects to adopt usage policies for staff use of AI.",
+      "title": "Apollo's 10-K says employees can use internal generative-AI applications",
+      "bullets": [
+        "The FY2025 10-K says employees can use the applications to summarize, search or translate documents and gather information.",
+        "Apollo says it expects to adopt usage policies for staff use of AI."
+      ]
+    },
+    {
+      "institution": "Australian Retirement Trust",
+      "date": "2024-10-31",
+      "source_url": "https://cdne.australianretirementtrust.com.au/media/project/art/publicweb/pdfs/annual-reports/annual-report-2023-24.pdf",
+      "source_note": "ART's Annual Report 2023-24 (prepared 31 October 2024) states that many areas across ART are “keen to start using AI tools to improve productivity and leverage value” and that the fund has “formed a governance group to allow us to pilot AI enabled initiatives within appropriately managed guardrails” (company claim; no pilot, tool or team named)",
+      "title": "ART forms a governance group to pilot AI initiatives",
+      "bullets": [
+        "Company claim in the Annual Report 2023-24, with no pilot, tool or team named: many areas are keen to start using AI tools, and the group is to allow pilots within managed guardrails."
+      ]
+    },
+    {
+      "institution": "Australian Retirement Trust",
+      "date": "2025-09-24",
+      "source_url": "https://cdne.australianretirementtrust.com.au/media/project/art/publicweb/pdfs/annual-reports/annual-report-2024-25.pdf",
+      "source_note": "ART's Annual Report 2024-25 (prepared 24 September 2025) records that the Chief Operating Officer is accountable for ART's enabling capabilities, including “transformation, data and AI, and technology” — executive ownership of AI, with no AI use described",
+      "title": "ART places data and AI under its Chief Operating Officer",
+      "bullets": [
+        "The Annual Report 2024-25 records the COO as accountable for enabling capabilities including “transformation, data and AI, and technology”: executive ownership of AI, with no AI use described."
+      ]
+    },
+    {
+      "institution": "Australian Retirement Trust",
+      "date": "2026-11-30",
+      "source_url": "https://www.itnews.com.au/news/australian-retirement-trust-pilots-ai-for-call-quality-assurance-checks-630524",
+      "source_note": "iTnews reports ART's general manager of member services, Helen Crossan, telling a Genesys summit that the fund ran an AI quality-assurance (AIQA) proof-of-concept and then pilot in its contact centre, recently re-platformed to Genesys Cloud, intended to analyse all member calls rather than a sample, and has paused it to work through its findings: “We started an AIQA proof-of-concept and then pilot and it's gone really well, but we've just paused it for a little bit” (company claim, given at a vendor event)",
+      "title": "ART pauses its contact-centre AI quality-assurance pilot",
+      "bullets": [
+        "Company claim at a vendor event, reported by iTnews: ART ran an AI quality-assurance proof-of-concept and then pilot in its contact centre, intended to analyse all member calls rather than a sample.",
+        "Helen Crossan says it has “gone really well” but is paused while the fund works through its findings."
+      ]
+    },
+    {
+      "institution": "Australian Retirement Trust",
+      "date": "2026-12-04",
+      "source_url": "https://www.australianretirementtrust.com.au/privacy",
+      "source_note": "ART's privacy policy (published 4 December 2026) carries a section on AI and automated decision-making stating that personal information “may be used in a range of computer programs, including automated rules and artificial intelligence tools, to make, and support the making of, certain decisions” on membership, administration and tax, investment-strategy allocation, advice tools and insurance cover and claims (company claim; which decisions use AI rather than rules is not disclosed)",
+      "title": "ART's privacy policy says AI tools may support certain decisions",
+      "bullets": [
+        "Company claim: personal information may be used in automated rules and AI tools to make or support decisions on membership, administration, investment-strategy allocation, advice tools and insurance.",
+        "Which decisions use AI rather than rules is not disclosed."
+      ]
+    },
+    {
+      "institution": "Insight Partners",
+      "date": "2025-04-03",
+      "source_url": "https://www.insightpartners.com/ideas/deven-parekh-on-venture-capitals-evolution-over-the-past-30-years/",
+      "source_note": "Insight publishes Managing Director Deven Parekh's 2025 Upfront Summit talk, embedding the video, in which he says the firm thinks about “how can we use AI at Insight”, with sourcing and research as examples, and that AI and other tools “we're giving them allow them to do is spend less time figuring out who to call and spend more time figuring out what they're going to say” (company claim; no tool named)",
+      "title": "Insight publishes Parekh's talk on using AI at the firm",
+      "bullets": [
+        "Company claim with no tool named: in the embedded 2025 Upfront Summit video Deven Parekh cites sourcing and research as examples of using AI at Insight.",
+        "He says the tools let staff spend less time figuring out who to call and more on what to say."
+      ]
+    },
+    {
+      "institution": "Insight Partners",
+      "date": "2026-02-07",
+      "source_url": "https://www.businessinsider.com/how-venture-capital-investors-use-ai-chatgpt-notebooklm-2026-2",
+      "source_note": "Business Insider's survey of its 2026 Rising Stars of Venture Capital quotes Insight vice president Sophie Beshar that when preparing for first-time founder meetings in less familiar categories “AI allows me to quickly get up to speed on a new space” (an individual investor's practice, in her own words; no tool named).",
+      "title": "Insight vice president describes using AI to prepare for meetings",
+      "bullets": [
+        "An individual investor's practice in her own words, with no tool named: Sophie Beshar tells Business Insider AI lets her get up to speed quickly on a new space."
+      ]
+    },
+    {
+      "institution": "Insight Partners",
+      "date": "2026-03-31",
+      "source_url": "https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1037700",
+      "source_note": "Insight's Form ADV Part 2A brochure states that Insight “has started to pilot several AI-driven enhancements to its diligence process” and that the adviser “has used and expects to continue to use Artificial Intelligence in various processes, including, without limitation, to assist with certain investment research” (company claim; no pilot, tool or team named).",
+      "title": "Insight's regulatory brochure says it is piloting AI diligence enhancements",
+      "bullets": [
+        "Company claim in the Form ADV Part 2A, with no pilot, tool or team named: Insight “has started to pilot several AI-driven enhancements to its diligence process”.",
+        "The adviser says it has used and expects to continue to use AI, including to assist with certain investment research."
+      ]
+    },
+    {
+      "institution": "Insight Partners",
+      "date": "2026-10-06",
+      "source_url": "https://www.youtube.com/watch?v=iz8E4LRy85I",
+      "source_note": "Altaroc publishes on YouTube its interview with Managing Director Deven Parekh, recorded in October 2025, in which he says Insight has “10ish full-time engineers to just build kind of AI products for us”, that its most recent analyst class was the first to get an “AI powered tool” that gives them on day one a list of companies to call “through an AI algorithm”, and that Insight uses AI to review board decks and prepare for diligence meetings while still doing detailed cohort analysis itself (company claims, made on camera to an interested party; no usage figure)",
+      "title": "Parekh says Insight has about ten engineers building AI products",
+      "bullets": [
+        "Company claims made on camera to an interested party, with no usage figure: “10ish full-time engineers”, and an AI-powered tool giving the latest analyst class a list of companies to call.",
+        "He says Insight uses AI to review board decks and prepare for diligence meetings while still doing detailed cohort analysis itself."
+      ]
+    },
+    {
+      "institution": "Colonial First State",
+      "date": "2026-07-17",
+      "source_url": "https://www.itnews.com.au/news/colonial-first-state-names-data-and-ai-group-executive-627419",
+      "source_note": "iTnews reports that Colonial First State has appointed Sid Baidwan, who joined in June, as group executive of data and AI; a CFS spokesperson says he will lead the company's AI and data strategy",
+      "title": "Colonial First State appoints a group executive for data and AI",
+      "bullets": [
+        "iTnews reports that Sid Baidwan, who joined in June, now holds the role; a CFS spokesperson says he will lead the company's AI and data strategy."
+      ]
+    },
+    {
+      "institution": "AustralianSuper",
+      "date": "2025-01-06",
+      "source_url": "https://www.itnews.com.au/news/australiansuper-turns-on-security-copilot-613914",
+      "source_note": "iTnews reports chief technology officer Mike Backeberg, speaking at Microsoft's AI Tour in Sydney, saying every AustralianSuper employee is now given a Copilot licence alongside a laptop and mobile phone, and that Security Copilot has been extended to the fund's whole security team (company claim)",
+      "title": "AustralianSuper gives every employee a Copilot licence",
+      "bullets": [
+        "CTO Mike Backeberg, speaking at Microsoft's AI Tour in Sydney, says each employee gets a Copilot licence alongside a laptop and phone (company claim, reported by iTnews).",
+        "Security Copilot now covers the fund's whole security team."
+      ]
+    },
+    {
+      "institution": "Apollo Global Management",
+      "date": "2026-05-28",
+      "source_url": "https://www.youtube.com/watch?v=KyOljKI7kqY",
+      "source_note": "Temporal publishes on YouTube its Replay 2026 conference talk by Alban Preldakaj, Principal and Head of Core Engineering, Apollo Global Management (recording date not stated): Apollo's engineers built an internal Temporal 'skill' and used \"a mixture of Claude and OpenAI\" to translate a legacy ETL platform (100+ jobs) onto Temporal, \"95% of the code\" generated, live in production after three weeks, with a human fixing the remaining 5–10% (company claim, vendor-hosted; a software-engineering use, not an investment-process use)",
+      "title": "Apollo engineers migrate a legacy ETL platform using Claude and OpenAI",
+      "bullets": [
+        "Head of Core Engineering Alban Preldakaj, in a vendor-hosted Temporal talk, says 95% of the code was generated and the system went live in production after three weeks (company claim).",
+        "A software-engineering use, not an investment-process one; a human fixed the remaining 5–10%."
+      ]
+    },
+    {
+      "institution": "Insight Partners",
+      "date": "2026-11-24",
+      "source_url": "https://www.youtube.com/watch?v=Di9J5V-KJhs",
+      "source_note": "CapLink Group publishes on YouTube its interview of Managing Director Deven Parekh by a Latham & Watkins partner (recording date not stated): he says Insight is looking at \"every workflow\" in the organization for AI, that he gathers prospect-meeting information through Claude integrations into the firm's backend systems, and that he uses a Claude integration with Outlook; putting AI cohort analysis into \"next Monday's memo\" is framed as a possibility (company claims, made on camera; no policy or governance body mentioned)",
+      "title": "Insight Partners MD describes Claude integrations in his own work",
+      "bullets": [
+        "In a CapLink Group interview, Deven Parekh says Insight is looking at every workflow for AI and he uses Claude integrations for prospect-meeting prep and Outlook (company claims).",
+        "AI cohort analysis in investment memos is framed as a possibility; no policy or governance body is mentioned."
+      ]
+    },
+    {
+      "institution": "DWS Group",
+      "date": "2026-04-29",
+      "source_url": "https://www.investing.com/news/transcripts/earnings-call-transcript-dws-group-q1-2026-earnings-beat-expectations-stock-surges-93CH-4650649",
+      "source_note": "On the Q1 2026 call CEO Stefan Hoops says DWS is only now ready to apply AI to investment management — \"challenging PMs, not just summarizing what the Fed said yesterday\" — after years spent getting data and processes in order; CFO Kobler cites \"a range of initiatives focused on automation, artificial intelligence, and process simplification\"",
+      "title": "Investment AI readiness follows data preparation",
+      "bullets": [
+        "Management describes readiness and initiatives after years of process work; no named production tool is disclosed."
+      ]
+    },
+    {
+      "institution": "Investcorp",
+      "date": "2026-07-19",
+      "source_url": "https://www.youtube.com/watch?v=Nd4aNU2fYVs",
+      "source_note": "The National publishes on YouTube its Inside Brief interview with Executive Chairman Mohammed Alardhi, recorded at Investcorp's London office (date not stated): he says the firm \"democratized\" AI so that staff who need it have tools such as ChatGPT or Anthropic's (auto-caption: \"chpt or anthropic\"), and that it now plans to go \"process by process\" to redo workflows with AI (company claim; no usage figure, no governance body; process-by-process is intent)",
+      "title": "Investcorp's chairman says staff have AI tools, plans process redesign",
+      "bullets": [
+        "In The National's video interview, Executive Chairman Mohammed Alardhi says staff who need AI have tools such as ChatGPT or Anthropic's (company claim; no usage figure, no governance body).",
+        "He says Investcorp now plans to redo workflows with AI process by process; that step is intent, not deployment."
       ]
     }
   ]

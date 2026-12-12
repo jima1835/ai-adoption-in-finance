@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import {
   TYPE_LABELS,
   HIGHLIGHT_LABELS,
+  evidenceStripNote,
   aumUsdApprox,
   dateSortKey,
   descriptionFor,
@@ -9,6 +10,7 @@ import {
   jobPostingFor,
   mediumLabel,
   publisherFor,
+  safeHref,
   summaryFor,
   summaryParts,
   timelineSummaryFor,
@@ -17,9 +19,16 @@ import StageBadge from './StageBadge.jsx'
 import Lang from './Lang.jsx'
 import FirmLink from './FirmLink.jsx'
 import { institutionPath } from '../slug.js'
+import './key-evidence.css'
 
+// The timeline opens on the newest three events; the rest sit one disclosure
+// away, in the same HTML (the static page renders the same list).
+const TIMELINE_PREVIEW = 3
+
+// `details > summary` is focusable natively. The dialog's last control is often
+// a disclosure ("Scope note"), so without it Tab from there left the dialog.
 const FOCUSABLE =
-  'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+  'a[href], button:not([disabled]), input, select, textarea, details > summary, [tabindex]:not([tabindex="-1"])'
 
 // A source link, labelled by who published it. "source ↗" said nothing about
 // provenance; the publisher's name — and, off the press, the medium — lets a
@@ -28,7 +37,10 @@ const FOCUSABLE =
 // "CalSTRS, firm site, for 2024-07 — opens in a new tab" with a pause where the
 // eye sees a dot, rather than the name and the tag run together. `context` names
 // what the link is for ("2024-07", "the 2025-03 role event").
-function SourceLink({ href, context }) {
+function SourceLink({ href: raw, context }) {
+  // No link for a URL that is not plain https (as on the static pages).
+  const href = safeHref(raw)
+  if (!href) return null
   const pub = publisherFor(href)
   const name = pub?.name || 'source'
   const tag = mediumLabel(pub?.medium)
@@ -121,7 +133,6 @@ export default function DrillDown({ inst, onClose }) {
 
   // Looked up once per event so the legend and the rows cannot disagree.
   const highlights = events.map((ev) => highlightFor(inst.name, ev))
-  const hasHighlight = highlights.some(Boolean)
 
   // The latest signal is the most recent dated event, full stop — exactly one per
   // timeline, and a claim that is always true. Newest-first puts it at index 0.
@@ -136,6 +147,73 @@ export default function DrillDown({ inst, onClose }) {
     event === latestEvent ||
     (event?.date === latestEvent?.date &&
       event?.source_url === latestEvent?.source_url)
+
+  const renderEvent = (ev, i) => {
+    const hl = highlights[i]
+    const digest = timelineSummaryFor(inst.name, ev)
+    return (
+      <li
+        key={i}
+        className="tl-item"
+        data-latest={isLatest(ev) ? 'true' : undefined}
+        data-highlight={hl ? hl.kind : undefined}
+        data-summarized={digest.summarized ? 'true' : 'false'}
+      >
+        {/* The date stands in its own column, left of the rail,
+            so the eye can run straight down the record; the
+            content column stays clear for the callouts. Newest
+            first, so the ⚡ badge always hangs under the top date. */}
+        <span className="tl-when">
+          <span className="tl-date">{ev.date}</span>
+          {isLatest(ev) && (
+            <span className="tl-badge">
+              <span aria-hidden="true">⚡</span> latest
+              <span className="sr-only"> signal</span>
+            </span>
+          )}
+        </span>
+        <span className="tl-rail" aria-hidden="true">
+          <span className="tl-dot" />
+        </span>
+        <div className="tl-content">
+          {/* The kind is text, never colour alone: the box says
+              "this matters", the pill says why. */}
+          {hl && (
+            <span className="tl-tags">
+              <span className="tl-kind">
+                {HIGHLIGHT_LABELS[hl.kind] || hl.kind}
+              </span>
+            </span>
+          )}
+          <h4 className="tl-title">
+            <Lang>{digest.title}</Lang>
+          </h4>
+          {ev.source_url && (
+            <SourceLink href={ev.source_url} context={ev.date} />
+          )}
+          {/* The event opens on its title and source; the two supporting
+              bullets and the full note are one disclosure away. */}
+          <details className="tl-full">
+            <summary>
+              {digest.summarized ? 'Summary and full source note' : 'Summary'}
+            </summary>
+            <ul className="tl-points">
+              {digest.bullets.map((bullet, j) => (
+                <li key={j}>
+                  <Lang>{bullet}</Lang>
+                </li>
+              ))}
+            </ul>
+            {digest.summarized && (
+              <p>
+                <Lang>{ev.event}</Lang>
+              </p>
+            )}
+          </details>
+        </div>
+      </li>
+    )
+  }
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -231,7 +309,7 @@ export default function DrillDown({ inst, onClose }) {
         </div>
 
         {inst.use_cases?.length > 0 && (
-          <section className="modal-section">
+          <section className="modal-section use-cases-section">
             <h3 className="modal-label">Use cases</h3>
             <ul className="use-cases">
               {inst.use_cases.map((u) => (
@@ -247,78 +325,51 @@ export default function DrillDown({ inst, onClose }) {
           <h3 className="modal-label">
             Timeline <span className="modal-label-count">{events.length}</span>
           </h3>
-          {hasHighlight && (
-            <p className="modal-note">
-              Boxed entries disclose a named tool in production, hard numbers,
-              or live capital.
-            </p>
+          {events.length > 0 && (
+            <div className="tl-strip">
+              {/* One dot per event, oldest first; key evidence is larger. The
+                  sentence beside it says the same in words. */}
+              <span className="tl-strip-dots" aria-hidden="true">
+                {events.map((_, i) => (
+                  <i
+                    key={i}
+                    data-key={
+                      highlights[events.length - 1 - i] ? 'true' : undefined
+                    }
+                  />
+                ))}
+              </span>
+              <p className="modal-note">
+                {evidenceStripNote(
+                  highlights.filter(Boolean).length,
+                  events.length,
+                )}
+              </p>
+            </div>
           )}
           {events.length === 0 ? (
             <p className="td-empty">No dated public events recorded yet.</p>
           ) : (
             <ol className="timeline">
-              {events.map((ev, i) => {
-                const hl = highlights[i]
-                const digest = timelineSummaryFor(inst.name, ev)
-                return (
-                  <li
-                    key={i}
-                    className="tl-item"
-                    data-latest={isLatest(ev) ? 'true' : undefined}
-                    data-highlight={hl ? hl.kind : undefined}
-                    data-summarized={digest.summarized ? 'true' : 'false'}
-                  >
-                    {/* The date stands in its own column, left of the rail,
-                        so the eye can run straight down the record; the
-                        content column stays clear for the callouts. Newest
-                        first, so the ⚡ badge always hangs under the top date. */}
-                    <span className="tl-when">
-                      <span className="tl-date">{ev.date}</span>
-                      {isLatest(ev) && (
-                        <span className="tl-badge">
-                          <span aria-hidden="true">⚡</span> latest
-                          <span className="sr-only"> signal</span>
-                        </span>
-                      )}
-                    </span>
-                    <span className="tl-rail" aria-hidden="true">
-                      <span className="tl-dot" />
-                    </span>
-                    <div className="tl-content">
-                      {/* The kind is text, never colour alone: the box says
-                          "this matters", the pill says why. */}
-                      {hl && (
-                        <span className="tl-tags">
-                          <span className="tl-kind">
-                            {HIGHLIGHT_LABELS[hl.kind] || hl.kind}
-                          </span>
-                        </span>
-                      )}
-                      <h4 className="tl-title">
-                        <Lang>{digest.title}</Lang>
-                      </h4>
-                      <ul className="tl-points">
-                        {digest.bullets.map((bullet, j) => (
-                          <li key={j}>
-                            <Lang>{bullet}</Lang>
-                          </li>
-                        ))}
-                      </ul>
-                      {ev.source_url && (
-                        <SourceLink href={ev.source_url} context={ev.date} />
-                      )}
-                      {digest.summarized && (
-                        <details className="tl-full">
-                          <summary>Full source note</summary>
-                          <p>
-                            <Lang>{ev.event}</Lang>
-                          </p>
-                        </details>
-                      )}
-                    </div>
-                  </li>
-                )
-              })}
+              {events.slice(0, TIMELINE_PREVIEW).map(renderEvent)}
+              {events.length > TIMELINE_PREVIEW && (
+                <li className="tl-more">
+                  <details>
+                    <summary>
+                      Show all {events.length} events
+                      <span className="sr-only">
+                        {' '}
+                        ({events.length - TIMELINE_PREVIEW} older)
+                      </span>
+                    </summary>
+                    <ol className="tl-older">
+                      {events
+                        .slice(TIMELINE_PREVIEW)
+                        .map((ev, k) => renderEvent(ev, k + TIMELINE_PREVIEW))}
+                    </ol>
+                  </details>
+                </li>
+              )}
             </ol>
           )}
         </section>

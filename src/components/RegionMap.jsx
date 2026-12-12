@@ -173,6 +173,9 @@ export default function RegionMap({ institutions, selected, onToggle }) {
               >
                 <span className="mk-swatch" aria-hidden="true" />
                 <span className="mk-name">{r}</span>
+                {/* name and count sit in separate grid cells; without this the
+                    accessible name ran them together as "US40 institutions" */}
+                <span className="sr-only">, </span>
                 <span className="mk-n">{counts[r]}</span>
                 <span className="sr-only">
                   {counts[r] === 1 ? ' institution.' : ' institutions.'}

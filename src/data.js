@@ -23,21 +23,47 @@ export const STAGE_DEFS = {
   embedded: 'AI is core infrastructure across the business.',
 }
 
+// Plain-language glosses, 35 characters at most, shown under a stage name
+// wherever the full one-line definition does not fit (readout band, stage
+// strip). Each one compresses the definition above; none adds to it.
+export const STAGE_GLOSS = {
+  exploring: 'Talk and plans, nothing in use',
+  piloting: 'A pilot or two, small scale',
+  scaling: 'In use across the firm',
+  embedded: 'Core work; AI acts alone',
+}
+
+// Glosses under filter-group labels, for the criteria whose name alone
+// can be misread.
+export const FILTER_GLOSS = {
+  region: 'HQ of the managing entity',
+  confidence: 'Strength of the public evidence',
+  aum: 'Approx. USD at static FX',
+}
+
 // Fallback for the empty Embedded column. It reports a measured result — the bar
 // was applied and nothing met it — not a decision to hold the column empty.
 export const EMBEDDED_EMPTY_NOTE =
   'No institution in this corpus meets the Embedded bar on the public record. For the institutions furthest along, the record shows humans still deciding or verifying, and none shows an organisation redesigned around AI.'
 
 // Type filter groups. Allocators put capital to work via managers; managers
-// run the money. All current rows are allocators; the filter already works
-// when asset-manager / hedge-fund rows are added later.
+// run the money. Proprietary trading firms run only their own capital, as
+// principal, and manage no one else's money, so they are a group of their own
+// (ruled 2026-12-11, matching the SSRN paper's three categories).
 export const TYPE_GROUPS = {
   all: { label: 'All', types: null },
   allocators: {
     label: 'Allocators',
     types: ['pension', 'sovereign-wealth', 'endowment'],
   },
-  managers: { label: 'Managers', types: ['asset-manager', 'hedge-fund'] },
+  managers: {
+    label: 'Managers',
+    types: ['asset-manager', 'hedge-fund'],
+  },
+  trading: {
+    label: 'Proprietary Trading',
+    types: ['proprietary-trading'],
+  },
 }
 
 export const TYPE_LABELS = {
@@ -46,6 +72,7 @@ export const TYPE_LABELS = {
   endowment: 'Endowment',
   'asset-manager': 'Asset Manager',
   'hedge-fund': 'Hedge Fund',
+  'proprietary-trading': 'Proprietary Trading',
 }
 
 // Region filter — matches the hand-curated `region` field on each row.
@@ -69,7 +96,7 @@ export const CONFIDENCE_GROUPS = {
 
 // Rough FX to USD for SORTING/BANDING ONLY — the aum string is always
 // displayed verbatim. Longest symbols first: 'RMB' must win over 'RM'
-// (ringgit) and 'C$'/'A$' over '$'. In this dataset '¥' is JPY only —
+// (ringgit) and 'C$'/'A$'/'S$' over '$'. In this dataset '¥' is JPY only —
 // Chinese yuan rows use the 'RMB' prefix (see the aum convention in CLAUDE.md).
 const AUM_FX = [
   ['RMB', 0.14],
@@ -79,6 +106,7 @@ const AUM_FX = [
   ['SEK', 0.1],
   ['C$', 0.73],
   ['A$', 0.65],
+  ['S$', 0.77],
   ['RM', 0.24],
   ['₩', 0.00072],
   ['£', 1.3],
@@ -593,9 +621,20 @@ export async function loadDescriptions() {
 // the file never needs an event id that institutions.json does not have;
 // event_prefix disambiguates only when a row cites one source twice on one date.
 export const HIGHLIGHT_LABELS = {
-  tool: 'New tool',
-  metric: 'Numbers disclosed',
-  capital: 'Live capital',
+  tool: 'Key evidence · new tool',
+  metric: 'Key evidence · numbers disclosed',
+  capital: 'Key evidence · live capital',
+}
+
+// The one sentence under the timeline's evidence strip, shared by the drill-down
+// and the static page so they cannot drift. "Key evidence" is not a new
+// judgement: it is exactly the events flagged in highlights.json, a reviewed
+// file, so the count is reproducible from the public data.
+export function evidenceStripNote(nKey, nEvents) {
+  const events = `${nEvents} dated event${nEvents === 1 ? '' : 's'}`
+  if (!nKey) return `${events}, oldest on the left.`
+  const one = nKey === 1
+  return `${nKey} of ${events} ${one ? 'is' : 'are'} key evidence (the larger ${one ? 'dot' : 'dots'}, boxed in the timeline): a named tool in production, hard numbers, or live capital. Oldest on the left.`
 }
 
 let HIGHLIGHTS = []
@@ -767,3 +806,23 @@ export const REGION_COLORS = {
   'Middle East': '#a07ee0',
   Other: '#00ac94',
 }
+
+// Text on a region-coloured fill (the active region pill). Three of the six fills
+// are too dark for the page's near-black text (Canada 3.18:1, Europe 3.22:1, Asia
+// 3.10:1) and three too light for white, so each takes whichever clears 4.5:1:
+// dark ≥ 6.15:1 on US / Middle East / Other, white ≥ 6.11:1 on the rest.
+export const REGION_INK = {
+  US: '#0a0b0d',
+  Canada: '#ffffff',
+  Europe: '#ffffff',
+  Asia: '#ffffff',
+  'Middle East': '#0a0b0d',
+  Other: '#0a0b0d',
+}
+
+// A link target from the data files, only if it is a plain https URL;
+// anything else (javascript:, data:, http:) gives null and renders as no link
+// or plain text. The same rule as safeHref() in vite.institutions.js, so the
+// dashboard and the static pages link exactly the same URLs.
+export const safeHref = (u) =>
+  /^https:\/\/[^\s"'<>]+$/i.test(String(u ?? '')) ? u : null

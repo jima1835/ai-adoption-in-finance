@@ -1,10 +1,35 @@
+import { useEffect, useRef } from 'react'
+
 // Top bar: identity, the two distinct timestamps, and the page nav.
 // `refreshed` is the newest dated public item across all rows — a monitor signal
 // or a curated event, whichever is newer. Neither timestamp implies every
 // institution was checked through that date.
 export default function Header({ route, onNavigate, refreshed, reviewed }) {
+  // WCAG 2.4.11 (Focus Not Obscured): the sticky header is ~100–150px tall, and
+  // Shift+Tab up the page left focused controls hidden under it. Publish its live
+  // height as --header-h, which styles.css uses for scroll-padding-top; 0 when the
+  // header is not sticky (the mobile view), so nothing is padded there.
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    const root = document.documentElement
+    const publish = () => {
+      const sticky = getComputedStyle(el).position === 'sticky'
+      root.style.setProperty(
+        '--header-h',
+        `${sticky ? Math.ceil(el.getBoundingClientRect().height) : 0}px`,
+      )
+    }
+    publish()
+    const ro = new ResizeObserver(publish)
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--header-h')
+    }
+  }, [])
   return (
-    <header className="site-header">
+    <header className="site-header" ref={ref}>
       <div className="header-top">
         <div className="brand">
           <span className="brand-mark">◢</span>

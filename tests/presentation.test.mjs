@@ -12,7 +12,7 @@ test('all classified institutions have a title-plus-context summary', async () =
     await readFile(new URL('../data/summaries.json', import.meta.url)),
   )
 
-  assert.equal(institutions.length, 111)
+  assert.equal(institutions.length, 119)
   assert.equal(Object.keys(summaries).length, institutions.length)
 
   for (const institution of institutions) {

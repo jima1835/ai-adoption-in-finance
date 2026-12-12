@@ -53,6 +53,9 @@
   .evitem .ev-date { width:13ch; }
   .evitem .ev-desc { flex:2; min-width:120px; }
   .evitem .ev-url { flex:1; min-width:90px; }
+  .evitem textarea.ev-desc { font-size:13px; resize:none; overflow:hidden; height:2.1em; line-height:1.4; cursor:text; }
+  .evitem textarea.ev-desc:focus { overflow:auto; }
+  .cvitem, .neitem { align-items:flex-start; }
   .evitem a { font-size:15px; }
   .new-addev { display:flex; gap:6px; margin:5px 0; align-items:center; }
   .new-addev input, .new-addev select { font-size:13px; }
@@ -114,7 +117,7 @@
 'use strict';
 const STAGES = ['exploring','piloting','scaling','embedded'];
 const CONFS = ['high','med','low'];
-const TYPES = ['asset-manager','pension','sovereign-wealth','hedge-fund','endowment'];
+const TYPES = ['asset-manager','pension','sovereign-wealth','hedge-fund','proprietary-trading','endowment'];
 const REGIONS = ['US','Canada','Europe','Middle East','Asia','Other'];
 const OUTCOMES = ['no-qualifying-evidence','withdrawn-on-review'];
 const ORDER = { scaling:0, embedded:1, piloting:2, exploring:3 };
@@ -126,6 +129,19 @@ function confirmRemoveEvent(r){
   const desc = (r.querySelector('.ev-desc')?.value || '').trim();
   return confirm(`Remove this event from the card?\n\n${date} — ${desc.length > 160 ? desc.slice(0, 160) + '…' : desc}\n\n`
     + 'To leave it out of an approval without losing it, untick it instead (sweep cards).');
+}
+// Event text box: one line at rest; click to expand to the full text, collapse on blur.
+// Event text is one line in the data, so Enter and pasted newlines become spaces.
+function expandableDesc(ta, text){
+  ta.value = text || '';
+  const fit = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; };
+  ta.addEventListener('focus', fit);
+  ta.addEventListener('blur', () => { ta.style.height = ''; ta.scrollTop = 0; });
+  ta.addEventListener('keydown', ev => { if (ev.key === 'Enter') ev.preventDefault(); });
+  ta.addEventListener('input', () => {
+    if (/\n/.test(ta.value)) ta.value = ta.value.replace(/\s*\n\s*/g, ' ');
+    fit();
+  });
 }
 const approvedThisSession = [];     // {name,type} for the commit helper
 const ncFiledThisSession = [];      // names filed to the public appendix
@@ -210,16 +226,16 @@ function card(row){
   const evWrap = d.querySelector('.events');
   const addEventRow = (e) => {
     const r = document.createElement('div');
-    r.className = 'evitem';
+    r.className = 'evitem neitem';
     r.innerHTML = `<input type="text" class="ev-date" title="date — verbatim precision">
-      <input type="text" class="ev-desc" title="event">
+      <textarea class="ev-desc" rows="1" title="event — click to expand"></textarea>
       <input type="text" class="ev-url" title="source_url">
       <a class="ev-test" target="_blank" rel="noreferrer" title="open link">↗</a>
       <button class="ev-up" title="move up">↑</button>
       <button class="ev-down" title="move down">↓</button>
       <button class="ev-del" title="remove event">×</button>`;
     r.querySelector('.ev-date').value = e.date || '';
-    r.querySelector('.ev-desc').value = e.event || '';
+    expandableDesc(r.querySelector('.ev-desc'), e.event);
     const urlIn = r.querySelector('.ev-url');
     urlIn.value = e.source_url || '';
     const test = r.querySelector('.ev-test');
@@ -515,6 +531,9 @@ function changeCard(entry){
       <label>confidence <span class="note">(agent: ${esc(agentConf)} · current: ${esc(entry.current_confidence)})</span></label>
       <select class="c-conf">${CONFS.map(t =>
         `<option ${t===agentConf?'selected':''}>${t}</option>`).join('')}</select>
+      <label>type <span class="note">(current: ${esc(row.type || '?')})</span></label>
+      <select class="c-type">${TYPES.map(t =>
+        `<option ${t===(entry.proposed_type || row.type)?'selected':''}>${t}</option>`).join('')}</select>
     </div>
     <div><label>edit the rationale — ${entry.proposed_rationale
         ? "pre-filled with the agent's proposed rewrite"
@@ -565,7 +584,9 @@ function changeCard(entry){
     const isAgent = conf === agentConf && stage === agentStage && rat === agentRat && foot === agentFoot;
     d.querySelector('.c-prev-fields').innerHTML = `<div class="note"><b>Approve change writes:</b> confidence ${esc(entry.current_confidence)}${
         conf !== entry.current_confidence ? ` \u2192 <b>${esc(conf)}</b>` : ' (unchanged)'} \u00b7 stage ${esc(entry.current_stage)}${
-        stage !== entry.current_stage ? ` \u2192 <b>${esc(stage)}</b>` : ' (unchanged)'} \u00b7 ${isAgent
+        stage !== entry.current_stage ? ` \u2192 <b>${esc(stage)}</b>` : ' (unchanged)'}${
+        d.querySelector('.c-type').value !== (row.type || '') ? ` \u00b7 type ${esc(row.type || '?')} \u2192 <b>${esc(d.querySelector('.c-type').value)}</b>` : ''}${
+        d.querySelector('.c-aum').value.trim() !== (row.aum || '') ? ` \u00b7 AUM ${esc(row.aum || '(empty)')} \u2192 <b>${esc(d.querySelector('.c-aum').value.trim() || '(empty)')}</b>` : ''} \u00b7 ${isAgent
         ? "= the agent's recommendation" : "edited by you \u2014 differs from the agent's recommendation"}</div>`;
     d.querySelector('.c-prev-rat-note').textContent = rat === (row.rationale || '')
       ? '\u2014 unchanged; only the field moves' : '\u2014 green added, red struck, against the current text';
@@ -575,7 +596,8 @@ function changeCard(entry){
     else fw.hidden = true;
     d.querySelector('.c-prev-verdict').innerHTML = confidenceVerdict(rat, foot, conf);
   }
-  ['.c-conf', '.c-stage'].forEach(c => d.querySelector(c).addEventListener('change', syncPreview));
+  ['.c-conf', '.c-stage', '.c-type'].forEach(c => d.querySelector(c).addEventListener('change', syncPreview));
+  d.querySelector('.c-aum').addEventListener('input', syncPreview);
   ['.c-rationale', '.c-footnote'].forEach(c => d.querySelector(c).addEventListener('input', syncPreview));
   syncPreview();
 
@@ -617,14 +639,14 @@ function changeCard(entry){
     r.innerHTML = `<input type="checkbox" class="cv-inc" title="include this event">
       <input type="radio" name="${effName}" class="cv-eff" title="this event dates a stage move">
       <input type="text" class="ev-date" title="date — verbatim precision">
-      <input type="text" class="ev-desc" title="event" style="flex:2">
+      <textarea class="ev-desc" rows="1" title="event — click to expand" style="flex:2"></textarea>
       <input type="text" class="ev-url" title="source_url" style="flex:1">
       <a class="ev-test" target="_blank" rel="noreferrer" title="open link">↗</a>
       <button class="ev-merge" title="merge into the event above (same date): one event, the upper link stays source_url, this link is noted in the footnote">⇡ merge</button>
       <button class="ev-del" title="remove from this proposal">×</button>`;
     r.querySelector('.cv-inc').checked = checked !== false;
     r.querySelector('.ev-date').value = e.date || '';
-    r.querySelector('.ev-desc').value = e.event || '';
+    expandableDesc(r.querySelector('.ev-desc'), e.event);
     const u = r.querySelector('.ev-url');
     u.value = e.source_url || '';
     const test = r.querySelector('.ev-test');
@@ -653,7 +675,7 @@ function changeCard(entry){
     };
     r.querySelector('.cv-inc').onchange = refresh;
     r.querySelector('.cv-eff').onchange = syncEffective;
-    r.querySelectorAll('input[type=text]').forEach(el => el.addEventListener('input', syncEffective));
+    r.querySelectorAll('input[type=text], textarea').forEach(el => el.addEventListener('input', syncEffective));
     r.querySelector('.ev-date').addEventListener('input', refresh);
     wrap.appendChild(r);
     return r;
@@ -751,6 +773,7 @@ function changeCard(entry){
     apply({ action:'ch_approve', name: entry.name,
             fields: { stage, confidence: d.querySelector('.c-conf').value,
                       aum: d.querySelector('.c-aum').value.trim(),
+                      type: d.querySelector('.c-type').value,
                       rationale, footnote: d.querySelector('.c-footnote').value,
                       events: merged },
             date_effective: dateIn.value.trim(), evidence_url: urlIn.value.trim() });
@@ -866,16 +889,16 @@ function newCandidateCard(item){
   const wrap = d.querySelector('.new-events');
   const addEvRow = (e) => {
     const line = document.createElement('div');
-    line.className = 'evitem';
+    line.className = 'evitem neitem';
     line.innerHTML = `<input class="ev-date" title="date" style="width:13ch">
-      <input class="ev-desc" title="event" style="flex:2">
+      <textarea class="ev-desc" rows="1" title="event — click to expand" style="flex:2"></textarea>
       <input class="ev-url" title="source URL" style="flex:1">
       <a class="ev-test" target="_blank" rel="noreferrer">↗</a>
       <button class="ev-up" title="move up">↑</button>
       <button class="ev-down" title="move down">↓</button>
       <button class="ev-del" title="remove event">×</button>`;
     line.querySelector('.ev-date').value = e.date || '';
-    line.querySelector('.ev-desc').value = e.event || '';
+    expandableDesc(line.querySelector('.ev-desc'), e.event);
     line.querySelector('.ev-url').value = e.source_url || '';
     line.querySelector('.ev-test').href = e.source_url || '#';
     line.querySelector('.ev-url').oninput = ev =>

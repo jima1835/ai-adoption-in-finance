@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   STAGES,
   STAGE_LABELS,
@@ -22,9 +22,11 @@ function Card({ inst, onSelect }) {
       type="button"
       className="inst-card"
       data-stage={inst.stage}
-      aria-label={`${inst.name} — ${inst.stage} — open detail`}
-      onClick={() => onSelect(inst)}
+      onClick={(e) => onSelect(inst, e.currentTarget)}
     >
+      {/* No aria-label: it would replace the card's text, and with it the type,
+          AUM, confidence and date that sighted readers see. The content is the
+          name; the stage and the action are added at the end. */}
       <span className="card-mark" aria-hidden="true">
         {initials(inst.name)}
       </span>
@@ -34,7 +36,9 @@ function Card({ inst, onSelect }) {
         </span>
         <span className="card-meta">
           <span>{TYPE_LABELS[inst.type] || inst.type}</span>
-          <span className="card-dot">·</span>
+          <span className="card-dot" aria-hidden="true">
+            ·
+          </span>
           <span className="card-aum">{inst.aum}</span>
           {approx && (
             <span className="aum-approx">
@@ -60,16 +64,18 @@ function Card({ inst, onSelect }) {
           )}
         </span>
       </span>
+      {/* One date per card: the newest dated public item; a row with none
+          falls back to the review date. Both dates stay in the table and the
+          drill-down. */}
       {(activity || inst.as_of_reviewed) && (
         <span className="card-dates">
-          {activity && (
+          {activity ? (
             <span className="card-date card-news">
               <span aria-hidden="true">⚡</span>
               <span className="sr-only">Latest evidence </span>
               {activity.date}
             </span>
-          )}
-          {inst.as_of_reviewed && (
+          ) : (
             <span className="card-date card-reviewed">
               <span aria-hidden="true">✓</span>
               <span className="sr-only">Last reviewed </span>
@@ -78,6 +84,9 @@ function Card({ inst, onSelect }) {
           )}
         </span>
       )}
+      <span className="sr-only">
+        , {STAGE_LABELS[inst.stage] || inst.stage}. Open detail.
+      </span>
     </button>
   )
 }
@@ -107,6 +116,15 @@ const PREVIEW_COUNT = 5
 export default function PhaseGrid({ institutions, onSelect, defs }) {
   const [sorts, setSorts] = useState({}) // stage → {key:'aum'|'news', dir} | undefined
   const [expanded, setExpanded] = useState({})
+  // WCAG 1.4.13: the stage definition can be dismissed with Escape without
+  // moving focus or the pointer, whether it was opened by hover or by focus. It
+  // returns when a header is entered or focused again.
+  const [dismissed, setDismissed] = useState(false)
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && setDismissed(true)
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
 
   const byStage = Object.fromEntries(STAGES.map((s) => [s, []]))
   for (const inst of institutions) {
@@ -151,6 +169,9 @@ export default function PhaseGrid({ institutions, onSelect, defs }) {
               className="phase-head"
               tabIndex={0}
               aria-describedby={fullDef ? `stagedef-${stage}` : undefined}
+              data-dismissed={dismissed || undefined}
+              onMouseEnter={() => setDismissed(false)}
+              onFocus={() => setDismissed(false)}
             >
               <span className="phase-index" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}

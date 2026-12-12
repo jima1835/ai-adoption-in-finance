@@ -82,7 +82,7 @@ literal). Row schema:
   "name": "CalSTRS",                       // display name
   "aliases": ["CalSTRS", "California State Teachers' Retirement System"],
                                            // every name the engine should match on
-  "type": "pension",                       // asset-manager | pension | sovereign-wealth | hedge-fund | endowment
+  "type": "pension",                       // asset-manager | pension | sovereign-wealth | hedge-fund | proprietary-trading | endowment
   "region": "US",                          // US | Canada | Europe | Middle East | Asia | Other — HQ of the managing entity
   "aum": "~$390B",                         // string, in the DISCLOSED currency, as publicly reported
   "stage": "piloting",                     // exploring | piloting | scaling | embedded  ← HUMAN judgment

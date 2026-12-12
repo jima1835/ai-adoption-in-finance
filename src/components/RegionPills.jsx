@@ -1,4 +1,9 @@
-import { REGION_LABELS, REGION_COLORS } from '../data.js'
+import {
+  REGION_LABELS,
+  REGION_COLORS,
+  REGION_INK,
+  FILTER_GLOSS,
+} from '../data.js'
 
 // Region is the one multi-select filter: clicking Asia then Europe shows both.
 // The pills carry the same hue as the map so a colour means one region wherever
@@ -7,8 +12,18 @@ import { REGION_LABELS, REGION_COLORS } from '../data.js'
 export default function RegionPills({ value, counts, onToggle }) {
   const none = value.length === 0
   return (
-    <div className="filter-group" role="group" aria-label="Filter by Region">
-      <span className="filter-group-label">Region</span>
+    <div
+      className="filter-group"
+      role="group"
+      aria-label="Filter by Region"
+      aria-describedby="region-gloss"
+    >
+      <span className="filter-group-label">
+        Region
+        <span className="filter-group-gloss" id="region-gloss">
+          {FILTER_GLOSS.region}
+        </span>
+      </span>
       <div className="type-filter">
         <button
           type="button"
@@ -34,7 +49,10 @@ export default function RegionPills({ value, counts, onToggle }) {
               className="filter-pill region-pill"
               data-active={on}
               aria-pressed={on}
-              style={{ '--region': REGION_COLORS[r] }}
+              style={{
+                '--region': REGION_COLORS[r],
+                '--region-ink': REGION_INK[r],
+              }}
               onClick={() => onToggle(r)}
             >
               <span className="rp-swatch" aria-hidden="true" />

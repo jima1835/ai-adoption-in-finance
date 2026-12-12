@@ -20,6 +20,7 @@ const TYPES = [
   'pension',
   'sovereign-wealth',
   'hedge-fund',
+  'proprietary-trading',
   'endowment',
 ]
 const CONF = ['high', 'med', 'low']

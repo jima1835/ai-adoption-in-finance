@@ -180,10 +180,14 @@ def main():
 
     prov = Counter(r.get("label_provenance") or "not_yet_reviewed" for r in rows)
     moved = {}  # name -> latest evidence-dated transition after first review
+    promotions = []  # appendix entries taken onto the dashboard on new evidence
     if TRANS.exists():
         for line in TRANS.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 rec = json.loads(line)
+                if rec.get("from") == "not-classified":
+                    promotions.append(rec)
+                    continue
                 moved[rec["name"]] = rec
     passes = []
     if REREADS.exists():
@@ -269,6 +273,11 @@ def main():
             for r in accepted if r["stage"] != r["agent_proposed_stage"] and r["name"] not in moved
         ],
         "revised_then_corrected_back": sorted(set(undetermined) | set(restored)),
+        "promoted_from_appendix": [
+            {"institution": t["name"], "prior_outcome": t.get("prior_outcome"),
+             "to": t["to"], "date_effective": t["date_effective"]}
+            for t in promotions
+        ],
     }
 
     # Re-read passes, summarised. A pass is anchored like the first review: the
@@ -302,6 +311,13 @@ def main():
         {"institution": e["name"], "as_of": e.get("as_of"), "reason": e.get("reason")}
         for e in nc
         if e.get("outcome") == "withdrawn-on-review"
+    ] + [
+        # A withdrawal stays a withdrawal after new evidence takes the institution off
+        # the appendix: the promotion record in transitions.jsonl keeps the ruling.
+        {"institution": t["name"], "as_of": t.get("prior_as_of"),
+         "reason": t.get("prior_reason"), "later_staged": t["to"]}
+        for t in promotions
+        if t.get("prior_outcome") == "withdrawn-on-review"
     ]
 
     matrix = Counter((p, f) for p, f, _, _ in pairs)

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
   TYPE_GROUPS,
   TYPE_LABELS,
@@ -21,11 +22,12 @@ import {
   REGION_LABELS,
   scopeNote,
   STAGE_LABELS,
+  FILTER_GLOSS,
 } from './data.js'
 import { useInstitutions } from './useInstitutions.js'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
-import FilterPills from './components/FilterPills.jsx'
+import FilterPills, { FilterHelp } from './components/FilterPills.jsx'
 import RegionPills from './components/RegionPills.jsx'
 import PhaseGrid from './components/PhaseGrid.jsx'
 import StageStrip from './components/StageStrip.jsx'
@@ -34,6 +36,7 @@ import InstitutionTable from './components/InstitutionTable.jsx'
 import DrillDown from './components/DrillDown.jsx'
 import Methodology from './components/Methodology.jsx'
 import About from './components/About.jsx'
+import { cameFromIsland } from './components/AboutMap.jsx'
 import Releases from './components/Releases.jsx'
 import SearchBox from './components/SearchBox.jsx'
 import { institutionSearchText, matchesSearch, searchTerms } from './search.js'
@@ -54,6 +57,49 @@ const DEFAULT_FILTERS = {
   region: [],
   confidence: 'all',
   aum: 'all',
+}
+
+// View transitions are used only where the browser has them and the reader has
+// not asked for less motion; everywhere else the update simply runs and the CSS
+// entrances in styles.css (or nothing) apply.
+function canTransition() {
+  return (
+    typeof document !== 'undefined' &&
+    typeof document.startViewTransition === 'function' &&
+    !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  )
+}
+
+// Page-to-page changes cross-fade; the header keeps its place (styles.css).
+function withTransition(update) {
+  if (canTransition()) document.startViewTransition(() => flushSync(update))
+  else update()
+}
+
+// The detail view grows out of the card that opened it and folds back into it
+// on close. One transition name is handed from the card to the dialog (or back)
+// inside the update, so the browser animates one box between the two shapes.
+// `data-morph` on <html> stays set for as long as the dialog is open: it
+// switches off the dialog's own CSS entrance, which would otherwise play inside
+// the morph and move the box the browser has already measured.
+const MORPH = 'inst-detail'
+function morph(card, direction, update) {
+  const root = document.documentElement
+  if (!(card instanceof HTMLElement) || !card.isConnected || !canTransition()) {
+    if (direction === 'close') delete root.dataset.morph
+    update()
+    return
+  }
+  root.dataset.morph = direction
+  if (direction === 'open') card.style.viewTransitionName = MORPH
+  const t = document.startViewTransition(() => {
+    flushSync(update)
+    card.style.viewTransitionName = direction === 'open' ? '' : MORPH
+  })
+  t.finished.finally(() => {
+    card.style.viewTransitionName = ''
+    if (direction === 'close') delete root.dataset.morph
+  })
 }
 
 function routeFromHash() {
@@ -145,10 +191,37 @@ export default function App() {
     }
   }, [institutions])
 
+  // The route as last requested, so a hashchange that follows navigate() (or
+  // repeats the current page) does not start a second transition.
+  const routeRef = useRef(route)
+  // Set by the app's own ways to About (the nav, "Back to About"), so About
+  // then starts at its top; the browser's Back keeps its own restoration.
+  const toTopRef = useRef(false)
+  function changeRoute(next) {
+    const toAboutTop = next === 'about' && toTopRef.current
+    toTopRef.current = false
+    if (routeRef.current === next) return
+    // Leaving About (whose map sits low on a long page) for another page
+    // starts that page at its top, not at About's scroll position.
+    const fromAbout = routeRef.current === 'about'
+    routeRef.current = next
+    withTransition(() => {
+      setRoute(next)
+      if (fromAbout || toAboutTop) window.scrollTo(0, 0)
+    })
+  }
+
   useEffect(() => {
     const onHash = () => {
-      setRoute(routeFromHash())
-      setOpenSlug(slugFromHash(window.location.hash))
+      const next = routeFromHash()
+      const slug = slugFromHash(window.location.hash)
+      // Only a change of page cross-fades; opening a detail view has its own
+      // entrance, and a repeated hash must not replay anything.
+      changeRoute(next)
+      setOpenSlug(slug)
+      // A detail view closed by the address (Back, or a new hash) gets no
+      // morph, so the flag a morph would have cleared is cleared here.
+      if (!slug) delete document.documentElement.dataset.morph
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
@@ -157,19 +230,24 @@ export default function App() {
   // Opening or closing a detail view rewrites the address in place
   // (replaceState: no history entry, no hashchange), so the back button
   // behaves as before and an open view can be copied and shared.
-  function openInstitution(inst) {
+  const openerRef = useRef(null)
+  function openInstitution(inst, card) {
     const slug = institutionSlug(inst.name)
     window.history.replaceState(null, '', `#/institutions/${slug}/`)
-    setOpenSlug(slug)
+    openerRef.current = card ?? null
+    morph(openerRef.current, 'open', () => setOpenSlug(slug))
   }
 
-  function closeInstitution() {
+  // Stable across renders: DrillDown's focus effect depends on it, and a new
+  // function each render would move focus back to Close on any re-render.
+  const closeInstitution = useCallback(() => {
     if (slugFromHash(window.location.hash)) {
       const { pathname, search } = window.location
       window.history.replaceState(null, '', pathname + search)
     }
-    setOpenSlug(null)
-  }
+    morph(openerRef.current, 'close', () => setOpenSlug(null))
+    openerRef.current = null
+  }, [])
 
   const openInst = openSlug
     ? institutions.find((i) => institutionSlug(i.name) === openSlug)
@@ -177,7 +255,8 @@ export default function App() {
 
   function navigate(next) {
     window.location.hash = ROUTES.includes(next) ? `/${next}` : '/'
-    setRoute(next)
+    toTopRef.current = true
+    changeRoute(next)
   }
 
   const terms = useMemo(() => searchTerms(query), [query])
@@ -343,6 +422,19 @@ export default function App() {
       />
 
       <main className="main" id="main" tabIndex={-1}>
+        {cameFromIsland(route) && (
+          <p className="back-island-row">
+            <a
+              className="back-island"
+              href="#/about"
+              onClick={() => {
+                toTopRef.current = true
+              }}
+            >
+              ← Back to About
+            </a>
+          </p>
+        )}
         {route === 'methodology' ? (
           <Methodology defs={stageDefs} />
         ) : route === 'releases' ? (
@@ -420,10 +512,20 @@ export default function App() {
                   (view === 'mobile' ? (
                     <details className="scope-details">
                       <summary>What this dashboard measures</summary>
-                      <p>{scopeNote(stageDefs)}</p>
+                      <p>
+                        {scopeNote(stageDefs)}{' '}
+                        <span className="scope-not-ranking">
+                          Not a ranking. A stage classification.
+                        </span>
+                      </p>
                     </details>
                   ) : (
-                    <p>{scopeNote(stageDefs)}</p>
+                    <p>
+                      {scopeNote(stageDefs)}{' '}
+                      <span className="scope-not-ranking">
+                        Not a ranking. A stage classification.
+                      </span>
+                    </p>
                   ))}
                 <p className="scope-coverage" aria-live="polite">
                   {notClassified !== null ? (
@@ -478,6 +580,7 @@ export default function App() {
                   <div className="exec-band">
                     <StageStrip
                       institutions={stripRows}
+                      total={institutions.length}
                       active={filters.stage === 'all' ? null : filters.stage}
                       onToggle={toggleFilter('stage')}
                     />
@@ -564,7 +667,7 @@ export default function App() {
                               aria-pressed="true"
                               onClick={() => setFilter('stage')('all')}
                             >
-                              {filters.stage}
+                              {STAGE_LABELS[filters.stage] || filters.stage}
                               <span aria-hidden="true"> ✕</span>
                               <span className="sr-only">
                                 , clear the stage filter
@@ -575,6 +678,7 @@ export default function App() {
                       )}
                       <FilterPills
                         label="Evidence confidence"
+                        gloss={FILTER_GLOSS.confidence}
                         groups={CONFIDENCE_GROUPS}
                         value={filters.confidence}
                         onChange={setFilter('confidence')}
@@ -582,34 +686,41 @@ export default function App() {
                       />
                       <FilterPills
                         label="AUM"
+                        gloss={FILTER_GLOSS.aum}
                         groups={AUM_BANDS}
                         value={filters.aum}
                         onChange={setFilter('aum')}
                         counts={counts.aum}
                       />
-                      <details className="confidence-help">
-                        <summary>What does evidence confidence mean?</summary>
+                      <FilterHelp label="What does evidence confidence mean?">
                         <p>
                           Confidence in the evidence supporting the assigned
                           stage, not the firm’s AI capability. High: strong
                           support. Med: some limitations. Low: substantial
                           uncertainty.
                         </p>
-                      </details>
+                      </FilterHelp>
                       <div
                         className="filter-group date-legend"
+                        role="group"
                         aria-label="Date stamp legend"
                       >
                         <span className="filter-group-label">Dates</span>
                         <div className="legend-body">
-                          <span className="legend-item legend-news">
+                          <span
+                            className="legend-item legend-news"
+                            title="Newest dated public item for an institution"
+                          >
                             <span aria-hidden="true">⚡</span> latest evidence
                             <span className="sr-only">
                               {' '}
                               — newest dated public item for an institution
                             </span>
                           </span>
-                          <span className="legend-item legend-reviewed">
+                          <span
+                            className="legend-item legend-reviewed"
+                            title="Date a human last reviewed the classification"
+                          >
                             <span aria-hidden="true">✓</span> reviewed
                             <span className="sr-only">
                               {' '}
@@ -652,6 +763,24 @@ export default function App() {
                     institutions={filtered}
                     onSelect={openInstitution}
                   />
+                )}
+
+                {view === 'computer' && (
+                  <section className="table-section">
+                    <h2 className="section-title">Classified institutions</h2>
+                    {filtered.length === 0 ? (
+                      <p className="col-empty">
+                        No classified institutions match this search and
+                        filters. Clear the search or reset the filters to see
+                        more.
+                      </p>
+                    ) : (
+                      <InstitutionTable
+                        institutions={filtered}
+                        onSelect={openInstitution}
+                      />
+                    )}
+                  </section>
                 )}
 
                 {notClassified?.length > 0 && (
@@ -703,24 +832,6 @@ export default function App() {
                         </div>
                       ))}
                     </div>
-                  </section>
-                )}
-
-                {view === 'computer' && (
-                  <section className="table-section">
-                    <h2 className="section-title">Classified institutions</h2>
-                    {filtered.length === 0 ? (
-                      <p className="col-empty">
-                        No classified institutions match this search and
-                        filters. Clear the search or reset the filters to see
-                        more.
-                      </p>
-                    ) : (
-                      <InstitutionTable
-                        institutions={filtered}
-                        onSelect={openInstitution}
-                      />
-                    )}
                   </section>
                 )}
               </>

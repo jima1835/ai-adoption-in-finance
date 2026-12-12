@@ -16,14 +16,23 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const HOST = 'ai-adoption-in-finance.org'
-const keyFile = readdirSync(`${ROOT}public`).find((f) => /^[0-9a-f]{32}\.txt$/.test(f))
+const keyFile = readdirSync(`${ROOT}public`).find((f) =>
+  /^[0-9a-f]{32}\.txt$/.test(f),
+)
 if (!keyFile) throw new Error('[indexnow] no public/<32 hex>.txt key file')
 const key = readFileSync(`${ROOT}public/${keyFile}`, 'utf8').trim()
 const urlList = [
-  ...readFileSync(`${ROOT}docs/sitemap.xml`, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g),
+  ...readFileSync(`${ROOT}docs/sitemap.xml`, 'utf8').matchAll(
+    /<loc>([^<]+)<\/loc>/g,
+  ),
 ].map((m) => m[1])
 
-const body = { host: HOST, key, keyLocation: `https://${HOST}/${keyFile}`, urlList }
+const body = {
+  host: HOST,
+  key,
+  keyLocation: `https://${HOST}/${keyFile}`,
+  urlList,
+}
 if (process.argv.includes('--dry-run')) {
   console.log(JSON.stringify(body, null, 2))
   process.exit(0)
@@ -34,5 +43,7 @@ const res = await fetch('https://api.indexnow.org/indexnow', {
   body: JSON.stringify(body),
 })
 // 200 = accepted, 202 = accepted with the key check pending; anything else is a problem.
-console.log(`[indexnow] ${res.status} ${res.statusText} for ${urlList.length} URL(s)`)
+console.log(
+  `[indexnow] ${res.status} ${res.statusText} for ${urlList.length} URL(s)`,
+)
 if (res.status !== 200 && res.status !== 202) process.exit(1)

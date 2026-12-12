@@ -109,7 +109,7 @@
   },
   "MassPRIM (Massachusetts Pension Reserves Investment Management Board)": {
    "url": "https://mapension.com/",
-   "derived_from": "https://www.mapension.com/wp-content/uploads/2024/12/AA-Website-Package-02132025.pdf"
+   "derived_from": "https://www.mapension.com/wp-content/uploads/2025/05/Board-Meeting-Minutes-02272025.pdf"
   },
   "Franklin Templeton": {
    "url": "https://investors.franklintempleton.com/",
@@ -526,6 +526,38 @@
    "url": "https://www.carlyle.com/",
    "derived_from": null,
    "basis": "manually verified by the maintainer on 2026-09-26; this homepage was not derived from a reviewed evidence URL"
+  },
+  "APG": {
+   "url": "https://apg.nl/",
+   "derived_from": "https://apg.nl/publicatie/je-moet-weten-wat-je-wel-en-niet-aan-ai-kunt-vragen/"
+  },
+  "Robeco": {
+   "url": "https://www.robeco.com/",
+   "derived_from": "https://www.robeco.com/files/docm/docu-robeco-integrated-annual-report-2024.pdf"
+  },
+  "Baillie Gifford": {
+   "url": "https://www.bailliegifford.com/",
+   "derived_from": "https://www.bailliegifford.com/insights/ic-video/2025-q1-ai-revolution-behind-the-overnight-success-10052861/"
+  },
+  "D. E. Shaw & Co.": {
+   "url": "https://www.deshaw.com/",
+   "derived_from": "https://www.deshaw.com/assets/articles/D_E_Shaw_India_Celebrates_30_Years_Announces_New_Hyderabad_Office.pdf"
+  },
+  "IMC Trading": {
+   "url": "https://www.imc.com/",
+   "derived_from": "https://www.imc.com/in/articles/how-imc-is-adopting-ai-at-scale"
+  },
+  "Apollo Global Management": {
+   "url": "https://www.apollo.com/",
+   "derived_from": "https://ir.apollo.com/_assets/_7141c2881c441dbe66a897ef3e9a29d2/apollo/db/2220/22860/file/CORRECTED+TRANSCRIPT++Apollo+Global+Management%2C+Inc.%28APO-US%29%2C+UBS+Financial+Services+Conference%2C+10-February-2026+8+50+AM+ET.pdf"
+  },
+  "Australian Retirement Trust": {
+   "url": "https://www.australianretirementtrust.com.au/",
+   "derived_from": "https://www.australianretirementtrust.com.au/privacy"
+  },
+  "Insight Partners": {
+   "url": "https://www.insightpartners.com/",
+   "derived_from": "https://www.insightpartners.com/ideas/deven-parekh-on-venture-capitals-evolution-over-the-past-30-years/"
   }
  }
 }

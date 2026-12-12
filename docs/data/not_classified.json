@@ -24,35 +24,11 @@
     "as_of": "2026-08-26"
   },
   {
-    "name": "Apollo Global Management",
-    "type": "asset-manager",
-    "region": "US",
-    "outcome": "no-qualifying-evidence",
-    "reason": "The public AI record is AI-infrastructure financing, portfolio-company AI programs, and an AI-services venture — all excluded by scope. No public evidence of AI inside Apollo's own investment process.",
-    "as_of": "2026-08-26"
-  },
-  {
     "name": "Marshall Wace",
     "type": "hedge-fund",
     "region": "Europe",
     "outcome": "no-qualifying-evidence",
     "reason": "The 2023+ public record shows adoption of an ML-priced vendor data feed and disclosures about AI-related costs — neither is an internal AI use case. Pre-2023 quantitative heritage is outside the evidence window.",
-    "as_of": "2026-08-26"
-  },
-  {
-    "name": "D. E. Shaw & Co.",
-    "type": "hedge-fund",
-    "region": "US",
-    "outcome": "no-qualifying-evidence",
-    "reason": "One qualifying dated event (a generative-AI human-capital function, 2025). The would-be second event rests solely on an outlet outside the accepted source list — below the two-event minimum.",
-    "as_of": "2026-08-26"
-  },
-  {
-    "name": "Baillie Gifford",
-    "type": "asset-manager",
-    "region": "Europe",
-    "outcome": "no-qualifying-evidence",
-    "reason": "The only public internal-adoption account is a sponsored, firm-authored article, which the sourcing rules exclude as a sole source. Own-domain AI content is investment-thesis commentary.",
     "as_of": "2026-08-26"
   },
   {
@@ -76,16 +52,8 @@
     "type": "sovereign-wealth",
     "region": "Asia",
     "outcome": "no-qualifying-evidence",
-    "reason": "Public AI signals are AI-sector investments and national AI-policy research; the fund's own disclosures contain no internal-adoption claim.",
-    "as_of": "2026-08-31"
-  },
-  {
-    "name": "Robeco",
-    "type": "asset-manager",
-    "region": "Europe",
-    "outcome": "withdrawn-on-review",
-    "reason": "Initially listed, withdrawn on human review: the public record covers AI governance and AI in client-facing products rather than adoption inside the firm's own investment process.",
-    "as_of": "2026-08-31"
+    "reason": "Khazanah's own reports mention AI inside the fund twice: an AI awareness session for its board and senior management (2023) and a technology-risk framework that anticipates wider AI use (2024). Neither names an internal AI tool, pilot or plan, and the 2025 report does not return to the topic. Its other public AI activity is investment in the AI sector and national AI-policy research, which is out of scope.",
+    "as_of": "2026-12-10"
   },
   {
     "name": "Industriens Pension",
@@ -93,14 +61,6 @@
     "region": "Europe",
     "outcome": "no-qualifying-evidence",
     "reason": "A complete, dated public newsroom (~80 items since 2023) contains no AI items; the only AI story in its archive is a pre-2023 support chatbot.",
-    "as_of": "2026-08-31"
-  },
-  {
-    "name": "APG",
-    "type": "pension",
-    "region": "Europe",
-    "outcome": "withdrawn-on-review",
-    "reason": "Initially listed, withdrawn on human review: a single usable source, limited to one business line, could not support a firm-level stage classification.",
     "as_of": "2026-08-31"
   },
   {
@@ -116,16 +76,8 @@
     "type": "pension",
     "region": "Europe",
     "outcome": "withdrawn-on-review",
-    "reason": "Production signal does not come from investments decision. all news are out of date thus no staging.",
-    "as_of": "2026-09-01"
-  },
-  {
-    "name": "IMC Trading",
-    "type": "hedge-fund",
-    "region": "Europe",
-    "outcome": "withdrawn-on-review",
-    "reason": "Unclear about use cases from public domain. All present tense production claim is undated.",
-    "as_of": "2026-08-31"
+    "reason": "PFA's documented AI use is a model, in use since 2020, that identifies members at risk of long-term illness so staff can contact them early. That is a service to members, outside this corpus's scope of internal use. Its data-and-AI policy (December 2025) and staff AI training are one dated governance step, below the two-event minimum.",
+    "as_of": "2026-12-10"
   },
   {
     "name": "Harvard Management Company",

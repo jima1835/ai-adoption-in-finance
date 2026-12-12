@@ -51,6 +51,24 @@
       "path_prefix": "/v3/assets/blt9415ea4cc4157833/",
       "name": "Morningstar",
       "medium": "press"
+    },
+    {
+      "host": "assets.ctfassets.net",
+      "path_prefix": "/iifcbkds7nke/",
+      "name": "OMERS",
+      "medium": "firm"
+    },
+    {
+      "host": "cdn.sanity.io",
+      "path_prefix": "/files/30p7so6x/eqt-public-web-prod/",
+      "name": "EQT",
+      "medium": "firm"
+    },
+    {
+      "host": "sf16-resources.bytepluscdn.com",
+      "path_prefix": "/obj/byteplus-public-aiso/",
+      "name": "BytePlus",
+      "medium": "vendor"
     }
   ],
   "publishers": {
@@ -86,6 +104,10 @@
       "name": "Asset Management Association of China (中国证券投资基金业协会)",
       "medium": "filing"
     },
+    "americanbanker.com": {
+      "name": "American Banker",
+      "medium": "press"
+    },
     "amova-am.com": {
       "name": "Amova Asset Management",
       "medium": "firm"
@@ -102,12 +124,24 @@
       "name": "Anthropic",
       "medium": "vendor"
     },
+    "apg.nl": {
+      "name": "APG",
+      "medium": "firm"
+    },
+    "apollo.com": {
+      "name": "Apollo Global Management",
+      "medium": "firm"
+    },
     "appension.dk": {
       "name": "AP Pension",
       "medium": "firm"
     },
     "atp.dk": {
       "name": "ATP",
+      "medium": "firm"
+    },
+    "australianretirementtrust.com.au": {
+      "name": "Australian Retirement Trust",
       "medium": "firm"
     },
     "aveni.ai": {
@@ -125,6 +159,14 @@
     "awsstatic.com": {
       "name": "AWS",
       "medium": "vendor"
+    },
+    "azimut.it": {
+      "name": "Azimut",
+      "medium": "firm"
+    },
+    "bailliegifford.com": {
+      "name": "Baillie Gifford",
+      "medium": "firm"
     },
     "bamfunds.com": {
       "name": "Balyasny Asset Management",
@@ -156,6 +198,14 @@
     },
     "bnpparibas-am.com": {
       "name": "BNP Paribas Asset Management",
+      "medium": "firm"
+    },
+    "boersen-zeitung.de": {
+      "name": "Börsen-Zeitung",
+      "medium": "press"
+    },
+    "bridgewater.com": {
+      "name": "Bridgewater Associates",
       "medium": "firm"
     },
     "businessinsider.com": {
@@ -222,6 +272,18 @@
       "name": "CPP Investments",
       "medium": "firm"
     },
+    "cs.com.cn": {
+      "name": "China Securities Journal (中国证券报)",
+      "medium": "press"
+    },
+    "deshaw.com": {
+      "name": "D. E. Shaw",
+      "medium": "firm"
+    },
+    "dws.com": {
+      "name": "DWS",
+      "medium": "firm"
+    },
     "eastmoney.com": {
       "name": "Eastmoney (东方财富网)",
       "medium": "press"
@@ -240,6 +302,10 @@
     },
     "fa-mag.com": {
       "name": "Financial Advisor",
+      "medium": "press"
+    },
+    "fia.org": {
+      "name": "FIA MarketVoice",
       "medium": "press"
     },
     "finance.sina.com.cn": {
@@ -334,6 +400,10 @@
       "name": "Ilmarinen",
       "medium": "firm"
     },
+    "imc.com": {
+      "name": "IMC Trading",
+      "medium": "firm"
+    },
     "imcoinvest.com": {
       "name": "IMCO",
       "medium": "firm"
@@ -341,6 +411,10 @@
     "innovationleader.com": {
       "name": "Innovation Leader",
       "medium": "press"
+    },
+    "insightpartners.com": {
+      "name": "Insight Partners",
+      "medium": "firm"
     },
     "institutionalinvestor.com": {
       "name": "Institutional Investor",
@@ -373,6 +447,10 @@
     "investpsp.com": {
       "name": "PSP Investments",
       "medium": "firm"
+    },
+    "ionanalytics.com": {
+      "name": "Creditflux (ION Analytics)",
+      "medium": "press"
     },
     "ipe.com": {
       "name": "IPE",
@@ -430,6 +508,10 @@
       "name": "Man Group",
       "medium": "firm"
     },
+    "mandg.com": {
+      "name": "M&G",
+      "medium": "firm"
+    },
     "manulife.com": {
       "name": "Manulife",
       "medium": "firm"
@@ -444,6 +526,10 @@
     },
     "marketing-interactive.com": {
       "name": "Marketing-Interactive",
+      "medium": "press"
+    },
+    "marketsmedia.com": {
+      "name": "Markets Media",
       "medium": "press"
     },
     "microsoft.com": {
@@ -566,6 +652,10 @@
       "name": "GOV.UK",
       "medium": "filing"
     },
+    "pymnts.com": {
+      "name": "PYMNTS",
+      "medium": "press"
+    },
     "quilter.com": {
       "name": "Quilter",
       "medium": "firm"
@@ -582,6 +672,10 @@
       "name": "Reuters",
       "medium": "press"
     },
+    "robeco.com": {
+      "name": "Robeco",
+      "medium": "firm"
+    },
     "schroders.com": {
       "name": "Schroders",
       "medium": "firm"
@@ -593,6 +687,10 @@
     "sedaily.com": {
       "name": "Seoul Economic Daily (서울경제)",
       "medium": "press"
+    },
+    "select.axa-im.com": {
+      "name": "AXA IM Select (BNP Paribas Asset Management)",
+      "medium": "firm"
     },
     "sloanreview.mit.edu": {
       "name": "MIT Sloan Management Review",
@@ -614,8 +712,16 @@
       "name": "Stockstar (证券之星)",
       "medium": "press"
     },
+    "thebanner.com": {
+      "name": "The Baltimore Banner",
+      "medium": "press"
+    },
     "thelogic.co": {
       "name": "The Logic",
+      "medium": "press"
+    },
+    "thestar.com.my": {
+      "name": "The Star (Bloomberg syndication)",
       "medium": "press"
     },
     "thetradenews.com": {
@@ -648,6 +754,10 @@
     },
     "troweprice.com": {
       "name": "T. Rowe Price",
+      "medium": "firm"
+    },
+    "trs.texas.gov": {
+      "name": "Texas TRS",
       "medium": "firm"
     },
     "twosigma.com": {
@@ -694,6 +804,9 @@
       "name": "WealthManagement.com",
       "medium": "press"
     },
+    "web.archive.org": {
+      "name": "Internet Archive capture"
+    },
     "wellcome.org": {
       "name": "Wellcome",
       "medium": "firm"
@@ -705,6 +818,9 @@
     "xtxmarkets.com": {
       "name": "XTX Markets",
       "medium": "firm"
+    },
+    "youtube.com": {
+      "name": "YouTube"
     }
   }
 }

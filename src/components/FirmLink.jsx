@@ -1,4 +1,4 @@
-import { homepageFor } from '../data.js'
+import { homepageFor, safeHref } from '../data.js'
 import Lang from './Lang.jsx'
 
 // The institution's name, linked to its homepage when one could be derived from
@@ -10,7 +10,8 @@ import Lang from './Lang.jsx'
 // following the link should not also open the panel.
 export default function FirmLink({ name, className }) {
   const homepage = homepageFor(name)
-  if (!homepage) {
+  // Plain text when there is no homepage, or it is not a plain https URL.
+  if (!homepage || !safeHref(homepage.url)) {
     return (
       <span className={className}>
         <Lang>{name}</Lang>
@@ -30,12 +31,12 @@ export default function FirmLink({ name, className }) {
         ↗
       </span>
       {homepage.uncertain && (
-        <span
-          className="firm-link-uncertain"
-          title={homepage.audit_note || 'Homepage mapping needs confirmation'}
-          aria-label="Homepage mapping uncertain"
-        >
-          ?
+        <span className="firm-link-uncertain">
+          <span aria-hidden="true">?</span>
+          <span className="sr-only">
+            Homepage mapping uncertain:{' '}
+            {homepage.audit_note || 'needs confirmation'}
+          </span>
         </span>
       )}
       <span className="sr-only">
