@@ -1,4 +1,10 @@
 /* ==========================================================================
+   Card and detail view (v1.6.0) and key evidence. The second half of this
+   file (after the key-evidence rules) lays out the redesigned drill-down:
+   head, Findings, key-event links, use-case chips, the one-line timeline rows
+   and "Show all", plus the stage-grid card. Static institution pages link the
+   same built stylesheet, so they share every rule here.
+
    Key evidence — the timeline entries flagged in highlights.json (v1.5.0,
    11 Dec 2026). They read as the important ones at a glance: a title one step
    up the type scale, a roomier box, a bigger label and a bigger marker on the
@@ -37,6 +43,28 @@
   line-height: var(--lh-lead);
 }
 
+/* The marker's reviewed label (highlights.json `label`) is the box's one
+   emphasised line; the digest title under it drops to a quiet line, so the
+   box gains no extra block of weight. An event with two markers shows each
+   kind with its own label, in kind order. */
+.timeline .tl-item[data-highlight] .tl-label {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.timeline .tl-item[data-highlight] .tl-label ~ .tl-title {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: var(--lh-small);
+  color: var(--text-dim);
+}
+.timeline .tl-item[data-highlight] .tl-label + .tl-tags {
+  margin-top: 4px;
+}
+
 /* Marker: 13px against the ordinary 9px, centred on the label's line. */
 .timeline .tl-item[data-highlight] .tl-when {
   padding-top: 9px;
@@ -72,11 +100,405 @@
   }
 }
 
-/* Evidence strip above the timeline: key dots a step larger (15px → 18px). */
-.tl-strip .tl-strip-dots {
-  min-height: 18px;
+/* ==========================================================================
+   v1.6.0 — card and detail view. Every selector is scoped (.modal / .phase-col)
+   so it outranks the single-class rules in styles.css, which loads later.
+   ========================================================================== */
+
+/* The key-event mark: a small amber diamond, beside the count on the card and
+   in the tag line, and in each "Key events" link. Decorative (aria-hidden); the
+   words carry the meaning. */
+.key-mark {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  transform: rotate(45deg);
 }
-.tl-strip .tl-strip-dots i[data-key] {
-  width: 18px;
-  height: 18px;
+
+/* Card: name; type · assets · confidence; date and key-event count. */
+.phase-col .inst-card {
+  grid-template-columns: minmax(0, 1fr);
+}
+.phase-col .inst-card .card-body,
+.phase-col .inst-card .card-dates {
+  grid-column: 1;
+}
+.phase-col .inst-card .card-dates {
+  justify-content: space-between;
+}
+.card-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-caption);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* Head: the plain gloss beside the stage badge; the key count in the tags. */
+.modal .modal-gloss {
+  font-size: var(--fs-small);
+  color: var(--text);
+}
+.modal .key-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text);
+}
+.modal .modal-head {
+  margin-bottom: 6px;
+}
+
+/* Findings: open, body size, the evidence label small and quiet so the one
+   bold span (a tool or a figure) is the only weight in the line. */
+.modal .findings-section .why-bullets {
+  margin: 0;
+}
+.modal .findings-section .why-bullets li {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.modal .why-label {
+  margin-right: 6px;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.modal .why-bullets b,
+.modal .tl-points b {
+  font-weight: 700;
+  color: var(--text);
+}
+/* The limit ("Stops short of …"): the one boxed line. */
+.modal .why-limit {
+  max-width: var(--measure);
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-bright);
+  border-left: 3px solid var(--text-faint);
+  border-radius: 5px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+}
+
+/* "Key events": one row of links under Findings, each to its timeline entry. */
+.modal .key-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  margin-top: 10px;
+}
+.modal .key-jumps-label {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.modal .key-jumps ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.modal .key-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  text-align: left;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.modal .key-jump-date {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+}
+.modal .key-jump-title {
+  text-decoration: underline;
+  text-decoration-color: var(--border-bright);
+  text-underline-offset: 3px;
+}
+.modal .key-jump:hover .key-jump-title {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.modal .key-jump:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Use cases: the label and one wrapping line of chips (two rows at most on the
+   dashboard, "+N more" for the rest; the static page shows them all). */
+.modal .use-cases-section {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+.modal .use-cases-section .modal-label {
+  flex: none;
+  margin: 0;
+}
+.modal .use-cases-section .use-cases {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.modal .use-cases-section .use-cases li {
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-2);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+}
+.modal .use-cases-section .use-cases li[hidden] {
+  display: none;
+}
+.modal .use-cases-section .use-cases .uc-more {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.modal .uc-more button {
+  position: relative;
+  padding: 3px 9px;
+  border: 1px dashed var(--border-bright);
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text);
+  cursor: pointer;
+}
+/* The chip stays chip-sized; the hit area is 44px tall. */
+.modal .uc-more button::after {
+  content: '';
+  position: absolute;
+  inset: -11px -4px;
+}
+
+/* Timeline. A key event keeps the boxed treatment above; every other event is
+   one line: the title (which opens the digest and the full note) and the
+   source, with a hollow dot on the rail. */
+.modal .tl-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.modal .tl-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 18px;
+}
+.modal .tl-item[data-line] .tl-content {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 16px;
+  padding-bottom: 6px;
+}
+.modal .tl-item[data-line] .tl-full {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.modal .tl-item[data-line] .tl-full[open] {
+  flex-basis: 100%;
+}
+.modal .tl-item[data-line] .tl-full > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: auto;
+  min-height: 32px;
+  padding-block: 3px;
+  list-style: none;
+}
+.modal .tl-item[data-line] .tl-full > summary::-webkit-details-marker {
+  display: none;
+}
+.modal .tl-item[data-line] .tl-full > summary::before {
+  content: '▸';
+  flex: none;
+  color: var(--text-faint);
+  transition: transform 0.12s;
+}
+.modal .tl-item[data-line] .tl-full[open] > summary::before {
+  transform: rotate(90deg);
+}
+.modal .tl-item[data-line] .tl-title {
+  font-size: var(--fs-small);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+.modal .tl-item[data-line] .tl-points {
+  margin-top: 2px;
+  font-size: var(--fs-small);
+}
+.modal .tl-item[data-line] .tl-full > summary:hover .tl-title {
+  color: var(--text);
+}
+.modal .tl-item[data-line] .tl-source {
+  flex: none;
+  padding-block: 3px;
+  white-space: nowrap;
+}
+.modal .tl-item[data-line] .tl-dot {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--text-faint);
+  background: var(--panel);
+}
+.modal .tl-item[data-line][data-latest='true'] .tl-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.modal .tl-item[data-line][data-latest='true'] .tl-content {
+  margin-bottom: 8px;
+}
+
+/* Held back until "Show all": the dashboard sets data-all on the list; the
+   static page opens a <details> after the list (no script needed). Either way
+   the rows appear in place, so date order holds. */
+.modal .tl-item[data-more] {
+  display: none;
+}
+.modal .timeline[data-all] .tl-item[data-more],
+.modal .timeline-section:has(> .tl-more[open]) .tl-item[data-more] {
+  display: grid;
+}
+/* The rail ends at the last row in view. */
+.modal
+  .timeline-section:not(:has(> .tl-more[open]))
+  .timeline:not([data-all])
+  .tl-item:not([data-more]):not(:has(~ .tl-item:not([data-more])))
+  .tl-rail::before {
+  bottom: auto;
+  height: 12px;
+}
+.modal .tl-more {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin: 2px 0 0 calc(var(--fs-small) * 6.9 + 23px);
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.modal details.tl-more {
+  display: block;
+}
+.modal details.tl-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  list-style: none;
+  cursor: pointer;
+}
+.modal details.tl-more > summary::-webkit-details-marker {
+  display: none;
+}
+.modal button.tl-more::before,
+.modal details.tl-more > summary::before {
+  content: '▸';
+  color: var(--accent);
+  transition: transform 0.12s;
+}
+.modal button.tl-more[aria-expanded='true']::before,
+.modal details.tl-more[open] > summary::before {
+  transform: rotate(90deg);
+}
+.modal .tl-more:hover,
+.modal details.tl-more > summary:hover {
+  color: var(--accent);
+}
+
+/* The folded rationale sits in its own section; no second rule above it. */
+.modal .why-section .why-full {
+  border-top: 0;
+  padding-top: 0;
+}
+.modal .why-section .why-full > summary {
+  min-height: 32px;
+}
+/* Who the firm is, last, quiet. On the static page it stays in the head. */
+.modal > .modal-intro {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+
+@media (max-width: 720px) {
+  .modal .tl-item[data-line] .tl-full > summary,
+  .modal .tl-more,
+  .modal details.tl-more > summary,
+  .modal .why-section .why-full > summary {
+    min-height: 44px;
+  }
+  .modal .tl-item[data-line] .tl-source {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .modal .tl-links .tl-source {
+    display: inline-block;
+    padding-block: 10px;
+  }
+  .modal .tl-links .tl-full > summary {
+    padding-block: 9px;
+  }
+}
+@media (max-width: 640px) {
+  /* Phones: the title takes the full line; the source sits under it. */
+  .modal .tl-item[data-line] .tl-full {
+    flex-basis: 100%;
+  }
+  .modal .use-cases-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .modal .tl-more {
+    margin-left: 23px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal .tl-item[data-line] .tl-full > summary::before,
+  .modal button.tl-more::before,
+  .modal details.tl-more > summary::before {
+    transition: none;
+  }
 }

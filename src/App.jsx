@@ -35,7 +35,8 @@ import RegionMap from './components/RegionMap.jsx'
 import InstitutionTable from './components/InstitutionTable.jsx'
 import DrillDown from './components/DrillDown.jsx'
 import Methodology from './components/Methodology.jsx'
-import About from './components/About.jsx'
+import About, { openAboutAt } from './components/About.jsx'
+import Home, { returnToIsland } from './components/Home.jsx'
 import { cameFromIsland } from './components/AboutMap.jsx'
 import Releases from './components/Releases.jsx'
 import SearchBox from './components/SearchBox.jsx'
@@ -45,12 +46,15 @@ import { useDashboardView } from './useDashboardView.js'
 import MobileFindings from './components/MobileFindings.jsx'
 import MobileInstitutions from './components/MobileInstitutions.jsx'
 import { institutionSlug, slugFromHash } from './slug.js'
+import { parseRoute, routeHash } from './routes.js'
 
-// Minimal hash routing — no router dependency.
-// #/methodology, #/releases and #/about are pages; anything else is the dashboard.
+// Minimal hash routing — no router dependency; the parsing is in routes.js.
+// #/ is the home page, #/dashboard the dashboard (optionally with ?stage= and
+// ?region= filters), #/methodology, #/releases and #/about pages.
 // #/institutions/<slug>/ is the dashboard with that institution's detail open:
-// the address each static page (/institutions/<slug>/) links back to.
-const ROUTES = ['methodology', 'releases', 'about']
+// the address each static page (/institutions/<slug>/) links back to. A hash
+// that is not a route (the skip link's #main, an in-page anchor) changes
+// nothing.
 const DEFAULT_FILTERS = {
   stage: 'all',
   type: 'all',
@@ -102,10 +106,9 @@ function morph(card, direction, update) {
   })
 }
 
-function routeFromHash() {
-  const hash = window.location.hash.replace(/^#\/?/, '')
-  return ROUTES.includes(hash) ? hash : 'dashboard'
-}
+// The route on first load; a hash that is not a route opens the home page.
+const initialRoute = () =>
+  parseRoute(window.location.hash) ?? { page: 'home', filters: null }
 
 // One predicate per filter criterion; 'all' (null members) always passes.
 const MATCHERS = {
@@ -131,11 +134,14 @@ const MATCHERS = {
 }
 
 export default function App() {
-  const [route, setRoute] = useState(routeFromHash)
+  const [route, setRoute] = useState(() => initialRoute().page)
   const [view, setView] = useDashboardView()
   const [mobilePanel, setMobilePanel] = useState('findings')
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const [filters, setFilters] = useState(DEFAULT_FILTERS)
+  const [filters, setFilters] = useState(() => ({
+    ...DEFAULT_FILTERS,
+    ...initialRoute().filters,
+  }))
   const [query, setQuery] = useState('')
   // The open detail view, held as a slug so the address can carry it. It
   // renders once the rows have loaded; an unknown slug opens nothing.
@@ -194,31 +200,41 @@ export default function App() {
   // The route as last requested, so a hashchange that follows navigate() (or
   // repeats the current page) does not start a second transition.
   const routeRef = useRef(route)
-  // Set by the app's own ways to About (the nav, "Back to About"), so About
-  // then starts at its top; the browser's Back keeps its own restoration.
+  // Set by the app's own ways to About or home (the nav, the brand, "Back to
+  // About"), so that page then starts at its top; the browser's Back keeps
+  // its own restoration.
   const toTopRef = useRef(false)
   function changeRoute(next) {
-    const toAboutTop = next === 'about' && toTopRef.current
+    const toTop = (next === 'about' || next === 'home') && toTopRef.current
     toTopRef.current = false
     if (routeRef.current === next) return
-    // Leaving About (whose map sits low on a long page) for another page
-    // starts that page at its top, not at About's scroll position.
-    const fromAbout = routeRef.current === 'about'
+    // Leaving About or home (each with its map low on a long page) for
+    // another page starts that page at its top, not at the old scroll
+    // position.
+    const fromLong = routeRef.current === 'about' || routeRef.current === 'home'
     routeRef.current = next
     withTransition(() => {
       setRoute(next)
-      if (fromAbout || toAboutTop) window.scrollTo(0, 0)
+      if (fromLong || toTop) window.scrollTo(0, 0)
     })
   }
 
   useEffect(() => {
     const onHash = () => {
-      const next = routeFromHash()
-      const slug = slugFromHash(window.location.hash)
+      const r = parseRoute(window.location.hash)
+      // Not a route (an in-page anchor): the page stays where it is.
+      if (!r) return
+      const slug = r.slug ?? null
       // Only a change of page cross-fades; opening a detail view has its own
       // entrance, and a repeated hash must not replay anything.
-      changeRoute(next)
+      changeRoute(r.page)
       setOpenSlug(slug)
+      // An address with filters (a stage or region link from the home page)
+      // shows exactly those; a plain #/dashboard keeps the reader's own.
+      if (r.filters) {
+        setQuery('')
+        setFilters({ ...DEFAULT_FILTERS, ...r.filters })
+      }
       // A detail view closed by the address (Back, or a new hash) gets no
       // morph, so the flag a morph would have cleared is cleared here.
       if (!slug) delete document.documentElement.dataset.morph
@@ -240,10 +256,11 @@ export default function App() {
 
   // Stable across renders: DrillDown's focus effect depends on it, and a new
   // function each render would move focus back to Close on any re-render.
+  // Closing leaves the reader on the dashboard, so the address says so.
   const closeInstitution = useCallback(() => {
     if (slugFromHash(window.location.hash)) {
       const { pathname, search } = window.location
-      window.history.replaceState(null, '', pathname + search)
+      window.history.replaceState(null, '', `${pathname}${search}#/dashboard`)
     }
     morph(openerRef.current, 'close', () => setOpenSlug(null))
     openerRef.current = null
@@ -254,9 +271,37 @@ export default function App() {
     : null
 
   function navigate(next) {
-    window.location.hash = ROUTES.includes(next) ? `/${next}` : '/'
+    window.location.hash = routeHash(next).slice(1)
     toTopRef.current = true
     changeRoute(next)
+  }
+
+  // From the home page's "Read the full record": the dashboard showing what
+  // the home page showed, its selection or else everything. The hashchange
+  // applies a selection; with none, the filters are reset here.
+  function toDashboard(f) {
+    if (!f) {
+      setQuery('')
+      setFilters(DEFAULT_FILTERS)
+    }
+    window.location.hash = routeHash('dashboard', f).slice(1)
+  }
+
+  // From the island on the home page: a place's "Read more" opens its
+  // section on the About page.
+  function toAboutSection(key) {
+    openAboutAt(key)
+    navigate('about')
+  }
+
+  // The skip link moves focus to the content without writing #main into the
+  // address, so a reload or a shared link still opens the same page.
+  function skipToMain(e) {
+    const main = document.getElementById('main')
+    if (!main) return
+    e.preventDefault()
+    main.focus({ preventScroll: true })
+    main.scrollIntoView({ block: 'start' })
   }
 
   const terms = useMemo(() => searchTerms(query), [query])
@@ -411,7 +456,7 @@ export default function App() {
     >
       {/* WCAG 2.4.1 Bypass Blocks — 19 filter pills sit between the header and
           the data, so a keyboard user needs a way past them. */}
-      <a className="skip-link" href="#main">
+      <a className="skip-link" href="#main" onClick={skipToMain}>
         Skip to content
       </a>
       <Header
@@ -422,20 +467,28 @@ export default function App() {
       />
 
       <main className="main" id="main" tabIndex={-1}>
+        {/* The way back after leaving the island on the home page for
+            another page or an About section: to the island. */}
         {cameFromIsland(route) && (
           <p className="back-island-row">
             <a
               className="back-island"
-              href="#/about"
-              onClick={() => {
-                toTopRef.current = true
-              }}
+              href="#/"
+              onClick={() => returnToIsland()}
             >
-              ← Back to About
+              ← Back to home
             </a>
           </p>
         )}
-        {route === 'methodology' ? (
+        {route === 'home' ? (
+          <Home
+            institutions={institutions}
+            status={status}
+            notClassified={notClassified}
+            onDashboard={toDashboard}
+            onAbout={toAboutSection}
+          />
+        ) : route === 'methodology' ? (
           <Methodology defs={stageDefs} />
         ) : route === 'releases' ? (
           <Releases />

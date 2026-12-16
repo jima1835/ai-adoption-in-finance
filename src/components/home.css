@@ -1,0 +1,740 @@
+/* Home page (Home.jsx). Site tokens only. The four --stage-* colours mean
+   adoption stage and nothing else, so the two paired findings take a cool
+   pair instead: --human (the site's human-review blue) for asset owners and
+   the region map's Middle East lilac for managers. Both clear 6:1 on --bg-2.
+   The Embedded finding alone wears its stage colour. */
+.home {
+  --home-a: var(--human);
+  --home-b: #a07ee0;
+  --home-c: var(--text-dim);
+
+  /* The first screen's ground: the evening sky and sea above the island at
+     the foot of the page. Blues sampled from the island's own water (#133c4a
+     near the shore, #0e1e29 further out); the glow is the site accent, faint.
+     No stage colour here: those mean adoption stage only. */
+  --dusk-zenith: #0f2036;
+  --dusk-high: #132d47;
+  --dusk-horizon: #1b4a5e;
+  --dusk-sea: #0f2432;
+  --dusk-glow: color-mix(in srgb, var(--accent) 20%, transparent);
+  --dusk-line: #a9d3e3;
+  /* Panels on the ground: a translucent night blue, not a black box. */
+  --dusk-panel: rgb(5 14 25 / 0.6);
+}
+
+/* Full-bleed under the first screen only, from the header down to the
+   stages section, where it has faded to the page's own --bg. It is wider
+   than .main, so the page clips sideways overflow (clip, not hidden: the
+   sticky header keeps working). */
+/* The header (shared by every page) takes the zenith's colour on the home
+   page only, so the sky starts at the top of the window. */
+.app:has(.home-sky) {
+  overflow-x: clip;
+}
+.app:has(.home-sky) .site-header {
+  background: linear-gradient(180deg, #0b1625, #0f2036);
+  border-bottom-color: #1a2c42;
+}
+.home-lead {
+  position: relative;
+  isolation: isolate;
+}
+.home-sky {
+  position: absolute;
+  z-index: -1;
+  top: -22px; /* .main's top padding: start right under the header */
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 62% 14% at 50% 81%,
+      var(--dusk-glow),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      var(--dusk-zenith) 0%,
+      var(--dusk-high) 42%,
+      var(--dusk-horizon) 80%,
+      var(--dusk-sea) 86%,
+      var(--bg) 100%
+    );
+}
+.home-sky svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--dusk-line);
+  stroke-width: 1;
+  opacity: 0.08;
+  /* The contours fade out with the ground, before the stages section. */
+  mask-image: linear-gradient(180deg, #000 55%, transparent 92%);
+}
+.home-sky path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* --- screen 1: headline left, findings right ---------------------------- */
+.home-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: center;
+  min-height: calc(100svh - var(--header-h, 0px) - 70px);
+  padding-bottom: 24px;
+}
+.home-h1 {
+  font-family: var(--sans);
+  font-size: clamp(34px, 4.6vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.home-sub {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--text-dim);
+  max-width: 34ch;
+  margin: 0 0 28px;
+}
+.home-cta {
+  margin: 0;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #0a0b0d;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  text-decoration: none;
+}
+.home-btn:hover {
+  background: color-mix(in srgb, var(--accent) 85%, #fff);
+}
+
+/* Three blocks, set apart by a faint panel tone and space, not by borders.
+   Each block is laid out from its own data (one or two figures, bars or
+   none), so a finding can be replaced in findings.js without layout work. */
+.home-findings {
+  min-width: 0;
+}
+.home-kicker {
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+.hf-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.hf {
+  padding: 14px 20px 16px;
+  background: var(--dusk-panel);
+  border-radius: 8px;
+}
+.hf-figs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.hf-fig {
+  margin: 0;
+  min-width: 0;
+}
+.hf-n {
+  font-family: var(--sans);
+  font-size: clamp(46px, 5vw, 68px);
+  line-height: 1;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.hf-fig[data-side='0'] .hf-n {
+  color: var(--home-a);
+}
+.hf-fig[data-side='1'] .hf-n {
+  color: var(--home-b);
+}
+.hf[data-tone='embedded'] .hf-n {
+  color: var(--stage-embedded);
+}
+.hf-of {
+  font-size: var(--fs-lead);
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.hf-label {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.hf-bar {
+  display: block;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: var(--border-bright);
+  overflow: hidden;
+}
+.hf-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+.hf-fig[data-side='0'] .hf-bar > span {
+  background: var(--home-a);
+}
+.hf-fig[data-side='1'] .hf-bar > span {
+  background: var(--home-b);
+}
+.hf-text {
+  margin: 10px 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-small);
+  color: var(--text);
+}
+/* The single-figure finding: figure and sentence side by side. */
+.hf[data-figures='1'] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.hf[data-figures='1'] .hf-figs {
+  display: block;
+}
+.hf[data-figures='1'] .hf-text {
+  margin: 0;
+}
+/* Finding 1's second line: the empty top stage, smaller, in its stage
+   colour (the only stage colour among the findings). */
+.hf-second {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.hf-second b {
+  font-size: var(--fs-lead);
+  font-variant-numeric: tabular-nums;
+  color: var(--stage-embedded);
+}
+
+/* Finding 2, the compact tools block: the total in the chart's accent, one
+   line for the leading groups, a quiet way down to the chart. */
+.hf-tools .hf-n {
+  color: var(--accent);
+}
+.hf-tools .hf-label {
+  display: inline;
+  margin-left: 4px;
+}
+.ht-mini {
+  margin: 10px 0 0;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.ht-mini > span {
+  white-space: nowrap;
+}
+/* The line may break after a separator: without this the nowrap spans left
+   no break anywhere and the line (523px) widened the panel past a phone. */
+.ht-mini > span > [aria-hidden] {
+  white-space: normal;
+}
+.ht-mini b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.hf-more {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-top: 6px;
+  cursor: pointer;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hf-more:hover {
+  color: var(--text);
+}
+.hf-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.home-caveat {
+  margin: 10px 0 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-faint);
+}
+.home-caveat cite {
+  font-style: italic;
+}
+
+/* --- the tools chart (ToolsChart.jsx): its own section after the stages
+   and the map, before the island --- */
+/* One colour for every column, the site accent: never a vendor's colour or a
+   stage colour. Solid = in use or piloting; dashed = evaluating only. */
+.home-tools {
+  padding: 40px 0 36px;
+  border-top: 1px solid var(--border);
+}
+.home-tools .home-h2 {
+  margin-bottom: 16px;
+}
+.home-tools .home-h2:focus {
+  outline: none;
+}
+.home-tools .home-h2:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.ht {
+  padding: 22px 26px 18px;
+  background: var(--bg-2);
+  border-radius: 8px;
+  --ht-h: 118px;
+}
+.ht-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15em);
+  gap: 40px;
+  align-items: center;
+}
+.ht-chart {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.ht-col {
+  display: grid;
+  grid-template-rows: var(--ht-h) auto;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+/* Bottom up: the solid column, the dashed segment, the count. */
+.ht-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  width: 100%;
+  height: var(--ht-h);
+}
+.ht-solid,
+.ht-dot {
+  flex: none;
+  box-sizing: border-box;
+  width: min(56px, 100%);
+  height: calc(var(--s) * (var(--ht-h) - 26px));
+}
+.ht-solid {
+  background: var(--accent);
+  border-radius: 3px 3px 0 0;
+}
+.ht-solid[data-capped] {
+  border-radius: 0;
+}
+.ht-dot {
+  border: 1.5px dashed var(--accent);
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+.ht-n {
+  margin-bottom: 4px;
+  font-family: var(--sans);
+  font-size: var(--fs-lead);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  line-height: 1;
+  white-space: nowrap;
+}
+.ht-n small {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--text-dim);
+}
+.ht-label {
+  max-width: 100%;
+  text-align: center;
+  font-size: var(--fs-caption);
+  line-height: 1.25;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.ht-total {
+  margin: 0;
+  padding-left: 28px;
+  border-left: 1px solid var(--border);
+}
+.ht-total .hf-label {
+  margin-top: 4px;
+  max-width: 13em;
+}
+.ht-examples,
+.ht-key,
+.ht-caption {
+  margin: 10px 0 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--text-dim);
+}
+.ht-ex-k {
+  color: var(--text);
+}
+.ht-ex-name {
+  color: var(--text);
+  font-weight: 600;
+}
+.ht-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.ht-sw {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+}
+.ht-sw[data-kind='solid'] {
+  background: var(--accent);
+}
+.ht-sw[data-kind='dot'] {
+  border: 1.5px dashed var(--accent);
+}
+.ht-caption {
+  color: var(--text-faint);
+}
+
+/* --- screen 2: the dashboard's stage strip and region map ---------------- */
+.home-status {
+  padding: 40px 0 32px;
+  border-top: 1px solid var(--border);
+}
+.home-h2 {
+  font-family: var(--sans);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+.home-note {
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+  margin: 0 0 18px;
+}
+.home-band {
+  margin-bottom: 14px;
+}
+.home-status .home-h2:focus {
+  outline: none;
+}
+.home-status .home-h2:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.home-status > .home-cta {
+  margin-top: 22px;
+}
+
+/* --- the selection panel, under the strip and the map ------------------- */
+.home-pick {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px 14px;
+}
+.hp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.hp-kicker,
+.hp-title {
+  font-family: var(--sans);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+.hp-count {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.hp-count b {
+  color: var(--text);
+  font-size: var(--fs-lead);
+  font-variant-numeric: tabular-nums;
+}
+.hp-clear {
+  all: unset;
+  box-sizing: border-box;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-bright);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: var(--fs-caption);
+  color: var(--text-dim);
+}
+.hp-clear:hover {
+  color: var(--text);
+}
+.hp-clear:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.hp-splits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 32px;
+}
+.hp-title {
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.hp-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.hp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 13.5em) minmax(40px, 1fr) 3ch;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+}
+.hp-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+.hp-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+.hp-n {
+  text-align: right;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- the island, a full screen under the sticky header ------------------- */
+.home-island {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--header-h, 0px));
+  padding: 24px 0 8px;
+  border-top: 1px solid var(--border);
+  /* html's scroll-padding-top (styles.css) already clears the header. */
+  scroll-margin-top: -8px;
+}
+/* The spotlight (about-map.css) shades the picture outside the place in
+   focus, so its edges went a shade darker than the page (#06080a against
+   #0a0b0d) and the picture's frame showed. The page's ground beside it takes
+   the same shade, in step: the ground and the zoomed view stay one black. */
+.home-island {
+  position: relative;
+  isolation: isolate;
+}
+.home-island::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: -48px; /* .main's bottom padding, down to the footer's rule */
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  pointer-events: none;
+  background: rgba(3, 4, 7, 0.6); /* = the outer colour of .amap-shade */
+  opacity: 0;
+}
+.home-island:has(.amap[data-focus])::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-island::after {
+    transition: opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .home-island:has(.amap[data-focus])::after {
+    transition-duration: 900ms;
+  }
+  .home-island:has(.amap[data-still])::after {
+    transition: none;
+  }
+}
+.home-island .home-h2 {
+  text-align: center;
+  margin-bottom: 14px;
+}
+/* As wide as the column allows, but never taller than the screen leaves room
+   for: the picture is 16:9, and the heading, the button and the padding take
+   about 200px. Phones keep About's own treatment. */
+.home-island .amap-wrap {
+  width: min(
+    1100px,
+    100%,
+    max(560px, calc((100svh - var(--header-h, 0px) - 200px) * 16 / 9))
+  );
+  margin: 0 auto;
+}
+
+/* --- narrower screens ---------------------------------------------------- */
+@media (max-width: 720px) {
+  .home-sky {
+    top: -18px; /* .main's top padding on phones */
+  }
+  .home-island::after {
+    bottom: -44px; /* .main's bottom padding on phones */
+  }
+}
+@media (max-width: 900px) {
+  .hp-splits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-lead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    min-height: 0;
+    padding-top: 8px;
+  }
+}
+/* Phones: six columns cannot carry their labels, so the same marks turn
+   into horizontal bars (label above, bar and count on one line), and the
+   total sits under them. */
+@media (max-width: 560px) {
+  .ht {
+    padding: 12px 14px;
+  }
+  .ht-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .ht-chart {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .ht-col {
+    grid-template-rows: auto auto;
+    justify-items: stretch;
+    gap: 3px;
+  }
+  .ht-label {
+    grid-row: 1;
+    text-align: left;
+    font-size: var(--fs-small);
+  }
+  .ht-stack {
+    grid-row: 2;
+    flex-direction: row;
+    height: 16px;
+  }
+  .ht-solid,
+  .ht-dot {
+    width: calc(var(--s) * (100% - 5.5em));
+    height: 100%;
+  }
+  .ht-solid {
+    border-radius: 0 3px 3px 0;
+  }
+  .ht-dot {
+    border: 1.5px dashed var(--accent);
+    border-left: 0;
+    border-radius: 0 3px 3px 0;
+  }
+  .ht-n {
+    margin: 0 0 0 8px;
+    font-size: var(--fs-body);
+  }
+  .ht-total {
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+@media (max-width: 639px) {
+  .hf {
+    padding: 12px 14px 14px;
+  }
+  .hp-clear {
+    min-height: 44px;
+    margin-left: 0;
+  }
+  .hf-more {
+    min-height: 44px;
+  }
+  .hf-figs {
+    gap: 14px;
+  }
+  .home-status {
+    padding-top: 28px;
+  }
+  .home-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  /* The region keys are the map's control; on a phone each is a full 44px
+     target here (the dashboard shows no map on phones). */
+  .home .map-key {
+    min-height: 44px;
+  }
+}
+/* The disclosure is the caption's last line, set close under it. */
+.ht-caption + .ht-caption {
+  margin-top: 2px;
+}

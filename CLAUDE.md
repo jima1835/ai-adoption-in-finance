@@ -8,7 +8,9 @@ board materials). A daily automated job updates it. Hosted entirely on GitHub
 
 ## Product hierarchy (UI reflects this)
 1. PRIMARY — Classification grid: institutions × 4 adoption stages, badges,
-   filters by type, region, confidence, and AUM band. The homepage. The shareable artifact.
+   filters by type, region, confidence, and AUM band. The dashboard (`#/dashboard`). The
+   shareable artifact. The home page (`#/`, v1.6.0) summarises it: headline findings, the
+   stage strip and region map, the tools chart, and the island map.
 2. SECONDARY — "Recent Signals" feed: latest screened news, dated + sourced.
    Proves the dashboard is alive and backs the classifications.
 3. DRILL-DOWN (v1.5) — Click an institution → its timeline of dated signals
@@ -50,6 +52,8 @@ board materials). A daily automated job updates it. Hosted entirely on GitHub
   never by an agent.
 - `footnote` — optional. Present whenever a scope call was made (client-facing
   AI product, AI-as-thesis, portfolio-company program seen but not counted).
+  Shown, folded, on the institution's static page only; the dashboard's detail
+  view does not show it (v1.6.0).
 - AUTO fields (`monitor.py` only): `latest_signal`, `latest_date`, `source_url`.
 - `events` — the institution's dated public AI-adoption arc (front end sorts it).
   Event `date` is a STRING of varying precision (`"2023"`, `"2026-03"`,
@@ -155,9 +159,24 @@ homepages taken from own-domain evidence URLs that already passed human review; 
 entry without `derived_from` renders as unverified.
 
 `data/highlights.json` — `{kinds, highlights: [{institution, date, source_url, kind, label}]}`:
-the few events per row worth a marker (tool / metric / capital), resolved to exactly one
-event by the same exact-key rule. `data/publishers.json` — host → publisher label behind
-each source link. `data/job_postings.json` — the requisition events rendered as Roles.
+the key events per row worth a marker (tool / metric / capital / basis; `basis` = an event
+the row's own rationale names as a ground for its stage, where no other kind applies),
+resolved to exactly one event by the same exact-key rule. `data/publishers.json` — host →
+publisher label behind each source link. `data/job_postings.json` — the requisition events
+rendered as Roles.
+
+`data/tools.json` — `{status_values, voice_values, groups, tools: {id: {label, vendor, kind, group}},
+tags: [{institution, date, source_url, source_note, tool, names?, built_on?, status, voice}]}`: the AI
+tools a reviewed event NAMES, one tag per (event, tool), keyed on the EXACT event tuple like
+`event_summaries.json`, so an edited event orphans its tag. A mention is not use: `status` ∈ `in use |
+piloting | evaluating | restricted` (never the stage words) and `voice` ∈ `own | press |
+vendor-published`. "Copilot" is split by product (Microsoft 365 Copilot, GitHub Copilot, a firm's own
+"…Copilot"); an in-house tool is tagged only when the event names it; a product clients use themselves
+is out of scope. The home-page chart counts institutions per group — solid for in use or piloting,
+dotted for evaluating only — always as "N of <rows> name X on the public record", never as a share or
+a rate; absence means not named. Written only after the maintainer approves the tags (drafts and his
+rulings live in `local/tools/`). Shape: `schemas/tools.schema.json`; references: `check_tools()` in
+`tools/validate_data.py`, which the gate runs. Optional: absent, the chart does not render.
 
 ### Auto vs curated vs reviewer-only
 
@@ -268,15 +287,15 @@ Key from env (`ANTHROPIC_API_KEY`); repo secret in CI. Never hardcoded.
   never the monitor's auto fields; `tests/institution_pages.test.mjs` checks the build. A page
   is the drill-down as a page: it links the dashboard's built stylesheet and renders
   `DrillDown.jsx`'s sections with the same classes and the pure lookups in `src/data.js`
-  (`highlightIn`, `publisherIn`, `jobPostingIn`); `tests/page_parity.test.mjs` fails on any
-  difference, so a change to the drill-down needs the same change in `vite.institutions.js`. `public/og.png` (share image, no figures on it) and `favicon.svg`.
+  (`highlightsIn`, `publisherIn`, `jobPostingIn`); `tests/page_parity.test.mjs` fails on any
+  difference but one (the static page keeps the folded footnote), so a change to the drill-down needs the same change in `vite.institutions.js`. `public/og.png` (share image, no figures on it) and `favicon.svg`.
   `public/llms.txt` — served at the site root: plain-text guide for answer engines, reporters and
   data users (what the corpus measures, how to read it, data/method links, author + inquiries).
   Its snapshot figures are pinned to a release: update them with the version bump.
 - `data/` — `institutions.json` (STATE) · `feed.json` (STREAM) · `seen_urls.json` (dedup) · `stage_definitions.json` · `not_classified.json` (APPENDIX, human-gated)
 - ROLES module (METHODOLOGY §11 of v1.1.0) — withdrawn from the public tree in v1.2.0; preserved under local/roles_module/ for a later release.
 - `schemas/*.schema.json` + `tools/validate_data.py` — a JSON Schema per public data file
-  (`institutions.json`, `not_classified.json`, `excluded.json`) and the validator that checks
+  (`institutions.json`, `not_classified.json`, `excluded.json`, `tools.json`, …) and the validator that checks
   every one of them. `data/excluded.json` is the recusal list — institutions never researched
   or proposed, merged with an untracked `local/excluded.json` overlay; it implies nothing about
   the institutions on it.
@@ -285,10 +304,12 @@ Key from env (`ANTHROPIC_API_KEY`); repo secret in CI. Never hardcoded.
   prints the digests to paste in. Nothing trips on row count alone — reaching 100 only
   makes the reviewer show `freeze_due`. Record the printed hashes once; do not re-pin
   them to go green. Delete the file only in the deliberate post-recode release.
-- `src/` — React dashboard: `App.jsx`, `main.jsx`, `data.js`, `timeline.js`,
-  `useInstitutions.js`, `styles.css`; `components/`: Header, Footer, InstitutionTable, PhaseGrid,
-  StageBadge, FilterPills, DrillDown, Methodology, Releases, About. Hash routes:
-  `#/institutions/<slug>/` (the dashboard with that row's drill-down open; each static
+- `src/` — React site: `App.jsx`, `main.jsx`, `data.js`, `timeline.js`, `routes.js` (hash-route
+  parsing), `findings.js` (the home page's paper figures, pinned to the paper's release), `tools.js`
+  (the tools chart's counts over `data/tools.json`), `useInstitutions.js`, `styles.css`;
+  `components/`: Header, Footer, Home, ToolsChart, InstitutionTable, PhaseGrid, StageBadge,
+  FilterPills, DrillDown, Methodology, Releases, About. Hash routes: `#/` (home), `#/dashboard`
+  (optionally `?stage=…&region=…`), `#/institutions/<slug>/` (the dashboard with that row's drill-down open; each static
   page links to it, `slugFromHash()` in `src/slug.js`), `#/methodology`, `#/releases` (a hand-written table, one 30–50-word row per release, kept in
   step with CHANGELOG.md at each release), `#/about`. `vite.config.js` bakes `__SITE_BUILD__` (build date,
   HEAD commit and its date) into the bundle; the footer's "Updated" stamp and the Releases page read it.

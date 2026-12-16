@@ -1,0 +1,100 @@
+{
+  "_comment": "Fixture for tests/test_schemas.py: a two-row corpus and a tools.json that tags it. Synthetic firms; not data.",
+  "institutions": [
+    {
+      "name": "Example Pension",
+      "events": [
+        {
+          "date": "2025-03",
+          "event": "Example Pension rolls out Microsoft 365 Copilot to all staff (company claim)",
+          "source_url": "https://example.org/a"
+        },
+        {
+          "date": "2025-06-01",
+          "event": "Example Pension launches ExampleGPT, an assistant it built in-house",
+          "source_url": "https://example.org/b"
+        }
+      ]
+    },
+    {
+      "name": "Example Manager",
+      "events": [
+        {
+          "date": "2026",
+          "event": "A vendor customer story says Example Manager is piloting Claude",
+          "source_url": "https://vendor.example.com/story"
+        }
+      ]
+    }
+  ],
+  "tools": {
+    "status_values": [
+      "in use",
+      "piloting",
+      "evaluating",
+      "restricted"
+    ],
+    "voice_values": [
+      "own",
+      "press",
+      "vendor-published"
+    ],
+    "groups": {
+      "inhouse": "Built in-house (named)",
+      "copilot": "Microsoft Copilot",
+      "claude": "Claude"
+    },
+    "tools": {
+      "m365-copilot": {
+        "label": "Microsoft 365 Copilot",
+        "vendor": "Microsoft",
+        "kind": "assistant",
+        "group": "copilot"
+      },
+      "internal-build": {
+        "label": "Built in-house (named)",
+        "vendor": "the institution",
+        "kind": "in-house",
+        "group": "inhouse"
+      },
+      "claude": {
+        "label": "Claude",
+        "vendor": "Anthropic",
+        "kind": "assistant",
+        "group": "claude"
+      }
+    },
+    "tags": [
+      {
+        "institution": "Example Pension",
+        "date": "2025-03",
+        "source_url": "https://example.org/a",
+        "source_note": "Example Pension rolls out Microsoft 365 Copilot to all staff (company claim)",
+        "tool": "m365-copilot",
+        "status": "in use",
+        "voice": "own"
+      },
+      {
+        "institution": "Example Pension",
+        "date": "2025-06-01",
+        "source_url": "https://example.org/b",
+        "source_note": "Example Pension launches ExampleGPT, an assistant it built in-house",
+        "tool": "internal-build",
+        "names": [
+          "ExampleGPT"
+        ],
+        "status": "in use",
+        "voice": "own"
+      },
+      {
+        "institution": "Example Manager",
+        "date": "2026",
+        "source_url": "https://vendor.example.com/story",
+        "source_note": "A vendor customer story says Example Manager is piloting Claude",
+        "tool": "claude",
+        "status": "piloting",
+        "voice": "vendor-published"
+      }
+    ]
+  }
+}

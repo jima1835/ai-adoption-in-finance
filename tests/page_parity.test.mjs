@@ -144,8 +144,18 @@ test('every institution page matches its dashboard drill-down, section by sectio
         openTags(pop, 'tl-item'),
         `${n}: latest / highlight / digest markers`,
       )
-      for (const cls of ['modal-rationale', 'modal-footnote'])
+      for (const cls of ['modal-rationale', 'why-limit', 'key-jumps'])
         assert.deepEqual(texts(pg, cls), texts(pop, cls), `${n}: ${cls}`)
+      // The one allowed difference: the row's footnote (its scope calls). The
+      // dashboard does not show it (maintainer's ruling, 13 Dec 2026: readers
+      // were overloaded); the static page keeps it, folded, so the scope calls
+      // stay public and checkable. Nothing else may differ.
+      assert.deepEqual(texts(pop, 'modal-footnote'), [], `${n}: footnote shown`)
+      assert.equal(
+        texts(pg, 'modal-footnote').filter(Boolean).length,
+        row.footnote?.trim() ? 1 : 0,
+        `${n}: page footnote`,
+      )
       // The section headings, in order (the counts sit inside them).
       assert.deepEqual(
         texts(pg, 'modal-label'),

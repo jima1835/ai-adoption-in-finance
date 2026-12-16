@@ -24,13 +24,18 @@ const TEASERS = {
   contact: 'info[at]ai-adoption-in-finance.org',
   methodology:
     'Institutions are placed on four stages of internal AI adoption from public evidence only. Each row needs two dated events from first-party or staff-written sources, and a human verifies every agent-drafted row.',
+  limitations:
+    'Every figure describes this corpus. None is an industry adoption rate, and the corpus is not a random sample. Stages reflect a reading of the public record, not inside knowledge. One reviewer checks every row and also wrote the rules, so agreement is anchored, not a reliability score.',
 }
 
 // Publications: a short list, in the words the Publications section uses.
 const PUBLICATIONS = [
   <>
     Working paper (coming soon):{' '}
-    <em>AI on the Public Record: Asset Owners and Managers Compared</em>
+    <em>
+      AI on the Public Record: What 132 institutional investors disclose about
+      their own use of AI
+    </em>
   </>,
   <>
     AAAI symposium paper:{' '}
@@ -55,7 +60,8 @@ const RELEASE = {
 // after the visible label, never instead of it. A pop-up's actions: `more`
 // opens the matching section below the map (its text, when not "Read more",
 // names it); `link` goes elsewhere (`walk` gives a page change its slide
-// direction). Where each place sits on the picture comes from
+// direction). `sound` borrows another place's sound (aboutSounds.js has none
+// of its own for it). Where each place sits on the picture comes from
 // aboutIslandPlaces.json, never from here.
 const LANDMARKS = [
   {
@@ -77,7 +83,7 @@ const LANDMARKS = [
     hint: 'papers and public comments',
     more: true,
   },
-  { key: 'contact', label: 'Contact', hint: 'the email address' },
+  { key: 'contact', label: 'Contact', hint: 'the email address', more: true },
   {
     key: 'methodology',
     label: 'Methodology',
@@ -95,21 +101,37 @@ const LANDMARKS = [
     title: RELEASE.version,
     link: { href: '#/releases', text: 'View all history', walk: 'east' },
   },
+  {
+    key: 'limitations',
+    label: 'Limitations',
+    hint: 'what these figures are not',
+    // The builders' hammers: the summit's clinks.
+    sound: 'publications',
+    link: {
+      href: '#/methodology',
+      text: 'Read the full methodology',
+      walk: 'east',
+    },
+  },
 ]
 
 // What the picture shows, for readers who cannot see it.
 const MAP_ALT =
-  'Illustrated map of a small island at dusk, with six places that open this page’s sections or other pages. A settlers’ camp leads to Author, a stone gate with a yellow banner to the Independence statement, a domed building on the summit to Publications, a ship at the harbour dock to Contact, a Chinese-style hall on a stone terrace to Methodology, and a lighthouse to Releases. The View dashboard button is below the map.'
+  'Illustrated map of a small island at dusk, with seven places that each open a short note about the project. A settlers’ camp is Author, a stone gate with a yellow banner the Independence statement, a domed building on the summit Publications, a ship at the harbour dock Contact, a Chinese-style hall on a stone terrace Methodology, a lighthouse Releases, and a windmill still being built, with builders paving the road to it, Limitations.'
 
-// The About page's map: an illustrated island with the places laid over it as
-// real <button>s. A click on a place eases the picture in on it, shades
-// everything around it, and then opens its pop-up. Props: `selected` — the
-// open section's key or null; `onSelect(key)` — "Read more" calls it with the
-// place's key (the page opens that section and moves focus to it); Esc with
-// nothing open calls it with null.
+// The home page's map (the About page's until v1.6.0): an illustrated island
+// with the places laid over it as real <button>s. A click on a place eases the
+// picture in on it, shades everything around it, and then opens its pop-up.
+// Prop: `onSelect(key)` — a pop-up's "Read more" calls it with the place's
+// key, and the app opens that section of the About page.
 
 const [IW, IH] = PLACES.size
 const SPOT = PLACES.places
+// The place whose sound plays for `key` (its own unless it borrows one).
+const soundOf = (key) => LANDMARKS.find((l) => l.key === key)?.sound ?? key
+// The route a pop-up's link leads to ('#/methodology' -> 'methodology'), so
+// that page offers the way back to the island.
+const routeOf = (href) => href.replace(/^#\/?/, '').split('/')[0]
 const pct = (f) => `${(f * 100).toFixed(2)}%`
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
 const pos = (pt) => (pt ? { left: pct(pt.x), top: pct(pt.y) } : null)
@@ -145,9 +167,6 @@ const SIZES =
 // carries the same timing: 900ms in, 600ms out).
 const SCALE = { wide: 1.7, narrow: 2 }
 const SETTLE = 900 // = the 900ms zoom-in transition in about-map.css
-// Leaving for the dashboard: how long the page takes to fade to its
-// background before the dashboard fades in.
-const LEAVE_FADE = 280 // = the 280ms html[data-leaving] fade in about-map.css
 
 // Phones get numbered pins and a list instead of chips on the sea.
 // 639px: the same breakpoint as the phone rules in about-map.css.
@@ -273,29 +292,6 @@ function startWalk(dir, hash) {
   setTimeout(() => delete root.dataset.walk, 1200)
 }
 
-// To the dashboard: the About page fades to the page background, then the
-// dashboard fades in (App.jsx's page cross-fade, or a CSS fade-in where
-// that does not run). No hard cut. With motion reduced or paused there is no
-// fade-out to wait for (the site's reduced-motion rule cuts it), so it goes
-// at once.
-function toDashboard(immediate) {
-  const root = document.documentElement
-  const go = () => {
-    root.dataset.walk = 'fade'
-    window.location.hash = '/'
-    setTimeout(() => {
-      delete root.dataset.walk
-      delete root.dataset.leaving
-    }, 1200)
-  }
-  if (immediate) {
-    go()
-    return
-  }
-  root.dataset.leaving = 'true'
-  setTimeout(go, LEAVE_FADE)
-}
-
 // Where the picture moves to bring `key` into focus, all as fractions of the
 // panel: the stage's translate (tx, ty) and scale (s), clamped so the
 // picture's edge never shows, and where the landmark lands (lx, lr). On a wide
@@ -396,7 +392,7 @@ const EMBERS = [
   { dx: 0.2, delay: 2.4 },
 ]
 
-export default function AboutMap({ selected, onSelect }) {
+export default function AboutMap({ onSelect }) {
   const narrow = useNarrow()
   // The place in focus: `on` while zoomed in; `key` stays after zooming out,
   // so the spotlight fades away where it was rather than jumping.
@@ -406,8 +402,6 @@ export default function AboutMap({ selected, onSelect }) {
   const [sound, setSound] = useState(soundOn)
   const [idleNote, setIdleNote] = useState('')
   const [box, setBox] = useState(null)
-  // The place the reader last picked: nothing looks selected until then.
-  const [chosen, setChosen] = useState(null)
   // Whether the speaker was showing when the current focus began: if so it
   // stays (visible, clickable, floating on phones) until that focus closes,
   // even once switched off, so it can be switched back on.
@@ -530,12 +524,11 @@ export default function AboutMap({ selected, onSelect }) {
   // A chip or list entry: a second click on the open place closes it.
   // Its sound plays only when a place opens (or the focus pans to it).
   const choose = (key) => {
-    setChosen(key)
     if (focusKey === key) {
       close(false)
       return
     }
-    if (sound) playPlace(key)
+    if (sound) playPlace(soundOf(key))
     focusOn(key)
   }
 
@@ -557,11 +550,9 @@ export default function AboutMap({ selected, onSelect }) {
   // Esc closes the focus (back to its place), else the open section. A press
   // outside the pop-up and the places closes the focus too.
   useEffect(() => {
-    if (!view.on && !selected) return
+    if (!view.on) return
     const onKey = (e) => {
-      if (e.key !== 'Escape') return
-      if (view.on) close(true)
-      else onSelect(null)
+      if (e.key === 'Escape') close(true)
     }
     const onDown = (e) => {
       if (!view.on) return
@@ -756,7 +747,9 @@ export default function AboutMap({ selected, onSelect }) {
               target={pop.link.walk ? undefined : '_blank'}
               rel={pop.link.walk ? undefined : 'noopener noreferrer'}
               onClick={
-                pop.link.walk ? (e) => walk(e, pop.link, pop.key) : undefined
+                pop.link.walk
+                  ? (e) => walk(e, pop.link, routeOf(pop.link.href))
+                  : undefined
               }
             >
               {pop.link.text}
@@ -769,9 +762,9 @@ export default function AboutMap({ selected, onSelect }) {
             <button
               type="button"
               className="amap-more"
-              aria-controls={`about-${pop.key}`}
               onClick={() => {
                 close(false)
+                setFromIsland('about')
                 onSelect(pop.key)
               }}
             >
@@ -792,12 +785,7 @@ export default function AboutMap({ selected, onSelect }) {
       className={className}
       data-ctl=""
       data-key={l.key}
-      data-state={
-        focusKey === l.key ||
-        (!focusKey && chosen === l.key && selected === l.key)
-          ? 'on'
-          : undefined
-      }
+      data-state={focusKey === l.key ? 'on' : undefined}
       aria-label={name}
       aria-expanded={popped === l.key}
       aria-controls={popped === l.key ? 'amap-pop' : undefined}
@@ -829,8 +817,8 @@ export default function AboutMap({ selected, onSelect }) {
         {idleNote}
       </p>
       <p className="sr-only">
-        Map of the project, drawn as an island. Each place on it opens a short
-        note; the same content is in the sections below the map.
+        Map of the project, drawn as an island with seven places. Each opens a
+        short note, with a link to the page or the About section it comes from.
       </p>
       <div
         className="amap"
@@ -851,12 +839,13 @@ export default function AboutMap({ selected, onSelect }) {
               width={IW}
               height={IH}
               alt={MAP_ALT}
-              loading="eager"
+              loading="lazy"
               decoding="async"
             />
             {/* Decorative layers, zooming with the picture: the spotlight's
                 shade, the lighthouse lamp's slow breath, and the small effect
-                of the place in focus. */}
+                of the place in focus (the hall's glow, the campfire's embers,
+                lantern light swelling over the windmill site). */}
             <div className="amap-fx" aria-hidden="true">
               <span className="amap-shade" style={shadeStyle} />
               {SPOT.releases?.lamp && (
@@ -864,6 +853,9 @@ export default function AboutMap({ selected, onSelect }) {
               )}
               {SPOT.methodology?.fx && (
                 <span className="amap-glow" style={pos(SPOT.methodology.fx)} />
+              )}
+              {SPOT.limitations?.fx && (
+                <span className="amap-site" style={pos(SPOT.limitations.fx)} />
               )}
               {SPOT.author?.fx && (
                 <span className="amap-embers" style={pos(SPOT.author.fx)}>
@@ -927,7 +919,7 @@ export default function AboutMap({ selected, onSelect }) {
         )}
 
         {!narrow && (
-          <nav className="amap-nav" aria-label="About sections">
+          <nav className="amap-nav" aria-label="Places on the island">
             {PLACED.map((l) =>
               control(
                 l,
@@ -944,23 +936,8 @@ export default function AboutMap({ selected, onSelect }) {
 
       {narrow && popup}
 
-      {/* The page's main action, directly under the map. */}
-      <p className="amap-go">
-        <a
-          className="amap-cta"
-          href="#/"
-          onClick={(e) => {
-            setFromIsland('dashboard')
-            e.preventDefault()
-            toDashboard(calm)
-          }}
-        >
-          View dashboard
-        </a>
-      </p>
-
       {narrow && (
-        <nav aria-label="About sections">
+        <nav aria-label="Places on the island">
           <ol className="amap-list">
             {PLACED.map((l, i) => (
               <li key={l.key}>

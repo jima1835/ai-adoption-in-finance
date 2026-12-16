@@ -1,18 +1,23 @@
-import { useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
+  STAGE_GLOSS,
   TYPE_LABELS,
   HIGHLIGHT_LABELS,
-  evidenceStripNote,
   aumUsdApprox,
   dateSortKey,
   descriptionFor,
-  highlightFor,
+  emphasisSpan,
+  highlightsFor,
   jobPostingFor,
+  keyEventsLabel,
   mediumLabel,
   publisherFor,
   safeHref,
+  splitFindings,
   summaryFor,
   summaryParts,
+  timelineInView,
   timelineSummaryFor,
 } from '../data.js'
 import StageBadge from './StageBadge.jsx'
@@ -21,12 +26,8 @@ import FirmLink from './FirmLink.jsx'
 import { institutionPath } from '../slug.js'
 import './key-evidence.css'
 
-// The timeline opens on the newest three events; the rest sit one disclosure
-// away, in the same HTML (the static page renders the same list).
-const TIMELINE_PREVIEW = 3
-
 // `details > summary` is focusable natively. The dialog's last control is often
-// a disclosure ("Scope note"), so without it Tab from there left the dialog.
+// a disclosure ("Why this stage"), so without it Tab from there left the dialog.
 const FOCUSABLE =
   'a[href], button:not([disabled]), input, select, textarea, details > summary, [tabindex]:not([tabindex="-1"])'
 
@@ -61,26 +62,100 @@ function SourceLink({ href: raw, context }) {
   )
 }
 
-// Modal panel. The head carries the name, the stage, a one-line intro (who the
-// firm is) and the tags; below it, in reading order: use cases → timeline → why
-// this stage.
+// Reviewed text with the bolding rule applied (emphasisSpan in data.js): at most
+// one bold span, the first figure.
+function Emph({ text }) {
+  const span = emphasisSpan(text)
+  if (!span) return <Lang>{text}</Lang>
+  const [a, b] = span
+  return (
+    <>
+      <Lang>{text.slice(0, a)}</Lang>
+      <b>{text.slice(a, b)}</b>
+      <Lang>{text.slice(b)}</Lang>
+    </>
+  )
+}
+
+// Use cases: one wrapping line of chips, capped at two rows with "+N more". The
+// cap is measured in the browser; server-rendered and static markup carry every
+// chip (the static page shows them all).
+function UseCases({ items }) {
+  const ref = useRef(null)
+  const [cut, setCut] = useState(null) // index of the first chip held back
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    const ul = ref.current
+    if (open || !ul || typeof ResizeObserver === 'undefined') return
+    const measure = () => {
+      const chips = [...ul.querySelectorAll(':scope > li:not(.uc-more)')]
+      if (!chips.length) return
+      const was = chips.map((li) => li.hidden)
+      chips.forEach((li) => (li.hidden = false))
+      const lineH = Math.min(...chips.map((li) => li.offsetHeight))
+      const gap = parseFloat(getComputedStyle(ul).rowGap) || 0
+      const limit = chips[0].offsetTop + 2 * lineH + gap + 1
+      let j = chips.findIndex((li) => li.offsetTop + li.offsetHeight > limit)
+      // Leave room on the second row for the "+N more" control (~7em).
+      const room = 7 * parseFloat(getComputedStyle(ul).fontSize || '15')
+      while (j > 1) {
+        const prev = chips[j - 1]
+        if (prev.offsetLeft + prev.offsetWidth + gap + room <= ul.clientWidth)
+          break
+        j -= 1
+      }
+      chips.forEach((li, i) => (li.hidden = was[i]))
+      setCut(j < 0 ? null : Math.max(j, 1))
+    }
+    const ro = new ResizeObserver(measure)
+    ro.observe(ul)
+    return () => ro.disconnect()
+  }, [open])
+  const held = !open && cut !== null ? items.length - cut : 0
+  return (
+    <ul className="use-cases" ref={ref}>
+      {items.map((u, i) => (
+        <li key={u} hidden={held > 0 && i >= cut}>
+          <Lang>{u}</Lang>
+        </li>
+      ))}
+      {held > 0 && (
+        <li className="uc-more">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={`Show ${held} more use ${held === 1 ? 'case' : 'cases'}`}
+          >
+            +{held} more
+          </button>
+        </li>
+      )}
+    </ul>
+  )
+}
+
+// Modal panel, in reading order: the head (name, stage and its plain gloss, the
+// tag line with the key-event count) → Findings (the reviewed summary bullets,
+// open, with the "stops short of" bullet boxed as the limit, then a row of links
+// to the key events) → use cases → timeline → job postings → the full reviewed
+// rationale, folded → who the firm is.
 //
-// Use cases lead because they are the concrete, scannable answer to "what does
-// this firm actually do with AI". The dated record follows, newest first. The
-// stage argument comes last, once the reader has seen what it is arguing from —
-// a short derived digest, with the complete human-reviewed rationale one
-// disclosure away. The row's footnote — the scope call: what was seen but NOT
-// counted toward the stage, and why — closes that section as a scope note, so
-// the argument and its boundary are read together.
+// The timeline opens on the newest three events plus every key event, in date
+// order (timelineInView in data.js). A key event opens in full: its kind, the
+// digest title and bullets, the source and, one disclosure away, the full source
+// note. Every other event is one line — date, digest title, source — whose title
+// opens the digest and the full note. "Show all N" brings the rest into the same
+// list, so date order holds.
 //
-// There is no separate "latest signal" section. Across the corpus every row that
-// has a latest_signal duplicates an event that is already in the timeline (all of
-// them matched on source URL), so it was printing the same thing twice. Instead
-// the timeline marks its most recent entry — preferring the one the latest_signal
-// points at — as the latest signal.
+// The row's footnote (the scope calls) is not shown here (ruled 13 Dec 2026, so
+// readers are not overloaded). It stays on the institution's static page, folded,
+// which the tag line links to.
 export default function DrillDown({ inst, onClose }) {
   const panelRef = useRef(null)
   const closeRef = useRef(null)
+  // "Show all" belongs to one row: kept as that row's name, so opening another
+  // institution in the same dialog starts collapsed again.
+  const [allFor, setAllFor] = useState(null)
 
   // WCAG 2.4.3 Focus Order / 4.1.2. Without this the dialog is opened by a
   // click but focus stays behind it, so a keyboard or screen-reader user can
@@ -118,7 +193,9 @@ export default function DrillDown({ inst, onClose }) {
 
   if (!inst) return null
 
+  const showAll = allFor === inst.name
   const bullets = summaryFor(inst.name)
+  const findings = splitFindings(bullets)
   const intro = descriptionFor(inst.name)
 
   // Newest first: the reader meets the latest signal before the history behind
@@ -131,38 +208,72 @@ export default function DrillDown({ inst, onClose }) {
     .filter(({ posting }) => posting)
   const events = allEvents.filter((event) => !jobPostingFor(inst.name, event))
 
-  // Looked up once per event so the legend and the rows cannot disagree.
-  const highlights = events.map((ev) => highlightFor(inst.name, ev))
+  // Looked up once per event so the count, the links and the rows cannot disagree.
+  // An event can carry more than one marker: `markers` holds them all (kind
+  // order), `highlights` the primary one.
+  const markers = events.map((ev) => highlightsFor(inst.name, ev))
+  const highlights = markers.map((m) => m[0] || null)
+  const inView = timelineInView(highlights)
+  const nMore = inView.filter((v) => !v).length
+  const keys = events
+    .map((ev, i) => ({ ev, i, hl: highlights[i] }))
+    .filter(({ hl }) => hl)
 
   // The latest signal is the most recent dated event, full stop — exactly one per
   // timeline, and a claim that is always true. Newest-first puts it at index 0.
-  //
-  // The row's own source_url looked like a better pointer, but it is not: on two
-  // rows it names an event that is not the newest (NBIM points at 2026-03-24 when
-  // a reviewed 2026-04-28 event exists; GIC points at a 2023 item while its own
-  // latest_date is 2026-03-17). Badging those as "latest" would have been wrong,
-  // so the timeline's own ordering decides.
+  // (The row's own source_url is not used: on two rows it names an older event.)
   const latestEvent = allEvents[0] || null
   const isLatest = (event) =>
     event === latestEvent ||
     (event?.date === latestEvent?.date &&
       event?.source_url === latestEvent?.source_url)
 
+  // "Key events" links: scroll to the event, show it if it is held back, and
+  // move focus to it (the row is focusable with tabindex -1).
+  const jump = (i) => {
+    const panel = panelRef.current
+    let el = panel?.querySelector(`#tl-ev-${i}`)
+    if (!el) return
+    if (el.hasAttribute('data-more') && !showAll) {
+      flushSync(() => setAllFor(inst.name))
+      el = panel.querySelector(`#tl-ev-${i}`)
+    }
+    const reduce = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+    el.focus({ preventScroll: true })
+  }
+
   const renderEvent = (ev, i) => {
     const hl = highlights[i]
     const digest = timelineSummaryFor(inst.name, ev)
+    const points = (
+      <ul className="tl-points">
+        {digest.bullets.map((bullet, j) => (
+          <li key={j}>
+            <Emph text={bullet} />
+          </li>
+        ))}
+      </ul>
+    )
+    const source = ev.source_url && (
+      <SourceLink href={ev.source_url} context={ev.date} />
+    )
     return (
       <li
         key={i}
         className="tl-item"
+        id={`tl-ev-${i}`}
+        tabIndex={-1}
         data-latest={isLatest(ev) ? 'true' : undefined}
         data-highlight={hl ? hl.kind : undefined}
+        data-line={hl ? undefined : 'true'}
+        data-more={inView[i] ? undefined : 'true'}
         data-summarized={digest.summarized ? 'true' : 'false'}
       >
-        {/* The date stands in its own column, left of the rail,
-            so the eye can run straight down the record; the
-            content column stays clear for the callouts. Newest
-            first, so the ⚡ badge always hangs under the top date. */}
+        {/* The date stands in its own column, left of the rail, so the eye
+            can run straight down the record. */}
         <span className="tl-when">
           <span className="tl-date">{ev.date}</span>
           {isLatest(ev) && (
@@ -175,42 +286,59 @@ export default function DrillDown({ inst, onClose }) {
         <span className="tl-rail" aria-hidden="true">
           <span className="tl-dot" />
         </span>
-        <div className="tl-content">
-          {/* The kind is text, never colour alone: the box says
-              "this matters", the pill says why. */}
-          {hl && (
-            <span className="tl-tags">
-              <span className="tl-kind">
-                {HIGHLIGHT_LABELS[hl.kind] || hl.kind}
-              </span>
-            </span>
-          )}
-          <h4 className="tl-title">
-            <Lang>{digest.title}</Lang>
-          </h4>
-          {ev.source_url && (
-            <SourceLink href={ev.source_url} context={ev.date} />
-          )}
-          {/* The event opens on its title and source; the two supporting
-              bullets and the full note are one disclosure away. */}
-          <details className="tl-full">
-            <summary>
-              {digest.summarized ? 'Summary and full source note' : 'Summary'}
-            </summary>
-            <ul className="tl-points">
-              {digest.bullets.map((bullet, j) => (
-                <li key={j}>
-                  <Lang>{bullet}</Lang>
-                </li>
-              ))}
-            </ul>
-            {digest.summarized && (
-              <p>
-                <Lang>{ev.event}</Lang>
-              </p>
-            )}
-          </details>
-        </div>
+        {hl ? (
+          <div className="tl-content">
+            {/* Per marker: the kind (text, never colour alone), then its
+                reviewed label as the box's emphasised line. The digest title
+                follows at normal weight. */}
+            {markers[i].map((m, k) => (
+              <Fragment key={k}>
+                <span className="tl-tags">
+                  <span className="tl-kind">
+                    {HIGHLIGHT_LABELS[m.kind] || m.kind}
+                  </span>
+                </span>
+                {m.label && (
+                  <p className="tl-label">
+                    <Lang>{m.label}</Lang>
+                  </p>
+                )}
+              </Fragment>
+            ))}
+            <h4 className="tl-title">
+              <Lang>{digest.title}</Lang>
+            </h4>
+            {points}
+            <div className="tl-links">
+              {source}
+              {digest.summarized && (
+                <details className="tl-full">
+                  <summary>Full source note</summary>
+                  <p>
+                    <Lang>{ev.event}</Lang>
+                  </p>
+                </details>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="tl-content">
+            <details className="tl-full">
+              <summary>
+                <span className="tl-title">
+                  <Lang>{digest.title}</Lang>
+                </span>
+              </summary>
+              {points}
+              {digest.summarized && (
+                <p>
+                  <Lang>{ev.event}</Lang>
+                </p>
+              )}
+            </details>
+            {source}
+          </div>
+        )}
       </li>
     )
   }
@@ -241,12 +369,10 @@ export default function DrillDown({ inst, onClose }) {
               <FirmLink name={inst.name} />
             </h2>
             <StageBadge stage={inst.stage} size="lg" />
+            {STAGE_GLOSS[inst.stage] && (
+              <span className="modal-gloss">{STAGE_GLOSS[inst.stage]}</span>
+            )}
           </div>
-          {intro && (
-            <p className="modal-intro">
-              <Lang>{intro}</Lang>
-            </p>
-          )}
           <div className="modal-tags">
             <span>{TYPE_LABELS[inst.type] || inst.type}</span>
             {inst.region && (
@@ -298,6 +424,15 @@ export default function DrillDown({ inst, onClose }) {
                 — date a human last reviewed this classification
               </span>
             </span>
+            {keys.length > 0 && (
+              <>
+                <span className="card-dot">·</span>
+                <span className="key-count">
+                  <span className="key-mark" aria-hidden="true" />
+                  {keyEventsLabel(keys.length)}
+                </span>
+              </>
+            )}
             <span className="card-dot">·</span>
             <a href={institutionPath(inst.name)}>
               Page for this institution
@@ -308,69 +443,93 @@ export default function DrillDown({ inst, onClose }) {
           </div>
         </div>
 
-        {inst.use_cases?.length > 0 && (
-          <section className="modal-section use-cases-section">
-            <h3 className="modal-label">Use cases</h3>
-            <ul className="use-cases">
-              {inst.use_cases.map((u) => (
-                <li key={u}>
-                  <Lang>{u}</Lang>
-                </li>
-              ))}
+        {bullets && (
+          <section className="modal-section findings-section">
+            <h3 className="modal-label">
+              Findings{' '}
+              <span className="modal-label-count">{bullets.length}</span>
+            </h3>
+            <ul className="why-bullets">
+              {findings.items.map((b, i) => {
+                const { title, context } = summaryParts(b)
+                return (
+                  <li key={i}>
+                    <span className="why-label">{title}</span>{' '}
+                    <span>
+                      <Emph text={context} />
+                    </span>
+                  </li>
+                )
+              })}
             </ul>
+            {findings.limit && (
+              <p className="why-limit">
+                <span className="why-label">
+                  {summaryParts(findings.limit).title}
+                </span>{' '}
+                <span>
+                  <Lang>{findings.limit}</Lang>
+                </span>
+              </p>
+            )}
+            {keys.length > 0 && (
+              <nav className="key-jumps" aria-label="Key events">
+                <span className="key-jumps-label" aria-hidden="true">
+                  Key events
+                </span>
+                <ul>
+                  {keys.map(({ ev, i, hl }) => (
+                    <li key={i}>
+                      <button
+                        type="button"
+                        className="key-jump"
+                        onClick={() => jump(i)}
+                      >
+                        <span className="key-mark" aria-hidden="true" />
+                        <span className="key-jump-date">{ev.date}</span>{' '}
+                        <span className="key-jump-title">
+                          <Lang>
+                            {hl.label ||
+                              timelineSummaryFor(inst.name, ev).title}
+                          </Lang>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </section>
         )}
 
-        <section className="modal-section">
+        {inst.use_cases?.length > 0 && (
+          <section className="modal-section use-cases-section">
+            <h3 className="modal-label">Use cases</h3>
+            <UseCases key={inst.name} items={inst.use_cases} />
+          </section>
+        )}
+
+        <section className="modal-section timeline-section">
           <h3 className="modal-label">
             Timeline <span className="modal-label-count">{events.length}</span>
           </h3>
-          {events.length > 0 && (
-            <div className="tl-strip">
-              {/* One dot per event, oldest first; key evidence is larger. The
-                  sentence beside it says the same in words. */}
-              <span className="tl-strip-dots" aria-hidden="true">
-                {events.map((_, i) => (
-                  <i
-                    key={i}
-                    data-key={
-                      highlights[events.length - 1 - i] ? 'true' : undefined
-                    }
-                  />
-                ))}
-              </span>
-              <p className="modal-note">
-                {evidenceStripNote(
-                  highlights.filter(Boolean).length,
-                  events.length,
-                )}
-              </p>
-            </div>
-          )}
           {events.length === 0 ? (
             <p className="td-empty">No dated public events recorded yet.</p>
           ) : (
-            <ol className="timeline">
-              {events.slice(0, TIMELINE_PREVIEW).map(renderEvent)}
-              {events.length > TIMELINE_PREVIEW && (
-                <li className="tl-more">
-                  <details>
-                    <summary>
-                      Show all {events.length} events
-                      <span className="sr-only">
-                        {' '}
-                        ({events.length - TIMELINE_PREVIEW} older)
-                      </span>
-                    </summary>
-                    <ol className="tl-older">
-                      {events
-                        .slice(TIMELINE_PREVIEW)
-                        .map((ev, k) => renderEvent(ev, k + TIMELINE_PREVIEW))}
-                    </ol>
-                  </details>
-                </li>
-              )}
+            <ol className="timeline" data-all={showAll ? 'true' : undefined}>
+              {events.map(renderEvent)}
             </ol>
+          )}
+          {nMore > 0 && (
+            <button
+              type="button"
+              className="tl-more"
+              aria-expanded={showAll}
+              onClick={() => setAllFor(showAll ? null : inst.name)}
+            >
+              Show all {events.length} events
+              <span className="sr-only"> ({nMore} more)</span>
+            </button>
           )}
         </section>
 
@@ -418,42 +577,20 @@ export default function DrillDown({ inst, onClose }) {
           </section>
         )}
 
-        <section className="modal-section">
-          <h3 className="modal-label">Why this stage</h3>
-          {bullets ? (
-            <>
-              <ul className="why-bullets">
-                {bullets.map((b, i) => {
-                  const { title, context } = summaryParts(b, i)
-                  return (
-                    <li key={i}>
-                      <strong>{title}</strong>
-                      <span>
-                        <Lang>{context}</Lang>
-                      </span>
-                    </li>
-                  )
-                })}
-              </ul>
-            </>
-          ) : null}
+        <section className="modal-section why-section">
           <details className="why-full">
-            <summary>Full reviewed rationale</summary>
+            <summary>Why this stage</summary>
             <p className="modal-rationale">
               <Lang>{inst.rationale}</Lang>
             </p>
           </details>
-          {inst.footnote && (
-            <details className="why-full scope-full">
-              <summary>Scope note</summary>
-              <div className="modal-footnote">
-                <p>
-                  <Lang>{inst.footnote}</Lang>
-                </p>
-              </div>
-            </details>
-          )}
         </section>
+
+        {intro && (
+          <p className="modal-intro">
+            <Lang>{intro}</Lang>
+          </p>
+        )}
       </div>
     </div>
   )

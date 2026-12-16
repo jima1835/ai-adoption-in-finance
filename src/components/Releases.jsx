@@ -8,17 +8,17 @@ const REPO = 'https://github.com/jima1835/ai-adoption-in-finance'
 // next release, replace this one object (every fact in it comes from that
 // release's CHANGELOG.md section, every count checked against data/).
 const FEATURE = {
-  version: '1.5.0',
-  date: '2026-12-12',
-  dateLabel: '12 December 2026',
-  changelogAnchor: '150---2026-12-12',
+  version: '1.6.0',
+  date: '2026-12-15',
+  dateLabel: '15 December 2026',
+  changelogAnchor: '160---2026-12-15',
   summary:
-    'The corpus snapshot frozen on 11 December 2026 for the blind re-code: eight more institutions, proprietary trading firms as their own type, and key evidence marked on each timeline.',
+    'A home page with two findings, the stages and region map, a chart of the AI tools institutions name and the island map; redesigned institution cards and detail view. The corpus frozen at 1.5.0 is unchanged.',
   highlights: [
-    { figure: '119', label: 'institutions classified, up from 111' },
-    { figure: '547', label: 'dated public events' },
-    { figure: '6', label: 'proprietary trading firms, now their own type' },
-    { figure: '99', label: 'events marked as key evidence on the timelines' },
+    { figure: '79', label: 'of 119 name an AI tool in use or piloting' },
+    { figure: '186', label: 'key events marked, up from 99' },
+    { figure: '116', label: 'of 119 institutions with a key event' },
+    { figure: '547', label: 'dated public events, as frozen at 1.5.0' },
   ],
 }
 
@@ -29,6 +29,16 @@ const RECENT = 3
 // of what mattered in it, written by hand as 2–5 short bullets. CHANGELOG.md in the repository is
 // the full record; this page summarises it and is updated alongside it.
 const RELEASES = [
+  {
+    version: '1.6.0',
+    date: '2026-12-15',
+    notes: [
+      'A home page: two findings, the stages and region map, a chart of AI tools institutions name on the public record, and the island map with a seventh place, Limitations.',
+      'The dashboard moves to #/dashboard.',
+      'Key events for 116 of 119 institutions.',
+      'No row or stage changed.',
+    ],
+  },
   {
     version: '1.5.0',
     date: '2026-12-12',

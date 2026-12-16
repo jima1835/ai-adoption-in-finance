@@ -5,7 +5,9 @@
 // through one master gain; the place sounds go through a +9 dB stage on top
 // of it so they sit clearly over the background music (startMusic /
 // stopMusic, at the end), which plays while sound is on. Every sound fades in
-// and out so nothing clicks.
+// and out so nothing clicks. A context the browser has suspended (or Safari
+// has 'interrupted') is resumed on Sound on, on each place sound and on the
+// reader's taps and keys while sound is on.
 
 const MASTER = 0.125 // ≈ -18 dBFS
 const PLACE_LIFT = 2.83 // +9 dB for the place sounds, over the music
@@ -37,11 +39,31 @@ let placeBus = null
 let noise = null
 let current = null
 
-// Called from the "Sound on" click. Returns false where Web Audio is missing.
+// On an iPhone the ringer switch mutes Web Audio in the default audio session;
+// 'playback' plays through it but pauses other apps' audio, hence the reset to
+// 'auto' when the music stops. Safari 16.4+ only; elsewhere this does nothing.
+function setSession(type) {
+  try {
+    const s = navigator.audioSession
+    if (s && s.type !== type) s.type = type
+  } catch {
+    /* no audio session API */
+  }
+}
+
+// Resume the context if the browser has suspended it or Safari has
+// 'interrupted' it; a refused resume() is ignored.
+function wake() {
+  if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {})
+}
+
+// Called from the "Sound on" click. Returns false where Web Audio is missing
+// (old Safari's webkitAudioContext is not used: its connect() does not chain).
 export function enableSound() {
   if (typeof window === 'undefined') return false
-  const AC = window.AudioContext || window.webkitAudioContext
+  const AC = window.AudioContext
   if (!AC) return false
+  setSession('playback')
   if (!ctx) {
     ctx = new AC()
     master = ctx.createGain()
@@ -62,7 +84,7 @@ export function enableSound() {
     const d = noise.getChannelData(0)
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
   }
-  if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+  wake()
   return true
 }
 
@@ -341,6 +363,7 @@ const SOUNDS = {
 export function playPlace(key, { variant } = {}) {
   const make = SOUNDS[key]
   if (!ctx || !make) return null
+  wake()
   stopSound()
   const t = ctx.currentTime + 0.01
   const voice = ctx.createGain()
@@ -392,7 +415,9 @@ const PHRASE_GAP = 3
 const STEP = 60 / BPM / 4 // one sixteenth
 const MUSIC_LEVEL = 2.9 // the bus, before the master gain
 const FADE_UP = 1.5
-const LOOKAHEAD = 0.1
+// Notes are scheduled this far ahead, so a main-thread stall of up to ~0.28s
+// drops nothing.
+const LOOKAHEAD = 0.3
 const TICK_MS = 25
 
 const midi = (n) => 440 * 2 ** ((n - 69) / 12)
@@ -404,7 +429,10 @@ const CHORDS = [
   [45, [55, 60, 64, 67], [60, 64, 67, 72]], // Am7: G C E G / C E G C
 ]
 
-let music = null // { bus, bed, timer, step, next, end }
+// `end` is set from stopMusic() until the music is back up or let go of:
+// the bus is fading to, or sitting at, 0. `endGen` is the musicGen it was
+// armed in.
+let music = null // { bus, swell, bed, timer, step, phrase, next, end, endGen }
 // Bumped by every startMusic(): a stop armed before it can never fire after.
 let musicGen = 0
 let musicWanted = false
@@ -542,6 +570,7 @@ function musicStep(bus, fire, step, at, phrase) {
 // it).
 export function startMusic() {
   if (!ctx) return false
+  setSession('playback')
   musicGen += 1
   musicWanted = true
   const gen = musicGen
@@ -609,17 +638,37 @@ export function startMusic() {
     tick()
   }
   // If the context comes (back) to 'running' later, e.g. after an iOS
-  // interruption or a resume() that failed, start the music then. The
-  // generation guard in go() keeps it to one scheduler.
+  // interruption or a resume() that failed or never settled (WebKit leaves a
+  // blocked one pending), start the music then, or bring it back up if a
+  // stop faded it out meanwhile. The generation guard in go() keeps it to one
+  // scheduler.
   if (!stateHook) {
     stateHook = () => {
-      if (ctx.state === 'running' && musicWanted && !music) startMusic()
+      if (ctx.state === 'running' && musicWanted && (!music || music.end))
+        startMusic()
     }
     ctx.addEventListener?.('statechange', stateHook)
   }
-  if (ctx.state === 'running') go()
-  else ctx.resume().then(go, () => {})
+  if (ctx.state === 'running') {
+    go()
+    checkClock(gen)
+  } else ctx.resume().then(go, () => {})
   return true
+}
+
+// WebKit can leave a context 'running' with its clock stopped after the tab
+// was in the background. If the clock has not moved 0.4s after a start,
+// suspend and resume the context once, which restarts it.
+function checkClock(gen) {
+  const t0 = ctx.currentTime
+  setTimeout(() => {
+    if (gen !== musicGen || !musicWanted || ctx.state !== 'running') return
+    if (ctx.currentTime !== t0) return
+    ctx
+      .suspend()
+      .then(() => ctx.resume())
+      .catch(() => {})
+  }, 400)
 }
 
 // One phrase's swell, from its start `at`: fade in (not on the first, which
@@ -640,24 +689,35 @@ function phraseSwell(m, at, first) {
 }
 
 // Fade the music out over `fade` seconds, then stop its timer and bed and
-// let go of its bus. Notes already scheduled end on their own.
+// let go of its bus, and hand the audio session back. Notes already
+// scheduled end on their own.
 export function stopMusic(fade = 1) {
   musicWanted = false
   if (stateHook) {
     ctx.removeEventListener?.('statechange', stateHook)
     stateHook = null
   }
-  if (!music || !ctx) return
+  if (!music || !ctx) {
+    setSession('auto')
+    return
+  }
   const m = music
-  if (m.end) return // already fading out; let that fade finish
+  // Already fading out; let that fade finish. A fade armed before a
+  // startMusic() that is still waiting on resume() will not let go of the
+  // music, so this stop arms its own.
+  if (m.end && m.endGen === musicGen) return
+  clearTimeout(m.end)
   const t = ctx.currentTime
   m.bus.gain.cancelScheduledValues(t)
   m.bus.gain.setValueAtTime(m.bus.gain.value, t)
   m.bus.gain.linearRampToValueAtTime(0, t + fade)
   const gen = musicGen
+  m.endGen = gen
   m.end = setTimeout(
     () => {
-      // A startMusic() since this stop was armed keeps the music playing.
+      // A startMusic() since this stop was armed keeps the music: it has
+      // brought the bus back up, or the statechange hook will once the
+      // context runs.
       if (gen !== musicGen || music !== m) return
       clearTimeout(m.timer)
       try {
@@ -667,6 +727,7 @@ export function stopMusic(fade = 1) {
       }
       setTimeout(() => m.bus.disconnect(), 1500)
       music = null
+      setSession('auto')
     },
     fade * 1000 + 50,
   )
@@ -698,16 +759,21 @@ function unduckMusic(t) {
 // With sound on, a minute with no activity from the reader turns it all off:
 // the music fades over 2s, a playing place sound fades, and every onIdle()
 // listener hears about it (AboutMap.jsx turns its Sound toggle off and says
-// so). The minute keeps counting in a hidden tab and on other pages.
+// so). The minute keeps counting in a hidden tab and on other pages. While
+// it watches, a tap, click or key also resumes a context the browser has
+// suspended: Safari lets a resume() through only inside such a gesture, and
+// on touch screens that is pointerup and touchend rather than the start.
 
 const IDLE_MS = 60000
 const IDLE_EVENTS = [
   'pointerdown',
+  'pointerup',
   'pointermove',
   'keydown',
   'wheel',
   'scroll',
   'touchstart',
+  'touchend',
 ]
 let idleTimer = null
 let idleWatching = false
@@ -729,7 +795,7 @@ function idleActivity(e) {
     const now = Date.now()
     if (now - lastMove < 1000) return
     lastMove = now
-  }
+  } else if (e.type !== 'wheel' && e.type !== 'scroll') wake()
   idleBump()
 }
 

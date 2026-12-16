@@ -4,7 +4,9 @@
 
 **A public, sourced classification of where major institutional investors sit on AI adoption right now** — pensions, sovereign-wealth funds, endowments, asset managers, hedge funds and proprietary trading firms. Every row is drafted by an AI research agent from public evidence, and **every row is verified by a human before it publishes**. The rate at which those two disagree is published too.
 
-### → [**View the live dashboard**](https://ai-adoption-in-finance.org/) ←
+### → [**View the live dashboard**](https://ai-adoption-in-finance.org/#/dashboard) ←
+
+The [home page](https://ai-adoption-in-finance.org/) gives the headline findings, the stages and region map, and a chart of the AI tools institutions name on the public record. The dashboard, at `#/dashboard`, holds every institution with its stage, timeline and sources.
 
 ---
 
@@ -92,14 +94,16 @@ Everything the dashboard runs on is tracked in this repo:
 | `data/rereads.jsonl` | **Re-read passes.** One record per re-check of reviewed rows against the evidence already on them: scope, direction checked, who drafted the change cards, and every decision. Filed by the reviewer; corrections, never transitions. |
 | `data/stage_definitions.json` | The shared stage reference, so the site and the docs cannot drift apart. |
 | `data/translations.json` | English renderings of the CJK evidence runs, consulted at render time. The stored evidence is never rewritten. |
-| `data/summaries.json`, `data/event_summaries.json`, `data/descriptions.json`, `data/highlights.json`, `data/homepages.json`, `data/publishers.json` | Presentation-layer derivations, written after review and never rewriting the evidence: bulleted digests of reviewed rationales; a short title and bullets for every dated event, keyed on the exact event text; one-line intros; the few events per row worth a marker; firm homepages taken from own-domain evidence URLs; publisher labels behind source links. |
+| `data/summaries.json`, `data/event_summaries.json`, `data/descriptions.json`, `data/highlights.json`, `data/homepages.json`, `data/publishers.json` | Presentation-layer derivations, written after review and never rewriting the evidence: bulleted digests of reviewed rationales; a short title and bullets for every dated event, keyed on the exact event text; one-line intros; the key events per row worth a marker; firm homepages taken from own-domain evidence URLs; publisher labels behind source links. |
+| `data/tools.json` | **AI tools named on the public record.** One tag per (event, tool) that a reviewed event names, with what the event says about the tool (in use, piloting, evaluating, restricted) and who says it, keyed on the exact event text and approved by the maintainer. Shape in `schemas/tools.schema.json`. The home-page chart counts institutions per tool group as "N of 119 name it on the public record": not a market share, and one institution can name several. |
 | `data/feed.json`, `data/seen_urls.json` | The monitoring stream and its dedup ledger. |
 
 Stage **transitions** are appended to `data/transitions.jsonl` when a reviewer approves a stage change — dated by the *triggering evidence*, never by the review date. The log starts empty and fills prospectively; a panel dated by review sessions would measure the reviewer's calendar rather than the sector.
 
 Every classified row also has a static page at `/institutions/<name>/` (index at
 [`/institutions/`](https://ai-adoption-in-finance.org/institutions/)), readable without
-JavaScript and built from the reviewed fields only.
+JavaScript and built from the reviewed fields only. It also carries the row's scope footnote, folded, which the
+dashboard's detail view does not show.
 
 The AI-leadership roles module shipped in v1.1.0 is withdrawn from this release and will return in a later one.
 
@@ -185,7 +189,7 @@ Row construction happens in a gitignored `local/` directory that never leaves th
 
 ## Status
 
-Maintained. Releases follow [Semantic Versioning](https://semver.org/), each is recorded in [CHANGELOG.md](CHANGELOG.md) and archived on Zenodo under the concept DOI above ([`CITATION.cff`](CITATION.cff) says how to cite it). Every public data file is validated against a JSON Schema in `schemas/`, and CI runs the test suite, the linters and a site build on every push to `main` and every pull request. The current release is **v1.5.0**: 119 institutions, every one reviewed by a human. The corpus is frozen for the blind re-code ([METHODOLOGY.md](METHODOLOGY.md), §6), so reviewer approvals of public changes are paused until the re-code is recorded. **Not built:** scheduled runs of the monitoring engine (`monitor.py` runs only by hand), and the "Recent Signals" panel in the UI (`data/feed.json` exists; it is not rendered).
+Maintained. Releases follow [Semantic Versioning](https://semver.org/), each is recorded in [CHANGELOG.md](CHANGELOG.md) and archived on Zenodo under the concept DOI above ([`CITATION.cff`](CITATION.cff) says how to cite it). Every public data file is validated against a JSON Schema in `schemas/`, and CI runs the test suite, the linters and a site build on every push to `main` and every pull request. The current release is **v1.6.0**: 119 institutions, every one reviewed by a human, unchanged from v1.5.0. The corpus is frozen for the blind re-code ([METHODOLOGY.md](METHODOLOGY.md), §6), so reviewer approvals of public changes are paused until the re-code is recorded. **Not built:** scheduled runs of the monitoring engine (`monitor.py` runs only by hand), and the "Recent Signals" panel in the UI (`data/feed.json` exists; it is not rendered).
 
 ## Independence
 
@@ -245,7 +249,7 @@ Built by Jiajun Ma — [github.com/jima1835](https://github.com/jima1835).
 For questions and inquiries, please contact info[at]ai-adoption-in-finance.org.
 
 ## Publications
-- **Forthcoming, December 2026** — Ma, J. *AI on the Public Record: Asset Owners and Managers Compared*. Working paper, to be posted on SSRN. Its figures are computed on release v1.5.0.
+- **Forthcoming, December 2026** — Ma, J. *AI on the Public Record: What 132 institutional investors disclose about their own use of AI*. Working paper, to be posted on SSRN. Its figures are computed on release v1.5.0.
 - **2026-11-06** — Ma, J. *Publish the Disagreement: Instrumented Human Verification in an Agentic Research Pipeline*. Proceedings of the AAAI Symposium Series 10(1): 339–343. Argues that an agentic research pipeline should publish its human–agent disagreement record, with this corpus as the worked example; its figures are those of release v1.1.0 ([doi:10.5281/zenodo.22847558](https://doi.org/10.5281/zenodo.22847558)). [doi:10.1609/aaaiss.v10i1.43424](https://doi.org/10.1609/aaaiss.v10i1.43424)
 
 ## Public comments and submissions

@@ -10,6 +10,12 @@ anything outside it is a hard ERROR rather than a silent pass — a schema that
 quietly validates nothing is worse than no schema at all, because it reads like
 a guarantee.
 
+Optional files (OPTIONAL below) may be absent: data/tools.json is a
+presentation-layer file the site simply does not render without. When it is
+present it is also checked against data/institutions.json (check_tools): every
+tag must resolve to exactly one event by its exact key, and every tool, group,
+status and voice it uses must be declared in the file itself.
+
 Known: data/institutions.json currently reports one error (an undocumented key
 on the GIC row). That is real, is tracked as a strict xfail in
 tests/test_schemas.py, and leaves with the next data release. The validator has
@@ -32,6 +38,9 @@ SUPPORTED = {
     "type", "properties", "required", "additionalProperties",
     "items", "enum", "pattern", "minLength", "minItems",
 }
+# additionalProperties may be false (no undocumented keys) or a schema that
+# every key not listed in properties must match (a map such as tools.json's
+# "tools"); any other value is refused like an unknown keyword.
 
 TYPES = {
     "object": dict,
@@ -52,7 +61,10 @@ FILES = [
     ("rereads.jsonl", "rereads.schema.json", "jsonl"),
     ("first_review.jsonl", "first_review.schema.json", "jsonl"),
     ("prompt_versions.jsonl", "prompt_versions.schema.json", "jsonl"),
+    ("tools.json", "tools.schema.json", "json"),
 ]
+# Files that may be absent: the feature they feed does not render without them.
+OPTIONAL = {"tools.json"}
 
 
 class SchemaUnsupported(Exception):
@@ -98,9 +110,15 @@ def validate(value, schema, where="$"):
         for key in schema.get("required", []):
             if key not in value:
                 errors.append(f"{where}: missing required {key!r}")
-        if schema.get("additionalProperties") is False:
+        extra = schema.get("additionalProperties", True)
+        if extra is False:
             for key in set(value) - set(props):
                 errors.append(f"{where}: undocumented key {key!r}")
+        elif isinstance(extra, dict):
+            for key in sorted(set(value) - set(props)):
+                errors += validate(value[key], extra, f"{where}.{key}")
+        elif extra is not True:
+            raise SchemaUnsupported(f"{where}: additionalProperties must be a bool or a schema")
         for key, sub in props.items():
             if key in value:
                 errors += validate(value[key], sub, f"{where}.{key}")
@@ -116,7 +134,7 @@ def validate_file(data_name, schema_name, kind):
     """Errors for one data file, each prefixed with the file name."""
     path = DATA / data_name
     if not path.exists():
-        return [f"{data_name}: missing"]
+        return [] if data_name in OPTIONAL else [f"{data_name}: missing"]
     schema = _load_schema(schema_name)
     text = path.read_text(encoding="utf-8")
 
@@ -140,10 +158,68 @@ def validate_file(data_name, schema_name, kind):
     return [f"{data_name} {e}" for e in validate(value, schema)]
 
 
+def check_tools(rows, doc):
+    """Cross-file errors for a tools.json document against institutions rows.
+
+    A tag must resolve to exactly one event by the exact tuple (institution,
+    date, source_url, event text == source_note) — the front end matches the
+    same way and silently drops a tag that does not — and may use only tools,
+    groups, statuses and voices the document declares. Returns error strings;
+    empty means every tag renders."""
+    events = {}
+    for r in rows:
+        for e in r.get("events") or []:
+            key = (r.get("name"), e.get("date"), e.get("source_url"), e.get("event"))
+            events[key] = events.get(key, 0) + 1
+    tools, groups = doc.get("tools") or {}, doc.get("groups") or {}
+    statuses, voices = set(doc.get("status_values") or []), set(doc.get("voice_values") or [])
+    errors = [f"tools.{tid}: group {t.get('group')!r} not declared in groups"
+              for tid, t in tools.items() if t.get("group") not in groups]
+    seen = set()
+    for i, tag in enumerate(doc.get("tags") or []):
+        where = f"tags[{i}] {tag.get('institution')} | {tag.get('date')} | {tag.get('tool')}"
+        key = (tag.get("institution"), tag.get("date"),
+               tag.get("source_url"), tag.get("source_note"))
+        hits = events.get(key, 0)
+        if hits == 0:
+            errors.append(f"{where}: orphan, no event matches "
+                          "(institution, date, source_url, source_note)")
+        elif hits > 1:
+            errors.append(f"{where}: {hits} events share this key")
+        if tag.get("tool") not in tools:
+            errors.append(f"{where}: tool {tag.get('tool')!r} not declared in tools")
+        if tag.get("status") not in statuses:
+            errors.append(f"{where}: status {tag.get('status')!r} not in status_values")
+        if tag.get("voice") not in voices:
+            errors.append(f"{where}: voice {tag.get('voice')!r} not in voice_values")
+        if (key, tag.get("tool")) in seen:
+            errors.append(f"{where}: duplicate tag for this event and tool")
+        seen.add((key, tag.get("tool")))
+    return errors
+
+
+def validate_tools_references():
+    """check_tools over the real files; [] when data/tools.json is absent."""
+    path = DATA / "tools.json"
+    if not path.exists():
+        return []
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        rows = json.loads((DATA / "institutions.json").read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return []  # reported as unparseable by validate_file
+    return [f"tools.json {e}" for e in check_tools(rows, doc)]
+
+
 def main():
     failures = 0
     for data_name, schema_name, kind in FILES:
         errors = validate_file(data_name, schema_name, kind)
+        if data_name == "tools.json" and not errors:
+            errors = validate_tools_references()
+        if data_name in OPTIONAL and not (DATA / data_name).exists():
+            print(f"{data_name:<24} absent (optional)")
+            continue
         status = "ok" if not errors else f"{len(errors)} error(s)"
         print(f"{data_name:<24} {status}")
         for e in errors:

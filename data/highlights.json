@@ -1,9 +1,10 @@
 {
-  "_readme": "Presentation-layer lookup: which timeline events the drill-down renders as a callout, and why. An event is keyed by (institution, date, source_url) — the three fields the reviewed record already carries — so this file never modifies institutions.json and a key that no longer resolves is simply not rendered. `kind` is one of the three in `kinds`; `label` is a ≤12-word lead that names the concrete disclosure. Importance is an editorial reading for the page, not a methodology field: it never feeds the stage.",
+  "_readme": "Presentation-layer lookup: which timeline events the drill-down renders as a callout, and why. An event is keyed by (institution, date, source_url) — the three fields the reviewed record already carries — so this file never modifies institutions.json and a key that no longer resolves is simply not rendered. `kind` is one of the four in `kinds`; `label` is a ≤12-word lead that names the concrete disclosure. Importance is an editorial reading for the page, not a methodology field: it never feeds the stage.",
   "kinds": {
     "tool": "a named internal tool, platform or agent system launched, rolled out, or reported in production",
     "metric": "a specific disclosed number about the firm's own AI adoption, usage, performance or savings",
-    "capital": "an AI or ML system running live investment capital, with the amount or fund named"
+    "capital": "an AI or ML system running live investment capital, with the amount or fund named",
+    "basis": "a reviewed event that the institution's own rationale names as a ground for its stage, where no tool, metric or capital marker applies"
   },
   "highlights": [
     {
@@ -698,6 +699,615 @@
       "source_url": "https://www.robeco.com/files/docm/docu-202606-robeco-ace-in-credit-research.pdf",
       "kind": "tool",
       "label": "ACE, in-house AI platform for investments"
+    },
+    {
+      "institution": "ADIA (Abu Dhabi Investment Authority)",
+      "date": "2026-09-10",
+      "source_url": "https://www.adia.ae/en/pr/2025/pdf/ADIA%20Annual%20Review%202025_FINAL.pdf",
+      "kind": "basis",
+      "label": "2025 Review: Real Estate piloting unnamed AI tools (company claim)"
+    },
+    {
+      "institution": "AP Pension",
+      "date": "2026-04-16",
+      "source_url": "https://appension.dk/globalassets/content_mz/filer-pdf/regnskaber/arsregnskaber/2025/arsrapport-ap-pension-livsforsikringsaktieselskab.pdf",
+      "kind": "basis",
+      "label": "Annual report: unnamed AI rollout and training; board committee covers AI"
+    },
+    {
+      "institution": "Australian Retirement Trust",
+      "date": "2024-10-31",
+      "source_url": "https://cdne.australianretirementtrust.com.au/media/project/art/publicweb/pdfs/annual-reports/annual-report-2023-24.pdf",
+      "kind": "basis",
+      "label": "Annual report: governance group formed to allow piloting AI initiatives"
+    },
+    {
+      "institution": "Australian Retirement Trust",
+      "date": "2026-11-30",
+      "source_url": "https://www.itnews.com.au/news/australian-retirement-trust-pilots-ai-for-call-quality-assurance-checks-630524",
+      "kind": "basis",
+      "label": "Contact-centre AI quality-assurance pilot run, now paused (company account)"
+    },
+    {
+      "institution": "Aware Super",
+      "date": "2023",
+      "source_url": "https://www.cio.com/awardee/642632/richard-exton.html",
+      "kind": "basis",
+      "label": "AI identifies member data in documents on Catalyst platform (awards profile)"
+    },
+    {
+      "institution": "Aware Super",
+      "date": "2026-09",
+      "source_url": "https://aware.com.au/content/dam/aware/au/en/documents/member/reports/annual-reports/2026/Aware-Super-Governance-Report-2026.pdf",
+      "kind": "basis",
+      "label": "Governance Report: AI overseen by management council, board committee and Board"
+    },
+    {
+      "institution": "Dacheng Fund Management",
+      "date": "2025-03-05",
+      "source_url": "https://www.21jingji.com/article/20250305/696d0c01db4dc5c2ca517ab0c5f260c4.html",
+      "kind": "basis",
+      "label": "Census lists Dacheng among managers with DeepSeek models privately deployed"
+    },
+    {
+      "institution": "Dacheng Fund Management",
+      "date": "2026-08-16",
+      "source_url": "https://www.chnfund.com/article/ARa8b273a6-b86e-9558-ae0f-3a231b97db93",
+      "kind": "basis",
+      "label": "Roundup: rising research-system spend; enterprise agent architecture framed as future"
+    },
+    {
+      "institution": "Flow Traders",
+      "date": "2026-07-30",
+      "source_url": "https://www.flowtraders.com/media/3l4fhfyk/half-year-report-2026_final.pdf",
+      "kind": "basis",
+      "label": "Half-year report: AI increasingly embedded; AI division live in 2027"
+    },
+    {
+      "institution": "Flow Traders",
+      "date": "2026-03",
+      "source_url": "https://www.flowtraders.com/media/itid3d0e/flow-traders-annual-report-2025.pdf",
+      "kind": "basis",
+      "label": "Annual report: quant research uses ML and AI to test trading concepts"
+    },
+    {
+      "institution": "Gates Foundation",
+      "date": "2023-03",
+      "source_url": "https://www.gatesfoundation.org/ideas/articles/artificial-intelligence-ai-development-principles",
+      "kind": "basis",
+      "label": "Internal Global AI Task Force established to coordinate AI's role"
+    },
+    {
+      "institution": "Gates Foundation",
+      "date": "2026-08-10",
+      "source_url": "https://gatesfoundation.wd1.myworkdayjobs.com/Gates/job/Seattle-WA/Senior-AI-Engineer_B021690-2",
+      "kind": "basis",
+      "label": "Requisition: AI-first knowledge team builds conversational AI platform for employees"
+    },
+    {
+      "institution": "IMCO (Investment Management Corporation of Ontario)",
+      "date": "2024",
+      "source_url": "https://www.imcoinvest.com/static-assets/pdf/2024/imco-annual-report-2024.pdf",
+      "kind": "basis",
+      "label": "2024 report: over 70 GenAI use cases listed for a roadmap"
+    },
+    {
+      "institution": "Ilmarinen",
+      "date": "2024-02-29",
+      "source_url": "https://www.ilmarinen.fi/ajankohtaista/uutiset-ja-tiedotteet/2024/miten-kayttaa-tekoalya-vastuullisesti/",
+      "kind": "basis",
+      "label": "Five responsible-AI principles published; AI-development director named"
+    },
+    {
+      "institution": "Ilmarinen",
+      "date": "2025-02",
+      "source_url": "https://www.ilmarinen.fi/media_global/liitepankki/ilmarinen/taloudellisia-tietoja/toimintakertomus-ja-tilinpaatos/tp24/ilmarinen_report_on_operations_2024.pdf",
+      "kind": "basis",
+      "label": "2024 report: AI working group; some use cases in production (company claim)"
+    },
+    {
+      "institution": "Insight Partners",
+      "date": "2026-03-31",
+      "source_url": "https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1037700",
+      "kind": "basis",
+      "label": "Form ADV: piloting AI-driven enhancements to diligence (company claim)"
+    },
+    {
+      "institution": "Insight Partners",
+      "date": "2026-10-06",
+      "source_url": "https://www.youtube.com/watch?v=iz8E4LRy85I",
+      "kind": "basis",
+      "label": "Parekh: about 10 engineers build AI products; analysts get AI sourcing tool"
+    },
+    {
+      "institution": "MacArthur Foundation",
+      "date": "2026-09-23",
+      "source_url": "https://www.macfound.org/about/our-policies/artificial-intelligence",
+      "kind": "basis",
+      "label": "Board committee approves revised AI policy with AI Steering Committee"
+    },
+    {
+      "institution": "MacArthur Foundation",
+      "date": "2026-02-12",
+      "source_url": "https://www.macfound.org/press/perspectives/creativity-and-learning-with-ai",
+      "kind": "basis",
+      "label": "Post names staff AI uses; survey says most saved time"
+    },
+    {
+      "institution": "Nest (National Employment Savings Trust)",
+      "date": "2026",
+      "source_url": "https://assets.publishing.service.gov.uk/media/6a4b99f38effd97622f53d94/nest_cara_25_to_26_print.pdf",
+      "kind": "basis",
+      "label": "Board members briefed or trained on AI among other topics"
+    },
+    {
+      "institution": "Nest (National Employment Savings Trust)",
+      "date": "2025",
+      "source_url": "https://nestpensions.org.uk/schemeweb/dam/nestlibrary/members-panel-annual-report-2024-25.pdf",
+      "kind": "basis",
+      "label": "Members' Panel names AI a topic for future discussion"
+    },
+    {
+      "institution": "Penghua Fund Management",
+      "date": "2025-12-24",
+      "source_url": "https://finance.sina.com.cn/roll/2025-12-24/doc-inhcxctf9757294.shtml",
+      "kind": "tool",
+      "label": "TA fund-clearing system Alpha goes live with in-house large model (company claim)"
+    },
+    {
+      "institution": "Penghua Fund Management",
+      "date": "2026-02-09",
+      "source_url": "https://epaper.cs.com.cn/zgzqb/images/2026-02/09/J06/zqXB0409.pdf",
+      "kind": "basis",
+      "label": "Research-assistant agent and compliance-review agents reported in use (company claim)"
+    },
+    {
+      "institution": "Victory Capital",
+      "date": "2026-02-26",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1570827/000119312526077057/vctr-20251231.htm",
+      "kind": "basis",
+      "label": "FY2025 10-K: uses and is expanding ML and AI in research"
+    },
+    {
+      "institution": "Victory Capital",
+      "date": "2026-03-27",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1570827/000119312526127653/vctr-20260325.htm",
+      "kind": "basis",
+      "label": "Proxy credits legal chief with evolving the firm's AI-use framework"
+    },
+    {
+      "institution": "Aberdeen Group (abrdn)",
+      "date": "2026-07-29",
+      "source_url": "https://www.aberdeenplc.com/docs?documentid=AA-280726-211102-9",
+      "kind": "metric",
+      "label": "Usage up 2x since November 2025; one hour saved per user daily"
+    },
+    {
+      "institution": "Aberdeen Group (abrdn)",
+      "date": "2024-07-03",
+      "source_url": "https://www.aberdeenplc.com/en-gb/news/all-news/abrdn-and-university-of-edinburgh-join-forces-to-develop-ai-investment-tool",
+      "kind": "basis",
+      "label": "Research-companion project to run under existing AI Governance Framework"
+    },
+    {
+      "institution": "Amova Asset Management (formerly Nikko Asset Management)",
+      "date": "2026-07-27",
+      "source_url": "https://global.amova-am.com/docs/default-source/default-document-library/pdf/esg/sustainability-report-2026.pdf",
+      "kind": "basis",
+      "label": "Sustainability Report names firmwide Accelerated AI Initiative and AI ambassadors"
+    },
+    {
+      "institution": "Amova Asset Management (formerly Nikko Asset Management)",
+      "date": "2025-10-30",
+      "source_url": "https://www.amova-am.com/files/pages/about/pdf/esg/AmovaAM_Sustainability_Report_2026_JP.pdf",
+      "kind": "basis",
+      "label": "CIO cites in-house AI solutions supporting investment decisions (company claim)"
+    },
+    {
+      "institution": "Apollo Global Management",
+      "date": "2026-02-25",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000013/apo-20251231.htm",
+      "kind": "basis",
+      "label": "10-K: staff can use internal generative-AI apps; usage policies expected"
+    },
+    {
+      "institution": "Apollo Global Management",
+      "date": "2026-05-28",
+      "source_url": "https://www.youtube.com/watch?v=KyOljKI7kqY",
+      "kind": "metric",
+      "label": "ETL migration: 95% of code AI-generated, live after three weeks"
+    },
+    {
+      "institution": "AustralianSuper",
+      "date": "2023",
+      "source_url": "https://news.microsoft.com/source/asia/features/a-super-advantage-how-australiansuper-is-enhancing-member-outcomes-by-boosting-productivity-and-cybersecurity-with-ai/",
+      "kind": "metric",
+      "label": "Copilot early-access trial grows from 100 planned to ~260 users (vendor account)"
+    },
+    {
+      "institution": "AustralianSuper",
+      "date": "2024-03-19",
+      "source_url": "https://news.microsoft.com/source/asia/features/a-super-advantage-how-australiansuper-is-enhancing-member-outcomes-by-boosting-productivity-and-cybersecurity-with-ai/",
+      "kind": "basis",
+      "label": "AI Governance Forum and AI engineering team described (vendor account)"
+    },
+    {
+      "institution": "CalSTRS",
+      "date": "2026-09-24",
+      "source_url": "https://www.calstrs.com/files/5b5f8440e/TRB+2026-11+Item+09b.00.pdf",
+      "kind": "basis",
+      "label": "Board approves AI governance principles covering staff and board AI use"
+    },
+    {
+      "institution": "CalSTRS",
+      "date": "2025-07",
+      "source_url": "https://www.top1000funds.com/2025/07/change-management-in-action-calstrs-lays-out-how-its-integrating-ai/",
+      "kind": "basis",
+      "label": "GenAI policy, cost-benefit analysis and use-case pipeline presented to board"
+    },
+    {
+      "institution": "Capital Group",
+      "date": "2026-12-02",
+      "source_url": "https://www.prnewswire.com/news-releases/as-ai-becomes-the-new-front-door-for-advisors-capital-group-brings-its-leading-insights-into-claude-302955022.html",
+      "kind": "tool",
+      "label": "Claude Cowork rolled out to investment professionals; engineers use Claude Code"
+    },
+    {
+      "institution": "Capital Group",
+      "date": "2025",
+      "source_url": "https://www.capitalgroup.com/individual/pdf/shareholder/MFGEOT-119-1073155.pdf",
+      "kind": "basis",
+      "label": "Statement sets four guiding pillars for AI in its hiring process"
+    },
+    {
+      "institution": "D. E. Shaw & Co.",
+      "date": "2026-11-14",
+      "source_url": "https://www.thestar.com.my/business/business-news/2026/11/14/hedge-fund-pioneer-tweaks-playbook",
+      "kind": "basis",
+      "label": "Bloomberg: firm built technology replicating pod-shop research workflow"
+    },
+    {
+      "institution": "D. E. Shaw & Co.",
+      "date": "2026-10-07",
+      "source_url": "https://www.deshaw.com/assets/articles/D_E_Shaw_India_Celebrates_30_Years_Announces_New_Hyderabad_Office.pdf",
+      "kind": "basis",
+      "label": "Own release says firm has built innovative AI tools"
+    },
+    {
+      "institution": "DWS Group",
+      "date": "2026-07-29",
+      "source_url": "https://download.dws.com/download/asset/cce48ce4-881c-4e27-9fc5-d715551e1f59",
+      "kind": "tool",
+      "label": "Half-year report: Copilot rolled out company-wide (company claim)"
+    },
+    {
+      "institution": "DWS Group",
+      "date": "2026-03",
+      "source_url": "https://download.dws.com/download/asset/8560611e-a5f4-4d6e-a687-455513c33ab1",
+      "kind": "tool",
+      "label": "Annual report: teams using M365 Copilot and GenAI platforms (company claim)"
+    },
+    {
+      "institution": "Guotai Fund Management",
+      "date": "2025-01",
+      "source_url": "https://www.21jingji.com/article/20250304/herald/f0ea921ef44946aa1d0ce8895185b2b8.html",
+      "kind": "basis",
+      "label": "DeepSeek privately deployed; in-house AI app platform live in four areas"
+    },
+    {
+      "institution": "Guotai Fund Management",
+      "date": "2026-08-16",
+      "source_url": "https://www.chnfund.com/article/ARa8b273a6-b86e-9558-ae0f-3a231b97db93",
+      "kind": "basis",
+      "label": "Three-tier investment-research architecture with Agent layer reported built"
+    },
+    {
+      "institution": "HOOPP (Healthcare of Ontario Pension Plan)",
+      "date": "2024-09-04",
+      "source_url": "https://hoopp.com/news-and-insights/newsroom/newsroom-details/advancing-technology-a-q-a-with-hoopp-s-chief-technology-officer",
+      "kind": "tool",
+      "label": "Microsoft Copilot launched across HOOPP; AI Lab set up for GenAI"
+    },
+    {
+      "institution": "HOOPP (Healthcare of Ontario Pension Plan)",
+      "date": "2026-07-28",
+      "source_url": "https://thelogic.co/news/exclusive/chief-ai-officer-damien-steel-hoopp-maple-8/",
+      "kind": "metric",
+      "label": "~1,100 staff can choose ChatGPT, Claude or Copilot; AI sandbox live"
+    },
+    {
+      "institution": "Hamilton Lane",
+      "date": "2025-05-06",
+      "source_url": "https://www.hamiltonlane.com/en-us/insight/valuation-technology",
+      "kind": "tool",
+      "label": "Partners with 73 Strings to scale valuation and monitoring with AI"
+    },
+    {
+      "institution": "Hamilton Lane",
+      "date": "2026-05-21",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1433642/000143364226000019/hlne-20260331.htm",
+      "kind": "basis",
+      "label": "FY2026 10-K: current AI use named in four internal domains"
+    },
+    {
+      "institution": "Harvest Fund Management",
+      "date": "2026-07-07",
+      "source_url": "https://www.chnfund.com/article/AR06f1b14b-d021-6292-74aa-3a224d0373c5",
+      "kind": "basis",
+      "label": "Research platform with knowledge bases for 100-plus sub-industries reported"
+    },
+    {
+      "institution": "Harvest Fund Management",
+      "date": "2026-09-06",
+      "source_url": "https://www.cls.cn/detail/2475116",
+      "kind": "basis",
+      "label": "Enterprise AI assistant and four application areas launched, per the firm"
+    },
+    {
+      "institution": "Houston Endowment",
+      "date": "2024",
+      "source_url": "https://www.philanthropy.com/news/a-foundation-pilot-program-simplifies-grant-reporting-with-ai/",
+      "kind": "basis",
+      "label": "Pilot uses Zoom AI tools to transcribe civic-engagement grantee meetings"
+    },
+    {
+      "institution": "Houston Endowment",
+      "date": "2025-06-30",
+      "source_url": "https://houstonendowment.org/insights-and-news/pilot-project-centers-grantee-voice-through-oral-reporting-and-ai",
+      "kind": "basis",
+      "label": "Own account: grantee interviews recorded, transcribed, summarized with AI tools"
+    },
+    {
+      "institution": "Invesco Great Wall Fund Management",
+      "date": "2025-02-07",
+      "source_url": "https://www.chnfund.com/article/ARb3b8504a-126c-79fa-d5a0-3a17f32955bc",
+      "kind": "basis",
+      "label": "IT head confirms private deployment of open-source DeepSeek-R1"
+    },
+    {
+      "institution": "Invesco Great Wall Fund Management",
+      "date": "2026-08-16",
+      "source_url": "https://www.chnfund.com/article/ARa8b273a6-b86e-9558-ae0f-3a231b97db93",
+      "kind": "basis",
+      "label": "Investment-research platform built on AI and cloud-native technology reported"
+    },
+    {
+      "institution": "Investcorp",
+      "date": "2024-09-24",
+      "source_url": "https://www.investcorp.com/investcorps-strategic-capital-group-announces-partnership-with-diligentiq/",
+      "kind": "tool",
+      "label": "GP-stakes arm ISCG an early adopter of DiligentIQ diligence platform"
+    },
+    {
+      "institution": "Investcorp",
+      "date": "2026-06-08",
+      "source_url": "https://www.investcorp.com/investcorp-announces-launch-of-ai-investment-framework/",
+      "kind": "basis",
+      "label": "CIO: Investcorp is embedding AI across its investment platform (company claim)"
+    },
+    {
+      "institution": "KKR",
+      "date": "2026-04-01",
+      "source_url": "https://coder.com/blog/90m-series-c-led-by-kkr-to-advance-secure-enterprise-ai-development",
+      "kind": "metric",
+      "label": "Coder to 500+ engineers; over half of commits in its environments (vendor)"
+    },
+    {
+      "institution": "KKR",
+      "date": "2025",
+      "source_url": "https://www.kkr.com/content/dam/kkr/sustainability/pdf/2025-corporate-sustainability-disclosures.pdf",
+      "kind": "basis",
+      "label": "Responsible AI Policy and cross-functional AI tool approval process described"
+    },
+    {
+      "institution": "Legal & General",
+      "date": "2026-08-05",
+      "source_url": "https://www.investing.com/news/transcripts/earnings-call-transcript-legal--general-lifts-h1-2026-outlook-on-strong-profit-growth-93CH-4836973",
+      "kind": "basis",
+      "label": "CEO: AI-driven agent desktop launched in Retail, driving efficiency"
+    },
+    {
+      "institution": "Legal & General",
+      "date": "2025-10-15",
+      "source_url": "https://group.legalandgeneral.com/en/newsroom/press-releases/l-g-announces-collaboration-with-microsoft-to-drive-customer-focused-ai-transformation",
+      "kind": "basis",
+      "label": "Announces Retail service rebuild on Dynamics 365 Contact Center with Copilot"
+    },
+    {
+      "institution": "Liontrust Asset Management",
+      "date": "2026-06-24",
+      "source_url": "https://www.investegate.co.uk/announcement/rns/liontrust-asset-management--lio/annual-financial-report-/9633042",
+      "kind": "basis",
+      "label": "Chair: AI embedded in range of processes under formal governance framework"
+    },
+    {
+      "institution": "Lynx Asset Management",
+      "date": "2026-05",
+      "source_url": "https://www.lynxhedge.se/en/ai-assisted-research/",
+      "kind": "basis",
+      "label": "Research department's AI-assisted workflow: knowledge base, parallel AI agents"
+    },
+    {
+      "institution": "Lynx Asset Management",
+      "date": "2026-04",
+      "source_url": "https://www.lynxhedge.se/en/navigating-the-challenges-of-a-rapidly-evolving-landscape/",
+      "kind": "basis",
+      "label": "AI providers pre-approved; each agent in a contained environment"
+    },
+    {
+      "institution": "Maxwealth Fund Management",
+      "date": "2025-02-07",
+      "source_url": "https://www.chnfund.com/article/ARb3b8504a-126c-79fa-d5a0-3a17f32955bc",
+      "kind": "basis",
+      "label": "Preliminary private DeepSeek deployment applied to policy Q&A and coding"
+    },
+    {
+      "institution": "Maxwealth Fund Management",
+      "date": "2026-09-06",
+      "source_url": "https://www.cls.cn/detail/2475116",
+      "kind": "basis",
+      "label": "Investment research, risk and agent-platform AI use reported; dates unknown"
+    },
+    {
+      "institution": "Morgan Stanley Investment Management",
+      "date": "2025-04",
+      "source_url": "https://www.morganstanley.com/im/publication/insights/articles/article_investinginsecondordereffects_ltr.pdf",
+      "kind": "tool",
+      "label": "Culture Quant, drawing on Machine Learning Lab, complements investment process"
+    },
+    {
+      "institution": "Morgan Stanley Investment Management",
+      "date": "2026-06-08",
+      "source_url": "https://assets.contentstack.io/v3/assets/blt9415ea4cc4157833/blt1ca9b02ee23c99d4/AI-in-Active-Fund-Management-2026.pdf",
+      "kind": "tool",
+      "label": "Morningstar names SCIG and Golden Swans multi-agent research engine"
+    },
+    {
+      "institution": "Neuberger",
+      "date": "2023",
+      "source_url": "https://www.nbprivatewealth.com/en/insights/gen-ai-the-next-wave",
+      "kind": "metric",
+      "label": "NB ChatGPT pilot reaches more than 1,700 users by year-end"
+    },
+    {
+      "institution": "Northern Trust Asset Management",
+      "date": "2025",
+      "source_url": "https://www.northerntrust.com/content/dam/northerntrust/corporate/global/en/documents/about-us/investor-relations/2025/annual-report-2025-message-to-shareholders.pdf",
+      "kind": "basis",
+      "label": "Shareholder letter: year exploring AI; two named projects before broader rollout"
+    },
+    {
+      "institution": "Northern Trust Asset Management",
+      "date": "2026-07-22",
+      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/07/22/northern-trust-ntrs-q2-2026-earnings-call-transcript/",
+      "kind": "basis",
+      "label": "CEO: AI used in investment research, embedded in adaptive equity strategies"
+    },
+    {
+      "institution": "Nuveen",
+      "date": "2026-03-24",
+      "source_url": "https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1024572",
+      "kind": "basis",
+      "label": "Form ADV: AI in research, tax optimization, trading support for some strategies"
+    },
+    {
+      "institution": "Ontario Teachers' Pension Plan",
+      "date": "2025",
+      "source_url": "https://www.otpp.com/content/dam/otpp/documents/reports/2025-ar/otpp-2025-annual-report-eng.pdf",
+      "kind": "tool",
+      "label": "Launches Clarity, a generative-AI virtual assistant for Member Services"
+    },
+    {
+      "institution": "Ontario Teachers' Pension Plan",
+      "date": "2024",
+      "source_url": "https://www.otpp.com/content/dam/otpp/documents/reports/2024-ar/otpp-2024-annual-report-eng.pdf",
+      "kind": "basis",
+      "label": "AI tools rolled out to all employees; AI champions introduced"
+    },
+    {
+      "institution": "PSP Investments",
+      "date": "2024",
+      "source_url": "https://www.investpsp.com/media/filer_public/03-our-performance/annual-report-2024/pdf/PSP-2024-annual-report-en.pdf",
+      "kind": "tool",
+      "label": "Microsoft Copilot rolled out alongside organisation-wide GenAI learning sessions"
+    },
+    {
+      "institution": "PSP Investments",
+      "date": "2026",
+      "source_url": "https://www.investpsp.com/media/filer_public/03-our-performance/annual-report-2026/pdfs/PSP-2026-annual-report-en.pdf",
+      "kind": "basis",
+      "label": "FY2026 report: research assistant agent, cybersecurity agent, AI research platform deployed"
+    },
+    {
+      "institution": "Texas Teacher Retirement System",
+      "date": "2025",
+      "source_url": "https://www.pionline.com/institutional-investors/pension-funds/feature-pi-texas-teachers-emerging-manager-program-20-years/",
+      "kind": "tool",
+      "label": "Emerging manager programme uses Microsoft Copilot in manager evaluation"
+    },
+    {
+      "institution": "Texas Teacher Retirement System",
+      "date": "2026-02-12",
+      "source_url": "https://www.pionline.com/institutional-investors/endowments-foundations/pi-utimco-university-texas-investment-management-artificial-intelligence-investment-exposure-use/",
+      "kind": "basis",
+      "label": "Trustees to get AI agenda summaries; AI to assist, not replace, review"
+    },
+    {
+      "institution": "Tokio Marine Asset Management",
+      "date": "2026-04-27",
+      "source_url": "https://www.tokiomarineam.co.jp/news/2026/irb8kg0000000aq5-att/Tmamnewsrelease_260427.pdf",
+      "kind": "tool",
+      "label": "TMAM AI deployed company-wide; daily use by all staff still a goal"
+    },
+    {
+      "institution": "USS (Universities Superannuation Scheme)",
+      "date": "2026-07-21",
+      "source_url": "https://www.uss.co.uk/-/media/project/ussmainsite/files/about-us/report-and-accounts/report-and-accounts-2026.pdf?rev=55642bfea3ad4551aa785dfd3802d643&hash=86CBBD33E979B431EF84127292CB6926",
+      "kind": "basis",
+      "label": "Report: developers use generative coding tools; mandatory human in the loop"
+    },
+    {
+      "institution": "BNP Paribas Asset Management",
+      "date": "2026-03-17",
+      "source_url": "https://invest.bnpparibas/en/document/deep-dive-asset-management",
+      "kind": "metric",
+      "label": "~70 agents on unstructured data; GenAI content automation ~15% productivity gains"
+    },
+    {
+      "institution": "BNP Paribas Asset Management",
+      "date": "2026-05-27",
+      "source_url": "https://select.axa-im.com/insights/all-insights/ai-solutions-build-house-or-partner-externally",
+      "kind": "tool",
+      "label": "Due-diligence team uses CENTRL GPT co-pilot on manager questionnaires"
+    },
+    {
+      "institution": "CDPQ (Caisse de dépôt et placement du Québec)",
+      "date": "2024-11-28",
+      "source_url": "https://www.lapresse.ca/affaires/portfolio/2024-11-28/intelligence-artificielle/des-milliards-geres-avec-l-aide-de-l-ia.php",
+      "kind": "capital",
+      "label": "C$25 billion in equity portfolios under AI-assisted systematic management"
+    },
+    {
+      "institution": "CDPQ (Caisse de dépôt et placement du Québec)",
+      "date": "2025-09-25",
+      "source_url": "https://www.lapresse.ca/affaires/chroniques/2025-09-25/la-caisse-de-depot-brasse-les-cartes.php",
+      "kind": "capital",
+      "label": "CEO: about C$30 billion of C$120 billion equities managed with AI's help"
+    },
+    {
+      "institution": "Hudson River Trading",
+      "date": "2026-08-20",
+      "source_url": "https://www.coreweave.com/news/hudson-river-trading-to-build-next-gen-research-platform-powered-by-nvidia-vera-rubin-nvl72-on-coreweave-cloud",
+      "kind": "basis",
+      "label": "Multi-year CoreWeave deal for AI research and model development at scale"
+    },
+    {
+      "institution": "The Carlyle Group",
+      "date": "2025-07-07",
+      "source_url": "https://www.businessinsider.com/carlyle-group-lucia-soares-technology-chief-ai-playbook-jobs-chatgpt-2025-7",
+      "kind": "metric",
+      "label": "CIO: 90% of employees use tools like ChatGPT, Perplexity, Copilot"
+    },
+    {
+      "institution": "The Carlyle Group",
+      "date": "2026-05-05",
+      "source_url": "https://www.anthropic.com/news/finance-agents",
+      "kind": "tool",
+      "label": "Claude adopted as key part of AI stack (vendor-published quote)"
+    },
+    {
+      "institution": "Two Sigma",
+      "date": "2026-01-21",
+      "source_url": "https://www.twosigma.com/articles/ai-in-investment-management-2026-outlook-part-ii/",
+      "kind": "basis",
+      "label": "CTO: everyone expected to use LLMs to accelerate their work"
+    },
+    {
+      "institution": "Two Sigma",
+      "date": "2025-02-04",
+      "source_url": "https://www.twosigma.com/articles/how-to-get-the-most-from-llms/",
+      "kind": "basis",
+      "label": "AI Core Team head: scientists prompt LLMs on Fed speeches, transcripts"
     }
   ]
 }

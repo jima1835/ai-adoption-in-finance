@@ -1,0 +1,2561 @@
+{
+  "status_values": [
+    "in use",
+    "piloting",
+    "evaluating",
+    "restricted"
+  ],
+  "voice_values": [
+    "own",
+    "press",
+    "vendor-published"
+  ],
+  "groups": {
+    "inhouse": "Built in-house (named)",
+    "copilot": "Microsoft Copilot",
+    "openai": "ChatGPT / OpenAI",
+    "claude": "Claude",
+    "deepseek": "DeepSeek",
+    "other": "Other named tools"
+  },
+  "tools": {
+    "m365-copilot": {
+      "label": "Microsoft 365 Copilot",
+      "vendor": "Microsoft",
+      "kind": "assistant",
+      "group": "copilot"
+    },
+    "github-copilot": {
+      "label": "GitHub Copilot",
+      "vendor": "Microsoft",
+      "kind": "coding",
+      "group": "other"
+    },
+    "azure-openai": {
+      "label": "Azure OpenAI Service",
+      "vendor": "Microsoft",
+      "kind": "platform",
+      "group": "openai"
+    },
+    "chatgpt": {
+      "label": "ChatGPT",
+      "vendor": "OpenAI",
+      "kind": "assistant",
+      "group": "openai"
+    },
+    "openai-models": {
+      "label": "OpenAI models / API",
+      "vendor": "OpenAI",
+      "kind": "model",
+      "group": "openai"
+    },
+    "claude": {
+      "label": "Claude",
+      "vendor": "Anthropic",
+      "kind": "assistant",
+      "group": "claude"
+    },
+    "claude-code": {
+      "label": "Claude Code",
+      "vendor": "Anthropic",
+      "kind": "coding",
+      "group": "claude"
+    },
+    "gemini": {
+      "label": "Gemini",
+      "vendor": "Google",
+      "kind": "model",
+      "group": "other"
+    },
+    "deepseek": {
+      "label": "DeepSeek",
+      "vendor": "DeepSeek",
+      "kind": "model",
+      "group": "deepseek"
+    },
+    "qwen": {
+      "label": "Qwen",
+      "vendor": "Alibaba",
+      "kind": "model",
+      "group": "other"
+    },
+    "ernie": {
+      "label": "ERNIE (文心一言)",
+      "vendor": "Baidu",
+      "kind": "model",
+      "group": "other"
+    },
+    "perplexity": {
+      "label": "Perplexity",
+      "vendor": "Perplexity",
+      "kind": "assistant",
+      "group": "other"
+    },
+    "cursor": {
+      "label": "Cursor",
+      "vendor": "Anysphere",
+      "kind": "coding",
+      "group": "other"
+    },
+    "internal-build": {
+      "label": "Built in-house (named)",
+      "vendor": "the institution",
+      "kind": "in-house",
+      "group": "inhouse"
+    },
+    "vertex-ai": {
+      "label": "Vertex AI (Agent Builder)",
+      "vendor": "Google",
+      "kind": "platform",
+      "group": "other"
+    },
+    "azure-ai-foundry": {
+      "label": "Azure AI Foundry",
+      "vendor": "Microsoft",
+      "kind": "platform",
+      "group": "other"
+    },
+    "codex": {
+      "label": "Codex",
+      "vendor": "OpenAI",
+      "kind": "coding",
+      "group": "openai"
+    },
+    "aws-bedrock": {
+      "label": "Amazon Bedrock",
+      "vendor": "Amazon",
+      "kind": "platform",
+      "group": "other"
+    },
+    "security-copilot": {
+      "label": "Microsoft Security Copilot",
+      "vendor": "Microsoft",
+      "kind": "assistant",
+      "group": "other"
+    },
+    "dynamics-365-copilot": {
+      "label": "Dynamics 365 Contact Center (Copilot)",
+      "vendor": "Microsoft",
+      "kind": "assistant",
+      "group": "other"
+    },
+    "sourcegraph-cody": {
+      "label": "Sourcegraph Cody",
+      "vendor": "Sourcegraph",
+      "kind": "coding",
+      "group": "other"
+    },
+    "openclaw": {
+      "label": "OpenClaw",
+      "vendor": "open source",
+      "kind": "assistant",
+      "group": "other"
+    },
+    "diligentiq": {
+      "label": "DiligentIQ",
+      "vendor": "DiligentIQ",
+      "kind": "platform",
+      "group": "other"
+    },
+    "aveni": {
+      "label": "Aveni Assist",
+      "vendor": "Aveni",
+      "kind": "platform",
+      "group": "other"
+    },
+    "zoom-ai": {
+      "label": "Zoom AI tools",
+      "vendor": "Zoom",
+      "kind": "assistant",
+      "group": "other"
+    },
+    "uipath": {
+      "label": "UiPath Autopilot",
+      "vendor": "UiPath",
+      "kind": "platform",
+      "group": "other"
+    },
+    "bloomberg-rms": {
+      "label": "Bloomberg Research Management Solutions",
+      "vendor": "Bloomberg",
+      "kind": "platform",
+      "group": "other"
+    },
+    "writer": {
+      "label": "Writer",
+      "vendor": "Writer",
+      "kind": "platform",
+      "group": "other"
+    },
+    "norm-ai": {
+      "label": "Norm Ai",
+      "vendor": "Norm Ai",
+      "kind": "platform",
+      "group": "other"
+    },
+    "centrl-gpt": {
+      "label": "CENTRL GPT",
+      "vendor": "CENTRL",
+      "kind": "assistant",
+      "group": "other"
+    },
+    "aiperion": {
+      "label": "Aiperion",
+      "vendor": "Aiperion",
+      "kind": "platform",
+      "group": "other"
+    },
+    "bloomberg-dsx": {
+      "label": "Bloomberg DSX",
+      "vendor": "Bloomberg",
+      "kind": "platform",
+      "group": "other"
+    }
+  },
+  "tags": [
+    {
+      "institution": "APG",
+      "date": "2025",
+      "source_url": "https://apg.nl/media/jmvblyk1/apg-jaarverslag-25.pdf",
+      "source_note": "Jaarverslag 2025: after a successful Copilot M365 pilot in ten departments, a phased firm-wide rollout is expected in Q1 2026; every employee follows a mandatory AI learning track under an AI policy",
+      "tool": "m365-copilot",
+      "status": "piloting",
+      "voice": "own"
+    },
+    {
+      "institution": "APG",
+      "date": "2026",
+      "source_url": "https://apg.nl/media/jmvblyk1/apg-jaarverslag-25.pdf",
+      "source_note": "Jaarverslag 2025: ChatAPG, combining APG's knowledge base with Azure OpenAI, supports specialists in finding answers to complex questions",
+      "tool": "azure-openai",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "APG",
+      "date": "2026",
+      "source_url": "https://apg.nl/media/jmvblyk1/apg-jaarverslag-25.pdf",
+      "source_note": "Jaarverslag 2025: ChatAPG, combining APG's knowledge base with Azure OpenAI, supports specialists in finding answers to complex questions",
+      "tool": "internal-build",
+      "names": [
+        "ChatAPG"
+      ],
+      "built_on": "azure-openai",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Aberdeen Group (abrdn)",
+      "date": "2026-07-29",
+      "source_url": "https://www.investegate.co.uk/announcement/rns/aberdeen-group-plc--abdn/half-year-financial-report/9692296",
+      "source_note": "Half-year 2026 results announcement: AI \"is emerging as a meaningful enabler of growth and efficiency across the Group\", Copilot is being rolled out across the business with \"strong adoption to date\", and AI capabilities will continue to be focused on \"leading customer outcomes, increased productivity and long-term value creation\"",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Aberdeen Group (abrdn)",
+      "date": "2026-07-29",
+      "source_url": "https://www.investing.com/news/transcripts/earnings-call-transcript-aberdeen-standard-posts-strong-h1-2026-shares-fall-69-93CH-4818806",
+      "source_note": "On the H1 2026 analyst call CEO Jason Windsor says Copilot Premium is being rolled out across the business, \"colleagues are reporting meaningful time savings and improved outcomes\", and the aim is to invest so that AI \"becomes a core part of how we operate now and in the future\"",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Aberdeen Group (abrdn)",
+      "date": "2026-07-29",
+      "source_url": "https://www.aberdeenplc.com/docs?documentid=AA-280726-211102-9",
+      "source_note": "Half-year 2026 results presentation lists “AI in operation across our businesses today” — enterprise-wide MS Copilot adoption plus call summarisation, contact sentiment, process automation, code generation and review, fund commentary generation, and equities research and insights — and reports usage up 2x since November 2025, one hour of average user time saved per day, Copilot Premium available to 100% of colleagues and 97% of users “Active”, the last “Based on initial pilot across the business of >1.2k people” (company claims)",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Ameriprise Financial",
+      "date": "2026-07-23",
+      "source_url": "https://www.investing.com/news/transcripts/earnings-call-transcript-ameriprise-tops-q2-2026-estimates-as-stock-slips-93CH-4809202",
+      "source_note": "On the Q2 2026 earnings call Cracchiolo quantifies the advisor AI stack — “e-meeting automation saves advisors 10 to 20 hours per week”, “meeting summarization helps give back five to 10 hours per week”, “Copilot Premium saves another two and a half hours per week”, and practices using all three “can go on more than 30 hours per week in productivity saves” — and says “we have about 6,000 advisors utilizing that already”",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Amundi",
+      "date": "2025-03-26",
+      "source_url": "https://www.waterstechnology.com/data-management/7952331/a-new-data-analytics-studio-born-from-a-large-asset-manager-hits-the-market",
+      "source_note": "WatersTechnology reports that Alto Studio, Amundi's internal data platform giving teams of researchers, quants and financial analysts a safe way to use AI, “has 500 users at the buy-side firm” as Amundi Technology moves to commercialise it",
+      "tool": "internal-build",
+      "names": [
+        "Alto Studio"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Apollo Global Management",
+      "date": "2026-05-28",
+      "source_url": "https://www.youtube.com/watch?v=KyOljKI7kqY",
+      "source_note": "Temporal publishes on YouTube its Replay 2026 conference talk by Alban Preldakaj, Principal and Head of Core Engineering, Apollo Global Management (recording date not stated): Apollo's engineers built an internal Temporal 'skill' and used \"a mixture of Claude and OpenAI\" to translate a legacy ETL platform (100+ jobs) onto Temporal, \"95% of the code\" generated, live in production after three weeks, with a human fixing the remaining 5–10% (company claim, vendor-hosted; a software-engineering use, not an investment-process use)",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Apollo Global Management",
+      "date": "2026-05-28",
+      "source_url": "https://www.youtube.com/watch?v=KyOljKI7kqY",
+      "source_note": "Temporal publishes on YouTube its Replay 2026 conference talk by Alban Preldakaj, Principal and Head of Core Engineering, Apollo Global Management (recording date not stated): Apollo's engineers built an internal Temporal 'skill' and used \"a mixture of Claude and OpenAI\" to translate a legacy ETL platform (100+ jobs) onto Temporal, \"95% of the code\" generated, live in production after three weeks, with a human fixing the remaining 5–10% (company claim, vendor-hosted; a software-engineering use, not an investment-process use)",
+      "tool": "openai-models",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Ares Management",
+      "date": "2026-02-10",
+      "source_url": "https://www.investing.com/news/transcripts/ares-management-at-bank-of-america-conference-embracing-growth-and-ai-93CH-4497748",
+      "source_note": "At Bank of America’s Financial Services Conference, CEO Michael Arougheti says Ares reviewed “160 viable use cases” and “landed on about 25 that we’re actively deploying now, in both the front office, middle and back office” — NDA review and negotiation “now almost fully automated”, AML/KYC, Salesforce optimisation, and investment teams using AI to write investment committee memos and build models, with ChatGPT, Copilot and Gemini “being rolled out systematically to people’s desktops”",
+      "tool": "chatgpt",
+      "status": "piloting",
+      "voice": "own"
+    },
+    {
+      "institution": "Ares Management",
+      "date": "2026-02-10",
+      "source_url": "https://www.investing.com/news/transcripts/ares-management-at-bank-of-america-conference-embracing-growth-and-ai-93CH-4497748",
+      "source_note": "At Bank of America’s Financial Services Conference, CEO Michael Arougheti says Ares reviewed “160 viable use cases” and “landed on about 25 that we’re actively deploying now, in both the front office, middle and back office” — NDA review and negotiation “now almost fully automated”, AML/KYC, Salesforce optimisation, and investment teams using AI to write investment committee memos and build models, with ChatGPT, Copilot and Gemini “being rolled out systematically to people’s desktops”",
+      "tool": "gemini",
+      "status": "piloting",
+      "voice": "own"
+    },
+    {
+      "institution": "Ares Management",
+      "date": "2026-02-10",
+      "source_url": "https://www.investing.com/news/transcripts/ares-management-at-bank-of-america-conference-embracing-growth-and-ai-93CH-4497748",
+      "source_note": "At Bank of America’s Financial Services Conference, CEO Michael Arougheti says Ares reviewed “160 viable use cases” and “landed on about 25 that we’re actively deploying now, in both the front office, middle and back office” — NDA review and negotiation “now almost fully automated”, AML/KYC, Salesforce optimisation, and investment teams using AI to write investment committee memos and build models, with ChatGPT, Copilot and Gemini “being rolled out systematically to people’s desktops”",
+      "tool": "m365-copilot",
+      "status": "piloting",
+      "voice": "own"
+    },
+    {
+      "institution": "AustralianSuper",
+      "date": "2023",
+      "source_url": "https://news.microsoft.com/source/asia/features/a-super-advantage-how-australiansuper-is-enhancing-member-outcomes-by-boosting-productivity-and-cybersecurity-with-ai/",
+      "source_note": "AustralianSuper joins Microsoft's Copilot for Microsoft 365 Early Access Program as one of roughly 600 organisations invited globally; the trial begins in late 2023 with 100 employees planned and expands to around 260 active users (vendor account)",
+      "tool": "m365-copilot",
+      "status": "piloting",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "AustralianSuper",
+      "date": "2024-03-19",
+      "source_url": "https://news.microsoft.com/source/asia/features/a-super-advantage-how-australiansuper-is-enhancing-member-outcomes-by-boosting-productivity-and-cybersecurity-with-ai/",
+      "source_note": "Microsoft publishes a feature on AustralianSuper's internal AI use: a dedicated AI engineering team, participation in the Security Copilot Early Access Program for its cyber defence team, GitHub Copilot in software development, an internal chatbot over the fund's policies and standards, and an AI Governance Forum; CTO Mike Backeberg puts the fund's AI maturity at \"only at level one on the five-point scale that we're using\" and targets a 5 per cent productivity gain within 12 months (company claim)",
+      "tool": "github-copilot",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "AustralianSuper",
+      "date": "2024-03-19",
+      "source_url": "https://news.microsoft.com/source/asia/features/a-super-advantage-how-australiansuper-is-enhancing-member-outcomes-by-boosting-productivity-and-cybersecurity-with-ai/",
+      "source_note": "Microsoft publishes a feature on AustralianSuper's internal AI use: a dedicated AI engineering team, participation in the Security Copilot Early Access Program for its cyber defence team, GitHub Copilot in software development, an internal chatbot over the fund's policies and standards, and an AI Governance Forum; CTO Mike Backeberg puts the fund's AI maturity at \"only at level one on the five-point scale that we're using\" and targets a 5 per cent productivity gain within 12 months (company claim)",
+      "tool": "security-copilot",
+      "status": "piloting",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "AustralianSuper",
+      "date": "2025-01-06",
+      "source_url": "https://www.itnews.com.au/news/australiansuper-turns-on-security-copilot-613914",
+      "source_note": "iTnews reports chief technology officer Mike Backeberg, speaking at Microsoft's AI Tour in Sydney, saying every AustralianSuper employee is now given a Copilot licence alongside a laptop and mobile phone, and that Security Copilot has been extended to the fund's whole security team (company claim)",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "AustralianSuper",
+      "date": "2025-01-06",
+      "source_url": "https://www.itnews.com.au/news/australiansuper-turns-on-security-copilot-613914",
+      "source_note": "iTnews reports chief technology officer Mike Backeberg, speaking at Microsoft's AI Tour in Sydney, saying every AustralianSuper employee is now given a Copilot licence alongside a laptop and mobile phone, and that Security Copilot has been extended to the fund's whole security team (company claim)",
+      "tool": "security-copilot",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Azimut Holding",
+      "date": "2026-11",
+      "source_url": "https://backend.azimut.it/documents/d/azimut-group/azimut-ir-presentation-last",
+      "source_note": "Azimut's November 2026 investor-relations presentation names “Azimut Finder”, a “Generative AI chatbot” using retrieval-augmented generation through which advisers “can pose complex financial questions, portfolio specific or market related”, as a recent operational-efficiency development, restates Goal Based Plan, and describes an Azimut Innovation Lab to “scale proven initiatives, pilot emerging ideas” (company claims)",
+      "tool": "internal-build",
+      "names": [
+        "Azimut Finder"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "BCI (British Columbia Investment Management Corporation)",
+      "date": "2024-12-03",
+      "source_url": "https://www.microsoft.com/en/customers/story/18816-british-columbia-investment-management-corporation-microsoft-365-copilot",
+      "source_note": "Microsoft publishes a customer story on BCI's Microsoft 365 Copilot and Azure OpenAI Service deployment: Copilot licences rotated from an initial 300 employees to \"more than 570 users across the company, including the C-suite\", with CTO Tony Payne reporting \"over 22 solutions\" saving \"over 2,300 person-hours since the start of the automation program\", a 30% reduction in audit-report writing effort, and an internal survey in which \"84% of our respondents reported a 10%-20% productivity increase\"",
+      "tool": "azure-openai",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "BCI (British Columbia Investment Management Corporation)",
+      "date": "2024-12-03",
+      "source_url": "https://www.microsoft.com/en/customers/story/18816-british-columbia-investment-management-corporation-microsoft-365-copilot",
+      "source_note": "Microsoft publishes a customer story on BCI's Microsoft 365 Copilot and Azure OpenAI Service deployment: Copilot licences rotated from an initial 300 employees to \"more than 570 users across the company, including the C-suite\", with CTO Tony Payne reporting \"over 22 solutions\" saving \"over 2,300 person-hours since the start of the automation program\", a 30% reduction in audit-report writing effort, and an internal survey in which \"84% of our respondents reported a 10%-20% productivity increase\"",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "BNP Paribas Asset Management",
+      "date": "2026-05-27",
+      "source_url": "https://select.axa-im.com/insights/all-insights/ai-solutions-build-house-or-partner-externally",
+      "source_note": "BNPP AM's Operational Due Diligence team, which analyses 400 to 500 funds a year, uses CENTRL GPT, “a virtual co-pilot for analysts and managers”, to assess the quality and relevance of partner managers' questionnaire responses “in a few minutes” against internally defined criteria (company claim; vendor tool)",
+      "tool": "centrl-gpt",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Baillie Gifford",
+      "date": "2025-01-27",
+      "source_url": "https://www.bailliegifford.com/insights/ic-video/2025-q1-ai-revolution-behind-the-overnight-success-10052861/",
+      "source_note": "A Baillie Gifford client-service director describes Sidekick, an internal tool for interrogating the firm's data stores and its 30-to-40-year research library",
+      "tool": "internal-build",
+      "names": [
+        "Sidekick"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Baillie Gifford",
+      "date": "2026-03",
+      "source_url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-article/2026-q2-keeping-pace-with-ai-10063831/",
+      "source_note": "Baillie Gifford says all staff have LLM access and that by the end of March 2026 more than 90% had used an AI tool in the quarter and 70% were regular users; it built an internal platform, Sidekick+",
+      "tool": "internal-build",
+      "names": [
+        "Sidekick+"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Balyasny Asset Management",
+      "date": "2023-06",
+      "source_url": "https://www.hedgeweek.com/google-ai-expert-joins-balyasny/",
+      "source_note": "BAM ChatGPT, the firm's proprietary generative-AI assistant built to proactively push relevant information toward portfolio managers, is made available to employees",
+      "tool": "internal-build",
+      "names": [
+        "BAM ChatGPT"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Balyasny Asset Management",
+      "date": "2026-03-06",
+      "source_url": "https://www.bamfunds.com/news-and-insights/balyasny-openai-feature",
+      "source_note": "BAM's Applied AI team is featured in an OpenAI customer story; the firm sets out four principles behind its AI tools — model evaluation, feedback-driven design, firm-wide deployment, and implementation across investment teams — with Chief AI Officer Charlie Flanagan saying AI lets teams \"apply first principles thinking faster, across more data, and with more structure\"",
+      "tool": "openai-models",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Balyasny Asset Management",
+      "date": "2026-09-17",
+      "source_url": "https://claude.com/blog/working-at-the-frontier-how-balyasny-asset-management-evaluates-and-governs-claude-fable-5",
+      "source_note": "Anthropic interview with BAM: BAMAgent, built in-house, “supports thousands of autonomous agents working 24/7”; “some teams running over 300 agents”; a merger-arbitrage agent runs about 30 minutes “with human review before any material output is relied on” (vendor-published, company claim)",
+      "tool": "internal-build",
+      "names": [
+        "BAMAgent"
+      ],
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Balyasny Asset Management",
+      "date": "2026-10-08",
+      "source_url": "https://www.googlecloudpresscorner.com/2026-10-08-Balyasny-Asset-Management-Deploys-Gemini-Models-for-Agentic-Financial-Research",
+      "source_note": "Google Cloud and BAM announce Gemini models deployed in BAM's proprietary research platforms; BAMAgent orchestrates AI models and agents “across more than 80 internal financial databases and enterprise tools”, for “more than 200 global investment teams” (vendor-published, company claim)",
+      "tool": "gemini",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Balyasny Asset Management",
+      "date": "2026-10-08",
+      "source_url": "https://www.googlecloudpresscorner.com/2026-10-08-Balyasny-Asset-Management-Deploys-Gemini-Models-for-Agentic-Financial-Research",
+      "source_note": "Google Cloud and BAM announce Gemini models deployed in BAM's proprietary research platforms; BAMAgent orchestrates AI models and agents “across more than 80 internal financial databases and enterprise tools”, for “more than 200 global investment teams” (vendor-published, company claim)",
+      "tool": "internal-build",
+      "names": [
+        "BAMAgent"
+      ],
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "BlackRock",
+      "date": "2025-06",
+      "source_url": "https://www.bloomberg.com/news/articles/2025-06-12/blackrock-has-built-an-ai-analyst-asimov-to-scour-filings",
+      "source_note": "COO Rob Goldstein publicly announces Asimov, an agentic investment-research platform (hundreds of agents autonomously monitoring theses) built with the internal AI Labs team; helps ~150 fundamental-equity staff, scaling to other asset classes",
+      "tool": "internal-build",
+      "names": [
+        "Asimov"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "BlackRock",
+      "date": "2026-04-21",
+      "source_url": "https://www.wsj.com/cio-journal/inside-blackrocks-ai-transformation-03a1e8c7",
+      "source_note": "Rolls out RockAI no-code agent platform to 5,000 in-house developers; exec sponsor envisions AI as default mode with humans in oversight 'squads'",
+      "tool": "internal-build",
+      "names": [
+        "RockAI"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Blackstone",
+      "date": "2023-09-06",
+      "source_url": "https://www.institutionalinvestor.com/article/2c5n7hypxbs38zj9xsutc/portfolio/how-blackstone-sprinted-ahead-of-its-peers-in-ai",
+      "source_note": "Institutional Investor reports Blackstone's AI in production inside the investment process: head of North America private equity Martin Brand says AI tools build \"a high-quality first model while I'm still on the phone\" and that this is \"already used throughout our private-equity business\"; Blackstone's own AI platform turns a two-to-three-day first-task memo into hours; Sourcegraph's Cody halves engineering work; Microsoft 365 handles boilerplate and Salesforce Einstein GPT supports private wealth (company claims made on the record to a T2 outlet)",
+      "tool": "sourcegraph-cody",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Blackstone",
+      "date": "2023-09-29",
+      "source_url": "https://www.blackstone.com/insights/article/blackstone-leaders-on-ai/",
+      "source_note": "In Blackstone's own leaders Q&A, CTO John Stecher answers how the firm uses AI internally: in-house AI solutions \"designed to strengthen our investment processes, compare lease and property data and benchmark our performance against industry peers\", predictive tools already in use (Vectra for cyber-threat investigation, 73 Strings for portfolio monitoring and valuations), and external generative tools — helpdesk chatbots, coding tools and Microsoft 365 Copilot — that the firm is \"starting to introduce\" (company claim)",
+      "tool": "m365-copilot",
+      "status": "piloting",
+      "voice": "own"
+    },
+    {
+      "institution": "Bosera Asset Management",
+      "date": "2024",
+      "source_url": "https://www.21jingji.com/article/20250304/herald/f0ea921ef44946aa1d0ce8895185b2b8.html",
+      "source_note": "Deploys DeepSeek-v1 on its own Huawei Ascend servers as the base model for the firm's intelligent development tooling — 21世纪经济报道 reports Bosera as one of the earliest public fund managers onto DeepSeek, having tested the model's code-writing and logical-reasoning ability from the start of 2024, and upgrading the deployment to DeepSeek-v2 in August 2024",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Bosera Asset Management",
+      "date": "2025",
+      "source_url": "https://www.21jingji.com/article/20250304/herald/f0ea921ef44946aa1d0ce8895185b2b8.html",
+      "source_note": "Completes internal deployment of DeepSeek-R1 at the start of 2025 and 「开始探索」 — begins exploring — its use in investment research, investment-advisory services and software development; a Bosera representative says R1's lower compute demand 「为进一步推广应用创造了条件」, creating the conditions for wider rollout (company claim, future-facing)",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Bosera Asset Management",
+      "date": "2026-03-16",
+      "source_url": "https://www.stcn.com/article/detail/3677786.html",
+      "source_note": "证券时报 quotes Bosera chief digital officer 车宏原: 「目前博时基金已有团队在公有云和合规的前提下使用OpenClaw，同时也在研究国产软件在内部安全合规的使用场景」 — teams are already using OpenClaw on public cloud under compliance conditions, with domestic software under internal security-and-compliance review; he frames such agents as giving research staff a 「超级数字助手」 and pushing the research system toward a 人机协同 (human-machine collaboration) structure",
+      "tool": "openclaw",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Bosera Asset Management",
+      "date": "2026-04",
+      "source_url": "https://www.chnfund.com/article/AR0510706e-d2be-f4c8-f7f4-3a218e3f33d9",
+      "source_note": "Bosera's AI lab launches 「龙虾平台（内部命名BSBox）」, a self-developed enterprise intelligent-service platform, which 「正式落地投入规模化应用」 — formally goes live into scaled application — described by the firm as opening enterprise-grade AI agent deployment in the fund industry, handling personalised work tasks with 「分钟级全流程办结」, minute-level end-to-end completion (company claims; no user count, adoption rate or usage frequency disclosed)",
+      "tool": "internal-build",
+      "names": [
+        "BSBox"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Bosera Asset Management",
+      "date": "2026-11-07",
+      "source_url": "https://wap.stockstar.com/detail/IG2026110700018204",
+      "source_note": "中国基金报 relays Bosera: its investment-research team 「已全面拥抱AI，渗透率已达全员」 (every member uses AI), mainly on the self-developed, fully internally deployed 企业智慧中枢 and BsBox agent; all AI output is a research aid and core judgments stay with the team (company claim)",
+      "tool": "internal-build",
+      "names": [
+        "企业智慧中枢",
+        "BsBox"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Bridgewater Associates",
+      "date": "2024-07-01",
+      "source_url": "https://fortune.com/2024/07/01/bridgewater-2-billion-fund-machine-learning-decision-making-openai-anthropic-perplexity",
+      "source_note": "Standalone AIA fund begins trading with almost $2B from more than half a dozen clients, run primarily by machine learning and LLMs (OpenAI, Anthropic, Perplexity); humans keep risk management, data acquisition and trade execution",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Bridgewater Associates",
+      "date": "2024-07-01",
+      "source_url": "https://fortune.com/2024/07/01/bridgewater-2-billion-fund-machine-learning-decision-making-openai-anthropic-perplexity",
+      "source_note": "Standalone AIA fund begins trading with almost $2B from more than half a dozen clients, run primarily by machine learning and LLMs (OpenAI, Anthropic, Perplexity); humans keep risk management, data acquisition and trade execution",
+      "tool": "openai-models",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Bridgewater Associates",
+      "date": "2024-07-01",
+      "source_url": "https://fortune.com/2024/07/01/bridgewater-2-billion-fund-machine-learning-decision-making-openai-anthropic-perplexity",
+      "source_note": "Standalone AIA fund begins trading with almost $2B from more than half a dozen clients, run primarily by machine learning and LLMs (OpenAI, Anthropic, Perplexity); humans keep risk management, data acquisition and trade execution",
+      "tool": "perplexity",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Bridgewater Associates",
+      "date": "2026-05-19",
+      "source_url": "https://www.bridgewater.com/aia-labs",
+      "source_note": "Bridgewater's AIA Labs publishes “How Bridgewater Built PAT, The AI Pocket Analyst Tool”: an automated analyst that “enables our investors to complete hours of exploratory research in minutes” (company claim)",
+      "tool": "internal-build",
+      "names": [
+        "PAT"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Bridgewater Associates",
+      "date": "2026-06-30",
+      "source_url": "https://thinkingmachines.ai/news/learning-to-replicate-expert-judgment-in-financial-tasks/",
+      "source_note": "AIA Labs and Thinking Machines Lab publish a Qwen3-235B model fine-tuned via Tinker on expert-labeled investment documents: 84.7% accuracy vs 78.2% for the best frontier model tested (29.8% fewer errors) at 13.8x lower inference cost per task",
+      "tool": "qwen",
+      "status": "evaluating",
+      "voice": "press"
+    },
+    {
+      "institution": "CPP Investments",
+      "date": "2025-09-25",
+      "source_url": "https://www.cppinvestments.com/insight-institute/from-experiment-to-workflow-cpp-investments-and-the-challenge-of-turning-ai-into-value/",
+      "source_note": "Publishes 'From Experiment to Workflow': 83% ChatGPT Enterprise activation, 528 custom GPTs in first 90 days",
+      "tool": "chatgpt",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "CSOP Asset Management",
+      "date": "2024-05-03",
+      "source_url": "https://news.microsoft.com/en-hk/2024/05/03/csop-asset-management-limited-strengthens-the-investment-ecosystem-with-azure-openai-service-boosts-information-retrieval-by-20/",
+      "source_note": "Microsoft's Hong Kong news centre reports CSOP's bespoke Azure OpenAI chatbot and email pre-classification system live for sales, senior management, HR and the operations middle office — boosting information-retrieval efficiency by 20% and filtering out 80% of non-essential correspondence (company claims); the Azure implementation began October 2023",
+      "tool": "azure-openai",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "CSOP Asset Management",
+      "date": "2025-09-04",
+      "source_url": "https://www.microsoft.com/en/customers/story/24963-csop-asset-management-azure-ai-foundry",
+      "source_note": "Microsoft customer story details CSOP's “Intelligence Hub” on Azure AI Foundry and GitHub Copilot, with three named production tools — an automated ETF reporting portal (10 minutes to 30 seconds), trade-data extraction from multi-format confirmations (60+ minutes to near-instant), and an analytics tool built by the Deputy CEO and CIO that reads stock charts and sell-side research to generate trading ideas for internal reference — and IT review as the pre-deployment governance gate",
+      "tool": "azure-ai-foundry",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "CSOP Asset Management",
+      "date": "2025-09-04",
+      "source_url": "https://www.microsoft.com/en/customers/story/24963-csop-asset-management-azure-ai-foundry",
+      "source_note": "Microsoft customer story details CSOP's “Intelligence Hub” on Azure AI Foundry and GitHub Copilot, with three named production tools — an automated ETF reporting portal (10 minutes to 30 seconds), trade-data extraction from multi-format confirmations (60+ minutes to near-instant), and an analytics tool built by the Deputy CEO and CIO that reads stock charts and sell-side research to generate trading ideas for internal reference — and IT review as the pre-deployment governance gate",
+      "tool": "github-copilot",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "CSOP Asset Management",
+      "date": "2025-09-04",
+      "source_url": "https://www.microsoft.com/en/customers/story/24963-csop-asset-management-azure-ai-foundry",
+      "source_note": "Microsoft customer story details CSOP's “Intelligence Hub” on Azure AI Foundry and GitHub Copilot, with three named production tools — an automated ETF reporting portal (10 minutes to 30 seconds), trade-data extraction from multi-format confirmations (60+ minutes to near-instant), and an analytics tool built by the Deputy CEO and CIO that reads stock charts and sell-side research to generate trading ideas for internal reference — and IT review as the pre-deployment governance gate",
+      "tool": "internal-build",
+      "names": [
+        "Intelligence Hub"
+      ],
+      "built_on": "azure-ai-foundry",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "CalPERS",
+      "date": "2025-07-15",
+      "source_url": "https://www.calpers.ca.gov/documents/202507-full-day-2-6-3-presentation-enterprise-strategy-session-2025-july-offsite-final/download",
+      "source_note": "The same deck lists four AI use cases CalPERS is “currently evaluating and/or piloting”: PEARL Bot for Public Employees' Retirement Law analysis, Microsoft Copilot, an Investment Office research tool (“INVO Research”) and contact-centre call summarisation.",
+      "tool": "internal-build",
+      "names": [
+        "PEARL Bot",
+        "INVO Research"
+      ],
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "CalPERS",
+      "date": "2025-07-15",
+      "source_url": "https://www.calpers.ca.gov/documents/202507-full-day-2-6-3-presentation-enterprise-strategy-session-2025-july-offsite-final/download",
+      "source_note": "Enterprise Strategy Session deck to the Board of Administration reports that CalPERS created two AI pilots in January 2025, PERSy (“CalPERS’ new AI Assistant to boost team member productivity … secured within CalPERS’ environment”) and Computron, listed among completed member-service process improvements; updated its Acceptable Use Policy with AI and generative-AI guidelines (March–April 2025); and established a cross-functional AI governance process (April–June 2025) (company claim).",
+      "tool": "internal-build",
+      "names": [
+        "PERSy",
+        "Computron"
+      ],
+      "status": "piloting",
+      "voice": "own"
+    },
+    {
+      "institution": "CalPERS",
+      "date": "2025-07-15",
+      "source_url": "https://www.calpers.ca.gov/documents/202507-full-day-2-6-3-presentation-enterprise-strategy-session-2025-july-offsite-final/download",
+      "source_note": "The same deck lists four AI use cases CalPERS is “currently evaluating and/or piloting”: PEARL Bot for Public Employees' Retirement Law analysis, Microsoft Copilot, an Investment Office research tool (“INVO Research”) and contact-centre call summarisation.",
+      "tool": "m365-copilot",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "Capital Group",
+      "date": "2026-03-30",
+      "source_url": "https://www.microsoft.com/en-us/microsoft-365/blog/2026/03/30/copilot-cowork-now-available-in-frontier/",
+      "source_note": "Microsoft names Capital Group among organizations that had early access to Copilot Cowork and quotes SVP of Enterprise Technology Barton Warner saying the firm has used Copilot since its 2024 launch and that Cowork will help it “automate and scale the Copilot ecosystem” (company claim, vendor-hosted)",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Capital Group",
+      "date": "2026-03-30",
+      "source_url": "https://www.itpro.com/technology/artificial-intelligence/microsoft-is-rolling-out-copilot-cowork-to-more-customers",
+      "source_note": "ITPro reports the Copilot Cowork rollout and states that Copilot “has helped the investment management firm automate a range of tasks”, carrying Warner's quotes in full",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Capital Group",
+      "date": "2026-12-02",
+      "source_url": "https://www.prnewswire.com/news-releases/as-ai-becomes-the-new-front-door-for-advisors-capital-group-brings-its-leading-insights-into-claude-302955022.html",
+      "source_note": "Capital Group says its engineering organization uses Claude Code and that it has rolled out Claude Cowork to support investment professionals with research, analysis and day-to-day workflows, in its release announcing a connector to Claude for Financial Advisors; the release also discloses that Capital Group is an investor in Anthropic (company claim; no user count)",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Capital Group",
+      "date": "2026-12-02",
+      "source_url": "https://www.prnewswire.com/news-releases/as-ai-becomes-the-new-front-door-for-advisors-capital-group-brings-its-leading-insights-into-claude-302955022.html",
+      "source_note": "Capital Group says its engineering organization uses Claude Code and that it has rolled out Claude Cowork to support investment professionals with research, analysis and day-to-day workflows, in its release announcing a connector to Claude for Financial Advisors; the release also discloses that Capital Group is an investor in Anthropic (company claim; no user count)",
+      "tool": "claude-code",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "China Asset Management (ChinaAMC)",
+      "date": "2026-05-31",
+      "source_url": "https://www.chnfund.com/article/AR52dddd6f-968e-1bb2-e200-3a218ede2c7c",
+      "source_note": "中国基金报 reports CEO 李一梅's keynote setting out AI adoption across 投研 (investment research), 服务 (client service) and 运营 (operations), and naming the 「华夏飞翼固收一体化智能平台」, which 「大幅提升了组合分析、交易执行的效率，优化了资产配置逻辑，还能沉淀优质的投研成果」 — substantially improved portfolio-analysis and trade-execution efficiency and optimised asset-allocation logic (company claim; no metric given)",
+      "tool": "internal-build",
+      "names": [
+        "华夏飞翼固收一体化智能平台"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "China Asset Management (ChinaAMC)",
+      "date": "2026-06-22",
+      "source_url": "https://www.chnfund.com/article/AR20260621094952351",
+      "source_note": "中国基金报 interviews deputy general manager and CIO 阳琨: 「过去三年，华夏基金持续加大AI投研赋能投入，搭建主动投研『灵犀系统』、固定收益投研『飞翼系统』等智能体系，全面覆盖投前决策、投中辅助、投后分析全流程，实现投研成果标准化沉淀、投研流程可复制、交易执行可预判」 — two named intelligent systems built over three years covering the full pre-trade, in-trade and post-trade research workflow",
+      "tool": "internal-build",
+      "names": [
+        "灵犀系统",
+        "飞翼系统"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "China Asset Management (ChinaAMC)",
+      "date": "2026-11-07",
+      "source_url": "https://wap.stockstar.com/detail/IG2026110700018204",
+      "source_note": "中国基金报 relays ChinaAMC: its AI research platform 「知几」(AIsight) has built more than twenty expert-level skills covering key research scenarios (company claim)",
+      "tool": "internal-build",
+      "names": [
+        "知几"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "China Europe Fund Management",
+      "date": "2025-02-07",
+      "source_url": "https://www.chnfund.com/article/ARb3b8504a-126c-79fa-d5a0-3a17f32955bc",
+      "source_note": "中国基金报 reports 中欧基金 「近期完成了DeepSeek系列开源模型的私有化部署」, with use 「未来将根据效果运用到办公、投资研究、客户服务等领域」 — the deployment is completed, the application stated in the future tense",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "China Merchants Fund Management",
+      "date": "2025-03-04",
+      "source_url": "https://www.21jingji.com/article/20250304/herald/f0ea921ef44946aa1d0ce8895185b2b8.html",
+      "source_note": "21世纪经济报道 names 招商基金 among 近20家 large and mid-size public fund managers that 「已完成DeepSeek系列开源模型私有化部署」, reporting the firm 「完成系列开源模型的本地化部署，并在内部场景中验证其效率和表现优势」 and that its technology team 「新增部署R1量化版本，相对于全参数版本降低部分算力成本」",
+      "tool": "deepseek",
+      "status": "piloting",
+      "voice": "press"
+    },
+    {
+      "institution": "China Universal Asset Management",
+      "date": "2023-03",
+      "source_url": "https://www.21jingji.com/article/20250207/herald/2382fb9e224f1b6918a5745333d6c8ff.html",
+      "source_note": "汇添富基金 becomes one of the first ecosystem partners for Baidu's 文心一言 (ERNIE Bot), 「积极探索大语言模型在基础问题解答、客户需求识别、内部效率提升等方面的应用」 — actively exploring large-language-model use for basic question answering, client-need identification and internal efficiency (firm's own account, published 2025-02-07)",
+      "tool": "ernie",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "China Universal Asset Management",
+      "date": "2025-02-07",
+      "source_url": "https://www.21jingji.com/article/20250207/herald/2382fb9e224f1b6918a5745333d6c8ff.html",
+      "source_note": "汇添富基金 announces it has completed private deployment of the DeepSeek open-source model family, stating the models 「将应用于投资研究、产品销售、风控合规、客户服务等核心业务场景」 (will be applied to investment research, product sales, risk/compliance and client service) while 「公司内部也正针对多个业务场景进行大模型应用的测试验证工作…为后续的大规模推广和应用奠定坚实基础」 (internal testing and validation still under way to lay the groundwork for a later large-scale rollout); an AI team codenamed 「deepfund」 is formed in the internet-finance department for fund e-commerce",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "China Universal Asset Management",
+      "date": "2025-03-04",
+      "source_url": "https://www.21jingji.com/article/20250304/herald/f0ea921ef44946aa1d0ce8895185b2b8.html",
+      "source_note": "21世纪经济报道 reports that 汇添富基金 「今年春节后完成了DeepSeek系列开源模型的私有化部署，目前已应用于信息萃取、代码助手、通用问答等多个内部业务场景」, with 「债券台账解析场景中，系统已实现对相关台账记录的全量智能解析，识别准确率达96%以上」, 77% accuracy 「在存单报价解析场景中」, and a code assistant that 「近一个月内…累计生成代码推荐超过5万次，采纳率由原来的3%提升至10%」 — the firm is named among 近20家 public fund managers that had completed private DeepSeek deployment",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Citadel",
+      "date": "2025-12-03",
+      "source_url": "https://www.investing.com/news/stock-market-news/citadel-debuts-new-ai-tool-for-equities-investors-cto-subramanian-says-4396760",
+      "source_note": "CTO Umesh Subramanian tells Reuters, in an interview at the Reuters Next conference, that the Citadel AI Assistant — a chatbot trained on licensed transcripts, regulatory filings, brokerage research and the firm's own investment strategies — \"has been rolled out inside the firm over the past year\" and \"is now used regularly by nearly all of its equities investors\", adding that \"investment judgment still remains in human hands\" (company claim; Reuters, by Milana Vinn)",
+      "tool": "internal-build",
+      "names": [
+        "Citadel AI Assistant"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Citadel",
+      "date": "2026-05-05",
+      "source_url": "https://www.anthropic.com/news/finance-agents",
+      "source_note": "Anthropic's financial-services agent launch quotes Citadel Head of Core Engineering Atte Lahtiranta saying analysts are using Claude for Excel to build and update coverage models, separate signal from noise, and pressure-test their work",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Colonial First State",
+      "date": "2024-01",
+      "source_url": "https://news.microsoft.com/en-au/features/empowering-financial-freedom-how-colonial-first-state-is-using-ai-to-transform-wealth-management/",
+      "source_note": "Begins rolling out Copilot for Microsoft 365 with 300 licences; by July 2024 Microsoft reports 75% of employees have access, all pilot-group users report Copilot saves them time and 40% are power users saving more than 30 minutes a day, with named examples of a market analysis cut by ~70% and a proposal drafted with ~90% less effort (company claims). Group Executive of Transformation, Technology and Operations Jeroen Buwalda frames the approach as AI that will \"always only be a 'Copilot', not autopilot, with the human front and centre\"",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Colonial First State",
+      "date": "2024-07-30",
+      "source_url": "https://www.cfs.com.au/about-us/media/cfs-signs-five-year-agreement-with-microsoft",
+      "source_note": "CFS announces a five-year agreement with Microsoft underpinning its cloud and generative-AI use, itemising Azure OpenAI Service work on member-feedback analysis, support for the FirstTech technical advisory team on superannuation legislation, and contact-centre agent assistance, alongside existing Azure Data Factory, Power BI, Defender and Sentinel infrastructure",
+      "tool": "azure-openai",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "DWS Group",
+      "date": "2026-03",
+      "source_url": "https://download.dws.com/download/asset/8560611e-a5f4-4d6e-a687-455513c33ab1",
+      "source_note": "Annual Report 2025: “Our teams are using AI productivity tools and Generative AI platforms such as M365 Copilot within Microsoft applications allowing us to reduce manual effort” (company claim).",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "DWS Group",
+      "date": "2026-07-29",
+      "source_url": "https://download.dws.com/download/asset/cce48ce4-881c-4e27-9fc5-d715551e1f59",
+      "source_note": "Half Year Report 2026, under the priority “Future of Finance”: “We have also rolled out Copilot company-wide, thereby significantly broadening the use of artificial intelligence in everyday work” (company claim).",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Dacheng Fund Management",
+      "date": "2025-03-05",
+      "source_url": "https://www.21jingji.com/article/20250305/696d0c01db4dc5c2ca517ab0c5f260c4.html",
+      "source_note": "Named in 21世纪经济报道's census of nearly 30 large and mid-size public fund managers among the roughly 20 that 「已完成DeepSeek系列开源模型私有化部署」 — had completed private deployment of the DeepSeek open-source model series (list entry only; the census carries no Dacheng-specific paragraph)",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Daiwa Asset Management",
+      "date": "2026-01-07",
+      "source_url": "https://www.nikkei.com/nkd/disclosure/tdnr/20260107529776/",
+      "source_note": "ドキュメント審査AIシステム developed from July 2025 and 「10月より当社にて導入しております」; insider-detection system screens analyst interview records for 重要事実 (FIEA Art. 166(2)) before internal circulation, 「2026年4月の実務導入を予定」, voice-data extension flagged — no user count, policy or committee.",
+      "tool": "internal-build",
+      "names": [
+        "ドキュメント審査AIシステム"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Daiwa Asset Management",
+      "date": "2026-01-30",
+      "source_url": "https://prtimes.jp/main/html/rd/p/000000127.000118152.html",
+      "source_note": "Own release: a second joint development with LegalOn — an インサイダー情報検知AIシステム that screens records of analysts' interviews with listed companies for information that could constitute a 重要事実 under Article 166(2) of the Financial Instruments and Exchange Act before it is shared internally, with 実務導入 planned for April 2026; the same release states the earlier document-review AI has been in place at the firm 「10月より」 (since October)",
+      "tool": "internal-build",
+      "names": [
+        "インサイダー情報検知AIシステム"
+      ],
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "E Fund Management",
+      "date": "2024-09-23",
+      "source_url": "https://www.stcn.com/article/detail/1328239.html",
+      "source_note": "证券时报网 reports EFundGPT is already in real use — published pieces carry the tag 「以上内容由EFundGPT生成」 (the above content was generated by EFundGPT) — and that E Fund has filed trademark applications for 「EFundGPT」 and 「易识观澜」",
+      "tool": "internal-build",
+      "names": [
+        "EFundGPT"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "E Fund Management",
+      "date": "2025-02-15",
+      "source_url": "https://www.chnfund.com/article/AR82dfae38-b1c3-70f9-0929-3a181b418f27",
+      "source_note": "E Fund completes private deployment of the full-parameter DeepSeek model on internal infrastructure, and reports EFundGPT 「应用落地」 across research support, copy generation, coding, daily meeting minutes, data queries and intelligent trading",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "E Fund Management",
+      "date": "2025-02-15",
+      "source_url": "https://www.chnfund.com/article/AR82dfae38-b1c3-70f9-0929-3a181b418f27",
+      "source_note": "E Fund completes private deployment of the full-parameter DeepSeek model on internal infrastructure, and reports EFundGPT 「应用落地」 across research support, copy generation, coding, daily meeting minutes, data queries and intelligent trading",
+      "tool": "internal-build",
+      "names": [
+        "EFundGPT"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "E Fund Management",
+      "date": "2025-03-13",
+      "source_url": "https://www.stcn.com/article/detail/1580151.html",
+      "source_note": "Upgraded with DeepSeek's synthetic-data and knowledge-distillation techniques, EFundGPT is reported to 「可以覆盖70%以上业务部门的人工智能应用生态」 (able to cover the AI application ecosystem of 70%+ of business departments), alongside an AI 「宏观研究员」 (macro researcher) credited with improving macro research efficiency and accuracy (company claim)",
+      "tool": "internal-build",
+      "names": [
+        "EFundGPT"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "E Fund Management",
+      "date": "2026",
+      "source_url": "https://www.chnfund.com/article/ARa8b273a6-b86e-9558-ae0f-3a231b97db93",
+      "source_note": "E Fund says it launched EWork, an enterprise-grade AI infrastructure platform, 「推动AI能力在投研全场景规模化应用」 — to drive scaled application of AI capability across all investment-research scenarios",
+      "tool": "internal-build",
+      "names": [
+        "EWork"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "E Fund Management",
+      "date": "2026-09-06",
+      "source_url": "https://www.cls.cn/detail/2475116",
+      "source_note": "As reported September 6, 2026: EWork skills and governance across business lines reported; the underlying rollout date is not established",
+      "tool": "internal-build",
+      "names": [
+        "EWork"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "E Fund Management",
+      "date": "2026-11-13",
+      "source_url": "https://finance.eastmoney.com/a/202611133930622056.html",
+      "source_note": "21世纪经济报道 interview with E Fund's CIO: EWork, the firm's self-built enterprise AI operating system, links large models to internal knowledge and business systems; as of end-Q3 「大多数用户都在使用该平台，其中活跃用户占比相当高」 (most users are using the platform, with a fairly high share of active users); AI stays a Copilot and investment decisions stay with the team (company claim)",
+      "tool": "internal-build",
+      "names": [
+        "EWork"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "EQT",
+      "date": "2024-05-31",
+      "source_url": "https://eqtgroup.com/thinq/technology/how-exactly-is-eqt-using-ai",
+      "source_note": "EQT publishes “How exactly is EQT using AI?”, describing Motherbrain in active use across the deal management workflow, market analysis and monitoring of targets and competitors, talent sourcing, and pipeline and advisor tracking, with outputs surfaced for humans who retain decision authority",
+      "tool": "internal-build",
+      "names": [
+        "Motherbrain"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Elo (Työeläkeyhtiö Elo)",
+      "date": "2024-03-06",
+      "source_url": "https://www.elo.fi/fi-fi/elomedia/2024/tekoaly-tulee-myos-elakeyhtioon",
+      "source_note": "Own Elomedia article \"Tekoäly tulee myös eläkeyhtiöön\": the customer-service chatbot handled 26,000 conversations in 2023 and resolved 77% without a human (60% positive feedback); AI already supports the pension-granting decision process though a person always makes the decision; Microsoft M365 Copilot named as an emerging tool",
+      "tool": "m365-copilot",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "ExodusPoint Capital Management",
+      "date": "2026-09-30",
+      "source_url": "https://hedgeweek.com/news/exoduspoint-partners-with-anthropic",
+      "source_note": "Hedgeweek, relaying a Bloomberg report and a firm statement: ExodusPoint is working with Anthropic to integrate Claude into its proprietary AI platform, Atlas, “with the aim of supporting investment research, portfolio management and operational functions”; “More than 80% of ExodusPoint employees use Atlas each week” (company claim)",
+      "tool": "claude",
+      "status": "evaluating",
+      "voice": "press"
+    },
+    {
+      "institution": "ExodusPoint Capital Management",
+      "date": "2026-09-30",
+      "source_url": "https://hedgeweek.com/news/exoduspoint-partners-with-anthropic",
+      "source_note": "Same report: the firm says Claude Code “has already delivered measurable efficiency gains for its operations team, saving approximately four analyst hours per day on average”, after testing leading models across investment research, operations and software engineering (company claim)",
+      "tool": "claude-code",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "ExodusPoint Capital Management",
+      "date": "2026-09-30",
+      "source_url": "https://hedgeweek.com/news/exoduspoint-partners-with-anthropic",
+      "source_note": "Hedgeweek, relaying a Bloomberg report and a firm statement: ExodusPoint is working with Anthropic to integrate Claude into its proprietary AI platform, Atlas, “with the aim of supporting investment research, portfolio management and operational functions”; “More than 80% of ExodusPoint employees use Atlas each week” (company claim)",
+      "tool": "internal-build",
+      "names": [
+        "Atlas"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Fidelity Investments",
+      "date": "2023-10-31",
+      "source_url": "https://www.ai-cio.com/news/at-fidelity-ai-provides-extra-eyes-to-spot-red-flags/",
+      "source_note": "Chief Investment Officer reports that Fidelity's portfolio managers, sales and other staff use Saifr's natural-language processing to spot potential brand, reputational and regulatory risks in communications before they go to investor clients or the public, in real time as emails, presentations and speeches are created, and that Fidelity also checks materials for new funds it is launching with it",
+      "tool": "internal-build",
+      "names": [
+        "Saifr"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Franklin Templeton",
+      "date": "2026-01-29",
+      "source_url": "https://investors.franklintempleton.com/news-center/press-releases/press-release-details/2026/New-Intelligence-Hub-Marks-Expansion-of-Franklin-Templetons-Strategic-Collaboration-with-Microsoft/default.aspx",
+      "source_note": "Franklin Templeton launches Intelligence Hub, “a modular, AI-driven distribution platform powered by Microsoft Azure”, to its U.S. Distribution teams after a multi-month pilot, calling it “a production-ready platform” that delivered “reduced daily preparation time and a significant increase in value-added client interactions”",
+      "tool": "internal-build",
+      "names": [
+        "Intelligence Hub"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Franklin Templeton",
+      "date": "2026-06-29",
+      "source_url": "https://sloanreview.mit.edu/article/transforming-investing-with-ai-at-franklin-templeton/",
+      "source_note": "Names PM Copilot, an \"Agentic Analyst\", back-office reconciliation automation, and \"rapid adoption of virtually every AI tool made available to employees\"; also describes a client-facing goals-optimization product",
+      "tool": "internal-build",
+      "names": [
+        "PM Copilot"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Franklin Templeton",
+      "date": "2026-11-05",
+      "source_url": "https://openai.com/index/franklin-templeton/",
+      "source_note": "OpenAI customer story: Codex “is one of several tools our investment teams are using to develop workflows for investment research”; Investment AI champions are turning hackathon experiments into “production-ready workflows” with security review and data controls (vendor-published, company claim)",
+      "tool": "codex",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Fullgoal Fund Management",
+      "date": "2025-03-04",
+      "source_url": "https://www.21jingji.com/article/20250304/herald/f0ea921ef44946aa1d0ce8895185b2b8.html",
+      "source_note": "21世纪经济报道's census of nearly 30 large and mid-size public fund managers names Fullgoal among the roughly 20 that had completed private deployment of the DeepSeek open-source model series; Fullgoal itself says open-source models 「将」 play an increasingly key role in digital transformation, investment-strategy optimisation and risk-control build-out — future tense — and calls validating business-scenario AI deployment a prerequisite of AI exploration (company claims)",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "GIC",
+      "date": "2023",
+      "source_url": "https://www.tradersmagazine.com/featured_articles/gics-equity-trading-head-travis-ni-balances-technical-and-interpersonal-skills/",
+      "source_note": "Launches ChatGIC, an enterprise secure ChatGPT, marking the start of broader AI adoption",
+      "tool": "internal-build",
+      "names": [
+        "ChatGIC"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "GIC",
+      "date": "2025",
+      "source_url": "https://www.gic.com.sg/uploads/2026/07/GIC_AR_2025-26_PRINT.pdf",
+      "source_note": "Launches Nadia, an AI-enabled coach with GIC-specific context available to every employee, which the FY2025/26 report (p.67) says has held 'close to 4,000 conversations' since launch; the same report (p.66) makes AI 'a core module in our new hire programme' (company claims)",
+      "tool": "internal-build",
+      "names": [
+        "Nadia"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "GIC",
+      "date": "2025-04",
+      "source_url": "https://www.top1000funds.com/2025/04/how-next-gen-investors-at-gic-temasek-harness-ai-potential/",
+      "source_note": "GIC & Temasek staff detail AI in portfolio management at Fiduciary Investors Symposium; ChatGIC and RL research with Ortec Finance disclosed",
+      "tool": "internal-build",
+      "names": [
+        "ChatGIC"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "GIC",
+      "date": "2026-07-24",
+      "source_url": "https://www.gic.com.sg/uploads/2026/07/GIC_AR_2025-26_PRINT.pdf",
+      "source_note": "FY2025/26 report, 'Building an AI-Native GIC' (p.25): dates ChatGIC's rollout 'across the enterprise' to 2023; names an AI Research Assistant over GIC's internal knowledge and 'a virtual Investment Committee member that evaluates and challenges investment proposals'; describes a recently launched enterprise AI platform integrating 'Claude and GPT' with GIC's internal data under an AI Council co-chaired by the COO and CRO; states GIC is 'moving from being AI-enabled to becoming AI-native' (company claims)",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "GIC",
+      "date": "2026-07-24",
+      "source_url": "https://www.gic.com.sg/uploads/2026/07/GIC_AR_2025-26_PRINT.pdf",
+      "source_note": "FY2025/26 report, 'Building an AI-Native GIC' (p.25): dates ChatGIC's rollout 'across the enterprise' to 2023; names an AI Research Assistant over GIC's internal knowledge and 'a virtual Investment Committee member that evaluates and challenges investment proposals'; describes a recently launched enterprise AI platform integrating 'Claude and GPT' with GIC's internal data under an AI Council co-chaired by the COO and CRO; states GIC is 'moving from being AI-enabled to becoming AI-native' (company claims)",
+      "tool": "internal-build",
+      "names": [
+        "ChatGIC",
+        "AI Research Assistant"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "GIC",
+      "date": "2026-07-24",
+      "source_url": "https://www.gic.com.sg/uploads/2026/07/GIC_AR_2025-26_PRINT.pdf",
+      "source_note": "FY2025/26 report, 'Building an AI-Native GIC' (p.25): dates ChatGIC's rollout 'across the enterprise' to 2023; names an AI Research Assistant over GIC's internal knowledge and 'a virtual Investment Committee member that evaluates and challenges investment proposals'; describes a recently launched enterprise AI platform integrating 'Claude and GPT' with GIC's internal data under an AI Council co-chaired by the COO and CRO; states GIC is 'moving from being AI-enabled to becoming AI-native' (company claims)",
+      "tool": "openai-models",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Gates Foundation",
+      "date": "2026-08-10",
+      "source_url": "https://gatesfoundation.wd1.myworkdayjobs.com/Gates/job/Seattle-WA/Senior-AI-Engineer_B021690-2",
+      "source_note": "A Senior AI Engineer requisition on the foundation's own Workday site describes the Knowledge Mgmt & Insights group as \"an AI-first team\" using LLMs and knowledge graphs, and the team's central work as \"an AI-powered intelligent data and AI platform that enables employees to discover and interact with connected knowledge through conversational experiences\"; it also requires experience with Claude Code, GitHub Copilot or Codex for internal development (company claim — job-posting text, platform described as under development)",
+      "tool": "claude-code",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "Gates Foundation",
+      "date": "2026-08-10",
+      "source_url": "https://gatesfoundation.wd1.myworkdayjobs.com/Gates/job/Seattle-WA/Senior-AI-Engineer_B021690-2",
+      "source_note": "A Senior AI Engineer requisition on the foundation's own Workday site describes the Knowledge Mgmt & Insights group as \"an AI-first team\" using LLMs and knowledge graphs, and the team's central work as \"an AI-powered intelligent data and AI platform that enables employees to discover and interact with connected knowledge through conversational experiences\"; it also requires experience with Claude Code, GitHub Copilot or Codex for internal development (company claim — job-posting text, platform described as under development)",
+      "tool": "codex",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "Gates Foundation",
+      "date": "2026-08-10",
+      "source_url": "https://gatesfoundation.wd1.myworkdayjobs.com/Gates/job/Seattle-WA/Senior-AI-Engineer_B021690-2",
+      "source_note": "A Senior AI Engineer requisition on the foundation's own Workday site describes the Knowledge Mgmt & Insights group as \"an AI-first team\" using LLMs and knowledge graphs, and the team's central work as \"an AI-powered intelligent data and AI platform that enables employees to discover and interact with connected knowledge through conversational experiences\"; it also requires experience with Claude Code, GitHub Copilot or Codex for internal development (company claim — job-posting text, platform described as under development)",
+      "tool": "github-copilot",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "Guotai Fund Management",
+      "date": "2025-01",
+      "source_url": "https://www.21jingji.com/article/20250304/herald/f0ea921ef44946aa1d0ce8895185b2b8.html",
+      "source_note": "21世纪经济报道 reports that 国泰基金 「于2025年1月底完成了DeepSeek系列模型私有化部署，搭建了国泰基金AI应用开发平台，在品牌持营、风险管控、产品运营、文档办公等业务场景中有了不错表现」 — private deployment of the DeepSeek model family completed at end-January 2025 and an in-house AI application development platform built, live across brand marketing, risk control, product operations and document/office work; the same article names 国泰基金 among 近20家 large and mid-size public fund managers that 「已完成DeepSeek系列开源模型私有化部署」",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "HOOPP (Healthcare of Ontario Pension Plan)",
+      "date": "2024-09-04",
+      "source_url": "https://hoopp.com/news-and-insights/newsroom/newsroom-details/advancing-technology-a-q-a-with-hoopp-s-chief-technology-officer",
+      "source_note": "HOOPP publishes a Q&A with its Chief Technology Officer: AI is \"infused in some of our systems and processes, such as robotic process automation and information security tools\", Microsoft Copilot has been \"recently launched\" across HOOPP, and a \"HOOPP AI Lab\" has been launched \"to explore advanced use cases for generative AI\"",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "HOOPP (Healthcare of Ontario Pension Plan)",
+      "date": "2026-07-28",
+      "source_url": "https://thelogic.co/news/exclusive/chief-ai-officer-damien-steel-hoopp-maple-8/",
+      "source_note": "The Logic profiles Damien Steel, HOOPP's new Chief Technology, Data and AI Officer — the only Maple 8 top-level role with AI in the title: ~1,100 staff can choose ChatGPT, Claude, or Copilot, an AI sandbox is live, and deal teams use AI for event-impact analysis, including a PM tool built with AI code generation to monitor the Iran war's impacts (company claims)",
+      "tool": "chatgpt",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "HOOPP (Healthcare of Ontario Pension Plan)",
+      "date": "2026-07-28",
+      "source_url": "https://thelogic.co/news/exclusive/chief-ai-officer-damien-steel-hoopp-maple-8/",
+      "source_note": "The Logic profiles Damien Steel, HOOPP's new Chief Technology, Data and AI Officer — the only Maple 8 top-level role with AI in the title: ~1,100 staff can choose ChatGPT, Claude, or Copilot, an AI sandbox is live, and deal teams use AI for event-impact analysis, including a PM tool built with AI code generation to monitor the Iran war's impacts (company claims)",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "HOOPP (Healthcare of Ontario Pension Plan)",
+      "date": "2026-07-28",
+      "source_url": "https://thelogic.co/news/exclusive/chief-ai-officer-damien-steel-hoopp-maple-8/",
+      "source_note": "The Logic profiles Damien Steel, HOOPP's new Chief Technology, Data and AI Officer — the only Maple 8 top-level role with AI in the title: ~1,100 staff can choose ChatGPT, Claude, or Copilot, an AI sandbox is live, and deal teams use AI for event-impact analysis, including a PM tool built with AI code generation to monitor the Iran war's impacts (company claims)",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Houston Endowment",
+      "date": "2024",
+      "source_url": "https://www.philanthropy.com/news/a-foundation-pilot-program-simplifies-grant-reporting-with-ai/",
+      "source_note": "Houston Endowment launches a pilot \"to use Zoom AI tools to record and transcribe virtual meetings between program officers and grantees from its civic engagement program\", replacing written portal reports with 45–90 minute recorded oral interviews (date derived from the Chronicle of Philanthropy's \"last year\" in its 1 October 2025 report)",
+      "tool": "zoom-ai",
+      "status": "piloting",
+      "voice": "press"
+    },
+    {
+      "institution": "ICBC Credit Suisse Fund Management",
+      "date": "2024-02-23",
+      "source_url": "https://m.21jingji.com/article/20240223/herald/06ee83d293b3c97493c6a36f1f2b7307_zaker.html",
+      "source_note": "21世纪经济报道's 大模型重塑金融业态 series reports the firm's generative-AI platform as launched: 「工银瑞信基金上线的FundGPT在数字人问答技术、检索增强大模型、数据分析师伴侣、AI助手等领域都取得了技术突破」 — FundGPT, launched by ICBC Credit Suisse, has achieved technical breakthroughs in digital-human Q&A, retrieval-augmented large models, a data-analyst companion and AI assistants. The launch verb 上线 is completive, but the predicate is a technical-breakthrough claim and no user count, adoption rate or per-function deployment is given",
+      "tool": "internal-build",
+      "names": [
+        "FundGPT"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "ICBC Credit Suisse Fund Management",
+      "date": "2025-03-04",
+      "source_url": "https://www.21jingji.com/article/20250304/herald/f0ea921ef44946aa1d0ce8895185b2b8.html",
+      "source_note": "Named in 21世纪经济报道's census of public fund managers' DeepSeek deployments: 「而工银瑞信则完成DeepSeek-V3/R1 671B版本部署」 — ICBC Credit Suisse, for its part, completed deployment of the DeepSeek-V3/R1 671B version. The census gives the firm this single clause and names no application built on the deployment",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "IMCO (Investment Management Corporation of Ontario)",
+      "date": "2025",
+      "source_url": "https://www.imcoinvest.com/static-assets/pdf/2025/imco-annual-report-2025.pdf",
+      "source_note": "IMCO's 2025 Annual Report states that in 2025 IMCO “finalized a strategic AI framework” built on “Value-Driven AI Solutions”, an “AI-Ready Culture” and “Responsible Governance and Oversight”, claims it is “already seeing productivity benefits” from deeper AI integration (company claim — no tool, team or measure named), and says it “completed detailed communication, training and other execution plans for an enterprise-wide rollout of Microsoft 365 Copilot™”; the CEO's letter describes this as having “launched a strategy governing our adoption of artificial intelligence (AI)”",
+      "tool": "m365-copilot",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "Insight Partners",
+      "date": "2026-11-24",
+      "source_url": "https://www.youtube.com/watch?v=Di9J5V-KJhs",
+      "source_note": "CapLink Group publishes on YouTube its interview of Managing Director Deven Parekh by a Latham & Watkins partner (recording date not stated): he says Insight is looking at \"every workflow\" in the organization for AI, that he gathers prospect-meeting information through Claude integrations into the firm's backend systems, and that he uses a Claude integration with Outlook; putting AI cohort analysis into \"next Monday's memo\" is framed as a possibility (company claims, made on camera; no policy or governance body mentioned)",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Invesco Great Wall Fund Management",
+      "date": "2025-02-07",
+      "source_url": "https://www.chnfund.com/article/ARb3b8504a-126c-79fa-d5a0-3a17f32955bc",
+      "source_note": "The firm's IT head states 「公司已在DeepSeek-R1开源版本上完成了私有化部署」 — the company has completed private deployment on the open-source DeepSeek-R1 version — and describes the model as 「展现出应用价值」, showing application value, across investment research, risk management, product operations, software development and internal knowledge-base management, with deeper integration into business needs framed as a subsequent-stage plan",
+      "tool": "deepseek",
+      "status": "piloting",
+      "voice": "press"
+    },
+    {
+      "institution": "Investcorp",
+      "date": "2024-09-24",
+      "source_url": "https://www.investcorp.com/investcorps-strategic-capital-group-announces-partnership-with-diligentiq/",
+      "source_note": "Investcorp Strategic Capital Group (ISCG, $1.5B AUM) announces a partnership with DiligentIQ, a generative-AI platform for private-markets due diligence; Investment Partner Tim Osnabrug says ISCG are \"early adopters of the DiligentIQ platform\" and \"have seen firsthand the transformative power of AI in our operations\"",
+      "tool": "diligentiq",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Investcorp",
+      "date": "2026-07-19",
+      "source_url": "https://www.youtube.com/watch?v=Nd4aNU2fYVs",
+      "source_note": "The National publishes on YouTube its Inside Brief interview with Executive Chairman Mohammed Alardhi, recorded at Investcorp's London office (date not stated): he says the firm \"democratized\" AI so that staff who need it have tools such as ChatGPT or Anthropic's (auto-caption: \"chpt or anthropic\"), and that it now plans to go \"process by process\" to redo workflows with AI (company claim; no usage figure, no governance body; process-by-process is intent)",
+      "tool": "chatgpt",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Investcorp",
+      "date": "2026-07-19",
+      "source_url": "https://www.youtube.com/watch?v=Nd4aNU2fYVs",
+      "source_note": "The National publishes on YouTube its Inside Brief interview with Executive Chairman Mohammed Alardhi, recorded at Investcorp's London office (date not stated): he says the firm \"democratized\" AI so that staff who need it have tools such as ChatGPT or Anthropic's (auto-caption: \"chpt or anthropic\"), and that it now plans to go \"process by process\" to redo workflows with AI (company claim; no usage figure, no governance body; process-by-process is intent)",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "J.P. Morgan Asset Management",
+      "date": "2023-10-06",
+      "source_url": "https://www.institutionalinvestor.com/article/2ca5f0pgripub280t9hxc/corner-office/j-p-morgan-promises-its-fundamental-portfolio-managers-an-ai-co-pilot-not-a-boss",
+      "source_note": "Institutional Investor reports SpectrumGPT, a GPT-4 tool running inside JPMorgan's own cloud environment, is \"still being tested and evaluated\" with fundamental equity portfolio managers to turn unstructured data into first-draft research notes; global head of data science Arezu Moghadam frames the PM as retaining authority — \"I'm still the decision maker here, I'm still the accountable person here\"",
+      "tool": "internal-build",
+      "names": [
+        "SpectrumGPT"
+      ],
+      "status": "evaluating",
+      "voice": "press"
+    },
+    {
+      "institution": "J.P. Morgan Asset Management",
+      "date": "2023-10-06",
+      "source_url": "https://www.institutionalinvestor.com/article/2ca5f0pgripub280t9hxc/corner-office/j-p-morgan-promises-its-fundamental-portfolio-managers-an-ai-co-pilot-not-a-boss",
+      "source_note": "Institutional Investor reports SpectrumGPT, a GPT-4 tool running inside JPMorgan's own cloud environment, is \"still being tested and evaluated\" with fundamental equity portfolio managers to turn unstructured data into first-draft research notes; global head of data science Arezu Moghadam frames the PM as retaining authority — \"I'm still the decision maker here, I'm still the accountable person here\"",
+      "tool": "openai-models",
+      "status": "evaluating",
+      "voice": "press"
+    },
+    {
+      "institution": "J.P. Morgan Asset Management",
+      "date": "2026-01-07",
+      "source_url": "https://fortune.com/2026/01/07/jamie-dimon-jpmorgan-asset-management-proxy-advisory-iss-glass-lewis-what-it-means/",
+      "source_note": "Severs all ties with proxy advisers ISS and Glass Lewis and will \"rely solely on an internal, AI-driven voting platform called Proxy IQ\" for US shareholder voting — \"the first such move by a major asset manager\"",
+      "tool": "internal-build",
+      "names": [
+        "Proxy IQ"
+      ],
+      "status": "evaluating",
+      "voice": "press"
+    },
+    {
+      "institution": "Jane Street",
+      "date": "2026-02-05",
+      "source_url": "https://blog.janestreet.com/i-design-with-claude-code-more-than-figma-now-index/",
+      "source_note": "Own blog: a Jane Street designer reports building interactive prototypes of internal apps directly with Claude — \"In the past 2 months the situations where I've reached for Figma have fallen off a cliff\" and \"for some new apps I'm even skipping Figma entirely, iterating on the visual design from the beginning with Claude\" (one designer's account; the post gives no firm-wide adoption figure)",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Jane Street",
+      "date": "2026-05-26",
+      "source_url": "https://blog.janestreet.com/strace-ui-bonsai-term-and-the-tui-renaissance/",
+      "source_note": "Own blog: \"We developed our own Claude Code–ish tool, called AIDE, (which we built to maintain the freedom to choose between different model vendors, to suit our unusual development environment, and to better control the execution sandbox)\"; the same post reports an engineer building a working internal TUI prototype \"in less than ten minutes\" with AI agents, and internal expect tests written so \"the AI [can] check its own work\"",
+      "tool": "internal-build",
+      "names": [
+        "AIDE"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Jane Street",
+      "date": "2026-09-30",
+      "source_url": "https://blog.janestreet.com/wrought-2026-sp/",
+      "source_note": "Own blog on the 2026 software-engineering interns: an AI Assistants team studies how people at Jane Street use “our AI tools”, including AIDE Mint, “a popular tool among developers that turns a Slack conversation into a task for an AI agent to complete asynchronously”, whose code changes “didn’t consistently make it into production”",
+      "tool": "internal-build",
+      "names": [
+        "AIDE Mint"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "KB Asset Management",
+      "date": "2025-10-01",
+      "source_url": "https://www.hankyung.com/article/2025100197061",
+      "source_note": "한국경제 reports 「KB자산운용은 앤더슨을 기반으로 'KB 글로벌주식솔루션EMP 펀드', 'KB 올에셋AI솔루션EMP 펀드' 등을 운용 중이다」 — the firm runs two public EMP funds on 앤더슨(ANDERSON), the deep-learning system it built in-house from 2016 to analyse global market data and produce optimal portfolios",
+      "tool": "internal-build",
+      "names": [
+        "ANDERSON"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "KLP (Kommunal Landspensjonskasse)",
+      "date": "2026-06-16",
+      "source_url": "https://www.ipe.com/analysis/nordic-pension-funds-embrace-ai-for-efficiency-and-insight/10137127.article",
+      "source_note": "EVP of technology Rune Hørnes tells IPE that KLP is in the early stages of adopting AI and gradually scaling its use across the organisation, naming Microsoft Copilot with Edge and M365, GitHub Copilot for software development, domain assistants BankingGPT and PropertyGPT, and Pythia, a KLP-developed assistant that helps employees find and use internal knowledge across systems and domains; customer-facing use is \"just beginning to explore\". He cites GDPR and data-residency concerns and states that governance, guidelines and user awareness are still needed (company claims)",
+      "tool": "github-copilot",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "KLP (Kommunal Landspensjonskasse)",
+      "date": "2026-06-16",
+      "source_url": "https://www.ipe.com/analysis/nordic-pension-funds-embrace-ai-for-efficiency-and-insight/10137127.article",
+      "source_note": "EVP of technology Rune Hørnes tells IPE that KLP is in the early stages of adopting AI and gradually scaling its use across the organisation, naming Microsoft Copilot with Edge and M365, GitHub Copilot for software development, domain assistants BankingGPT and PropertyGPT, and Pythia, a KLP-developed assistant that helps employees find and use internal knowledge across systems and domains; customer-facing use is \"just beginning to explore\". He cites GDPR and data-residency concerns and states that governance, guidelines and user awareness are still needed (company claims)",
+      "tool": "internal-build",
+      "names": [
+        "BankingGPT",
+        "PropertyGPT",
+        "Pythia"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "KLP (Kommunal Landspensjonskasse)",
+      "date": "2026-06-16",
+      "source_url": "https://www.ipe.com/analysis/nordic-pension-funds-embrace-ai-for-efficiency-and-insight/10137127.article",
+      "source_note": "EVP of technology Rune Hørnes tells IPE that KLP is in the early stages of adopting AI and gradually scaling its use across the organisation, naming Microsoft Copilot with Edge and M365, GitHub Copilot for software development, domain assistants BankingGPT and PropertyGPT, and Pythia, a KLP-developed assistant that helps employees find and use internal knowledge across systems and domains; customer-facing use is \"just beginning to explore\". He cites GDPR and data-residency concerns and states that governance, guidelines and user awareness are still needed (company claims)",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Legal & General",
+      "date": "2025-10-15",
+      "source_url": "https://group.legalandgeneral.com/en/newsroom/press-releases/l-g-announces-collaboration-with-microsoft-to-drive-customer-focused-ai-transformation",
+      "source_note": "Announces a Microsoft collaboration rebuilding Retail customer service on Microsoft Dynamics 365 Contact Center with integrated Copilot for transcription and case summaries — the platform will \"analyse conversations to suggest relevant next steps and examine tone and sentiment of calls\" — with a first phase covering workplace savings, retail protection policies and annuities across 12.4 million customers",
+      "tool": "dynamics-365-copilot",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "Legal & General",
+      "date": "2026-02",
+      "source_url": "https://www.legalandgeneral.com/asset/492121/globalassets/employer/inside-legal--general/inside-lg-february-2026.pdf",
+      "source_note": "L&G's February 2026 DC Digest for employers says “Copilot Chat is now available to everyone”, with “new training, guidance and best-practice resources supporting colleagues to use AI securely and confidently” (company claim; availability, no usage figure)",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Legal & General",
+      "date": "2026-06-16",
+      "source_url": "https://group.legalandgeneral.com/newsroom/press-releases/2026/6/lg-expands-microsoft-collaboration-to-accelerate-ai-enablement-and-transform-customer-experience/",
+      "source_note": "Signs a three-year expansion of the Microsoft agreement: L&G \"will continue to deploy Microsoft 365 Copilot to all 10,000 employees globally\" alongside an Azure expansion, and reports an eight-point year-on-year Q1 rise in Net Promoter Score in DC & Workplace Savings, with AI already supporting service to more than 12 million customers",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "M&G",
+      "date": "2025-06-19",
+      "source_url": "https://www.microsoft.com/en/customers/story/23651-m-and-g-microsoft-365-copilot",
+      "source_note": "Microsoft publishes an M&G customer story: Microsoft 365 Copilot expanded from a 300-user pilot to 600 staff, GitHub Copilot credited with 11 of a 22% cut in development time, and “PRAI” code review scanning 2m+ lines of code and flagging 3,500 issues in five months, alongside a reported 25% reduction in customer-inquiry touch time",
+      "tool": "github-copilot",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "M&G",
+      "date": "2025-06-19",
+      "source_url": "https://www.microsoft.com/en/customers/story/23651-m-and-g-microsoft-365-copilot",
+      "source_note": "Microsoft publishes an M&G customer story: Microsoft 365 Copilot expanded from a 300-user pilot to 600 staff, GitHub Copilot credited with 11 of a 22% cut in development time, and “PRAI” code review scanning 2m+ lines of code and flagging 3,500 issues in five months, alongside a reported 25% reduction in customer-inquiry touch time",
+      "tool": "internal-build",
+      "names": [
+        "PRAI"
+      ],
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "M&G",
+      "date": "2025-06-19",
+      "source_url": "https://www.microsoft.com/en/customers/story/23651-m-and-g-microsoft-365-copilot",
+      "source_note": "Microsoft publishes an M&G customer story: Microsoft 365 Copilot expanded from a 300-user pilot to 600 staff, GitHub Copilot credited with 11 of a 22% cut in development time, and “PRAI” code review scanning 2m+ lines of code and flagging 3,500 issues in five months, alongside a reported 25% reduction in customer-inquiry touch time",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "M&G",
+      "date": "2025-09-22",
+      "source_url": "https://www.waterstechnology.com/data-management/7952710/mg-investments-replaces-research-platform-with-bloomberg%E2%80%99s-rms",
+      "source_note": "WatersTechnology reports M&G Investments replacing its research platform with Bloomberg's Research Management Solutions, putting equity research on “Bloomberg's AI-powered research engine containing more than 400 million company documents”",
+      "tool": "bloomberg-rms",
+      "status": "evaluating",
+      "voice": "press"
+    },
+    {
+      "institution": "Man Group",
+      "date": "2024-07-10",
+      "source_url": "https://www.man.com/insights/AI-asset-management-lightbulb-moment",
+      "source_note": "Man Group researchers report generative-AI adoption above 70% of employees, with GitHub Copilot used for prototyping, ChatGPT being tested for document data extraction and hypothesis generation, and internal chatbots under development to comprehend Man's own code",
+      "tool": "chatgpt",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "Man Group",
+      "date": "2024-07-10",
+      "source_url": "https://www.man.com/insights/AI-asset-management-lightbulb-moment",
+      "source_note": "Man Group researchers report generative-AI adoption above 70% of employees, with GitHub Copilot used for prototyping, ChatGPT being tested for document data extraction and hypothesis generation, and internal chatbots under development to comprehend Man's own code",
+      "tool": "github-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Man Group",
+      "date": "2025-07-11",
+      "source_url": "https://www.hedgeweek.com/man-group-deploys-agentic-ai-for-quant-signal-discovery/",
+      "source_note": "Man Numeric's agentic system AlphaGPT has produced several dozen investment signals approved for live trading; PM Ziang Fang: “I wouldn't call it autopilot, because we have a lot of checkpoints in place”",
+      "tool": "internal-build",
+      "names": [
+        "AlphaGPT"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Man Group",
+      "date": "2025-11-13",
+      "source_url": "https://www.man.com/insights/what-ai-can-do-for-alpha",
+      "source_note": "Man Group details AlphaGPT's hypothesis-generation, implementation and evaluation pipeline: every AI-generated strategy entering live trading must pass the same Investment Committee thresholds as a human-generated one, under substantial human oversight",
+      "tool": "internal-build",
+      "names": [
+        "AlphaGPT"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Man Group",
+      "date": "2026-02-11",
+      "source_url": "https://www.man.com/news-centre/man-group-anthropic-partnership",
+      "source_note": "Man Group announces a partnership with Anthropic, using Claude and the agentic coding tool Claude Code across its portfolio-management and technology teams globally",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Man Group",
+      "date": "2026-02-11",
+      "source_url": "https://www.man.com/news-centre/man-group-anthropic-partnership",
+      "source_note": "Man Group announces a partnership with Anthropic, using Claude and the agentic coding tool Claude Code across its portfolio-management and technology teams globally",
+      "tool": "claude-code",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Manulife Investment Management",
+      "date": "2025-09-30",
+      "source_url": "https://www.manulife.com/ca/en/about-us/news/manulife-wealth-and-asset-management-brings-transformative-power-of-ai-to-its-investment-teams",
+      "source_note": "Manulife launched its AI Research Assistant for public-markets research, cutting document-mining time by 70–80% and reaching 65% adoption among investment-team members shortly after launch.",
+      "tool": "internal-build",
+      "names": [
+        "AI Research Assistant"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Manulife Investment Management",
+      "date": "2025-10-01",
+      "source_url": "https://www.prnewswire.com/news-releases/manulife-wealth--asset-management-brings-transformative-power-of-ai-to-its-investment-teams-302572619.html",
+      "source_note": "Manulife Wealth & Asset Management announces the AI Research Assistant Platform is in use by its public-markets investment teams — synthesizing company financials, sell-side commentary, internal notes, earnings transcripts and news — with “65% of public markets investment team members” having incorporated it as of 2025-08-31 and document-mining time cut “by 70-80%” (company claims); the release ties the platform to Manulife's Responsible AI Principles and to “keeping investment decisions with the portfolio management team”",
+      "tool": "internal-build",
+      "names": [
+        "AI Research Assistant"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Manulife Investment Management",
+      "date": "2025-10-09",
+      "source_url": "https://www.manulifeim.com/en/viewpoints/market-outlook/implementing-ai-better-investor-outcomes",
+      "source_note": "Manulife’s public-markets teams have integrated its proprietary AI Research Assistant into investment workflows, with more than two-thirds of investment personnel using AI to accelerate research while retaining human decision-making.",
+      "tool": "internal-build",
+      "names": [
+        "AI Research Assistant"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Manulife Investment Management",
+      "date": "2026-05-20",
+      "source_url": "https://www.prnewswire.com/news-releases/manulife-wealth--asset-management-continues-to-build-its-ai-leadership-and-impact-with-ai-powered-tools-enabling-better-advisor-and-customer-experiences-302777780.html",
+      "source_note": "Manulife Wealth & Asset Management announces three further live AI tools — a Manulife Wealth compliance Q&A assistant (“nearly 980 users and more than 5,400 conversations to date”), a U.S. Retirement advisor-outreach tool live since March 2025, and a U.S. Retail sales platform rolled out in early 2026 — stating they “build on the success of the AI Research Assistant in Manulife Public Markets investment teams, launched in mid-2025” and “support Manulife's strategic priority of becoming an AI-powered organization”",
+      "tool": "internal-build",
+      "names": [
+        "AI Research Assistant"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "MassPRIM (Massachusetts Pension Reserves Investment Management Board)",
+      "date": "2025-02-27",
+      "source_url": "https://www.mapension.com/wp-content/uploads/2025/05/Board-Meeting-Minutes-02272025.pdf",
+      "source_note": "Board minutes record a probabilistic liquidity enhancement to PRIM's strategic asset allocation built with “Aiperion, an AI-based software system that we hire to assist in this work”, and a new AI use policy on the CIO's desk ahead of planned AI tools in the Microsoft Office suite (company claim).",
+      "tool": "aiperion",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "MassPRIM (Massachusetts Pension Reserves Investment Management Board)",
+      "date": "2025-08-14",
+      "source_url": "https://www.mapension.com/wp-content/uploads/2025/12/Board-Meeting-Minutes-08142025.pdf",
+      "source_note": "CIO tells the Board that PRIM established AI governance and staff policies in fiscal 2025 and “rolled out Microsoft's AI tool, Copilot … to a small pilot group within PRIM. I'm one of those pilot users”, with a firm-wide rollout the next step (company claim).",
+      "tool": "m365-copilot",
+      "status": "piloting",
+      "voice": "own"
+    },
+    {
+      "institution": "Maxwealth Fund Management",
+      "date": "2025-02-07",
+      "source_url": "https://www.chnfund.com/article/ARb3b8504a-126c-79fa-d5a0-3a17f32955bc",
+      "source_note": "中国基金报 reports, 据永赢基金介绍, that the firm 「已经完成了初步的私有化部署」 of the DeepSeek open-source model family 「并成功将其应用于制度解答、聊天记录整理、非结构化数据核对和代码开发等多个领域」 — a preliminary private deployment in production across policy Q&A, chat-log organisation, unstructured data reconciliation and code development",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Maxwealth Fund Management",
+      "date": "2025-03-04",
+      "source_url": "https://www.21jingji.com/article/20250304/herald/f0ea921ef44946aa1d0ce8895185b2b8.html",
+      "source_note": "21世纪经济报道 reports that 永赢基金 「主要通过Deepseek开展了问答、制度检索和非结构化交易数据整理的场景，同时还在测试文档优化、AI文档助手、智能知识库、投研数据整理、内部数据分析查询等多种应用场景」 — three scenarios launched, five more including investment-research data work still under test",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Millennium Management",
+      "date": "2026-08-06",
+      "source_url": "https://claude.com/blog/millennium-and-anthropic-are-building-a-digital-risk-analyst-with-claude",
+      "source_note": "Anthropic and Millennium announce they are co-developing a digital risk analyst that works under the supervision of Millennium's risk managers; Anthropic states Claude and Claude Code are already \"used broadly across Millennium today\", from trading desks and engineering to core business functions, including across many of the firm's 340+ investment teams, and that the tool logs its reasoning, tests its actions in sandboxed environments and requires human experts to evaluate and approve its decisions",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Millennium Management",
+      "date": "2026-08-06",
+      "source_url": "https://claude.com/blog/millennium-and-anthropic-are-building-a-digital-risk-analyst-with-claude",
+      "source_note": "Anthropic and Millennium announce they are co-developing a digital risk analyst that works under the supervision of Millennium's risk managers; Anthropic states Claude and Claude Code are already \"used broadly across Millennium today\", from trading desks and engineering to core business functions, including across many of the firm's 340+ investment teams, and that the tool logs its reasoning, tests its actions in sandboxed environments and requires human experts to evaluate and approve its decisions",
+      "tool": "claude-code",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Millennium Management",
+      "date": "2026-09",
+      "source_url": "https://www.mlp.com/life-at-millennium/qa-with-diana-meditz-digital-twins-at-millennium/",
+      "source_note": "Millennium's own Q&A on digital twins: a twin made available that month to every employee who wants one; “more than 1,600 Digital Twins in use across the firm”; 97% of the first 150+ users interacted with their twin daily; and the first “AI Teammates” — agents built for a team or business function that operate “autonomously within boundaries that the team sets” — “live and in production” (company claims)",
+      "tool": "internal-build",
+      "names": [
+        "Digital Twins",
+        "AI Teammates"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Morgan Stanley Investment Management",
+      "date": "2025-04",
+      "source_url": "https://www.morganstanley.com/im/publication/insights/articles/article_investinginsecondordereffects_ltr.pdf",
+      "source_note": "Counterpoint Global (MSIM) publishes “AI Beneficiaries: Investing in Second-Order Effects”, documenting Culture Quant as its proprietary process built with Harvard Business School academics that “leverages alternative datasets and Morgan Stanley’s Machine Learning Lab”, and stating “we incorporate quantitative tools, such as Culture Quant, when they can complement our investment process” alongside a “Culture Quant AI Beneficiaries Dashboard” (company claim — the paper does not name which machine-learning methods the tool itself runs)",
+      "tool": "internal-build",
+      "names": [
+        "Culture Quant"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Morgan Stanley Investment Management",
+      "date": "2025-12-22",
+      "source_url": "https://www.morganstanley.com/im/publication/insights/articles/article_aishiddenwinners.pdf",
+      "source_note": "Counterpoint Global's “AI’s Hidden Winners” restates that Culture Quant is its proprietary framework, “developed by Counterpoint Global in collaboration with academic experts at Harvard Business School in 2019”, that “leverages alternative datasets and Morgan Stanley’s Machine Learning Lab” and analysed workforce data for more than 300 million employees — the paper's investment conclusions are §1(b) commentary and are not counted toward the stage",
+      "tool": "internal-build",
+      "names": [
+        "Culture Quant"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Morgan Stanley Investment Management",
+      "date": "2026-01",
+      "source_url": "https://assets.contentstack.io/v3/assets/blt9415ea4cc4157833/blt1ca9b02ee23c99d4/AI-in-Active-Fund-Management-2026.pdf",
+      "source_note": "Counterpoint Global begins a live forward-test running “a parallel AI-managed version of its Tailwinds portfolio alongside the human-managed one”, driven by its Golden Swans multi-agent research engine under an OpenAI partnership permitting up to 200 concurrent agents; Morningstar records the team as “transparent that it is too early to draw conclusions on alpha generation”",
+      "tool": "internal-build",
+      "names": [
+        "Golden Swans"
+      ],
+      "built_on": "openai-models",
+      "status": "piloting",
+      "voice": "press"
+    },
+    {
+      "institution": "Morgan Stanley Investment Management",
+      "date": "2026-01",
+      "source_url": "https://assets.contentstack.io/v3/assets/blt9415ea4cc4157833/blt1ca9b02ee23c99d4/AI-in-Active-Fund-Management-2026.pdf",
+      "source_note": "Counterpoint Global begins a live forward-test running “a parallel AI-managed version of its Tailwinds portfolio alongside the human-managed one”, driven by its Golden Swans multi-agent research engine under an OpenAI partnership permitting up to 200 concurrent agents; Morningstar records the team as “transparent that it is too early to draw conclusions on alpha generation”",
+      "tool": "openai-models",
+      "status": "piloting",
+      "voice": "press"
+    },
+    {
+      "institution": "Morgan Stanley Investment Management",
+      "date": "2026-06-08",
+      "source_url": "https://assets.contentstack.io/v3/assets/blt9415ea4cc4157833/blt1ca9b02ee23c99d4/AI-in-Active-Fund-Management-2026.pdf",
+      "source_note": "Morningstar Manager Research publishes “AI in Active Fund Management: The State of Adoption in 2026”, whose Counterpoint Global case study — informed by a discovery call with the team — names three proprietary tools built with Morgan Stanley's Machine Learning Research team: Culture Quant, SCIG (PCA/K-means clustering replacing GICS for exposure checks) and Golden Swans (up to 56 parallel persona agents, ~1 hour to a draft initiation report)",
+      "tool": "internal-build",
+      "names": [
+        "Culture Quant",
+        "SCIG",
+        "Golden Swans"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "NBIM (Norges Bank Investment Management)",
+      "date": "2026-03-24",
+      "source_url": "https://www.reuters.com/business/norway-wealth-fund-moves-towards-some-ai-driven-decisions-with-humans-control-2026-03-24/",
+      "source_note": "~50% of 700 staff building their own Claude tools; roadmap toward supervised-autonomous agents",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "National Pension Service (NPS)",
+      "date": "2026-09-09",
+      "source_url": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000001018&hmpgCd=01&hmpgBbsCd=BS20240145&sortSe=FR&pageIndex=1&searchText=&searchGbu=",
+      "source_note": "NPS selects 100 employees as the “NPS AI Frontier”, a pre-launch group using N-GPT, the generative AI built inside NPS, in their actual work to verify its accuracy and applicability before the formal opening.",
+      "tool": "internal-build",
+      "names": [
+        "N-GPT"
+      ],
+      "status": "piloting",
+      "voice": "own"
+    },
+    {
+      "institution": "National Pension Service (NPS)",
+      "date": "2026-11-09",
+      "source_url": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000001221&hmpgCd=01&hmpgBbsCd=BS20240145&sortSe=FR&pageIndex=1&searchText=&searchGbu=",
+      "source_note": "NPS reports that its in-house generative-AI service N-GPT, built on an air-gapped internal network, opened to all staff at the end of September 2026 and that within a month about 4,000 employees had used it, with 200,000 cumulative uses (company claim); work-specific AI bots are to follow within the year.",
+      "tool": "internal-build",
+      "names": [
+        "N-GPT"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Neuberger",
+      "date": "2023",
+      "source_url": "https://www.nbprivatewealth.com/en/insights/gen-ai-the-next-wave",
+      "source_note": "Neuberger Berman partners with Microsoft to launch its own \"NB ChatGPT\" pilot programme; the firm reports more than 1,700 users across the organisation at year-end using it for tasks such as translation and in departments including finance (company claim — no independent verification, and no usage rate beyond headcount)",
+      "tool": "internal-build",
+      "names": [
+        "NB ChatGPT"
+      ],
+      "status": "piloting",
+      "voice": "own"
+    },
+    {
+      "institution": "Neuberger",
+      "date": "2024-07-29",
+      "source_url": "https://www.nbprivatewealth.com/en/insights/gen-ai-the-next-wave",
+      "source_note": "Neuberger Berman publicly discloses that internal adoption in \"Gen AI: The Next Wave\", a dated insight piece by Senior Research Analyst Daniel Flax whose closing section describes the NB ChatGPT pilot, the 2017 Data Science team and the 2018 quantitative-boutique acquisition, and claims the firm is \"already seeing\" AI redirect time away from repetitive and labor-intensive tasks (company claim)",
+      "tool": "internal-build",
+      "names": [
+        "NB ChatGPT"
+      ],
+      "status": "piloting",
+      "voice": "own"
+    },
+    {
+      "institution": "Nissay Asset Management",
+      "date": "2024-07-31",
+      "source_url": "https://www.nam.co.jp/news/info/240731.html",
+      "source_note": "Own release: develops and internally releases generative-AI applications built from an employee ideathon (370 cumulative participants, 23 practical ideas), naming チャット, ESGインタビューアシスト and NAVIS検索システム, on a company-dedicated generative-AI execution environment using Azure OpenAI and Amazon Bedrock to reference internal information",
+      "tool": "aws-bedrock",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Nissay Asset Management",
+      "date": "2024-07-31",
+      "source_url": "https://www.nam.co.jp/news/info/240731.html",
+      "source_note": "Own release: develops and internally releases generative-AI applications built from an employee ideathon (370 cumulative participants, 23 practical ideas), naming チャット, ESGインタビューアシスト and NAVIS検索システム, on a company-dedicated generative-AI execution environment using Azure OpenAI and Amazon Bedrock to reference internal information",
+      "tool": "azure-openai",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Nissay Asset Management",
+      "date": "2024-07-31",
+      "source_url": "https://www.nam.co.jp/news/info/240731.html",
+      "source_note": "Own release: develops and internally releases generative-AI applications built from an employee ideathon (370 cumulative participants, 23 practical ideas), naming チャット, ESGインタビューアシスト and NAVIS検索システム, on a company-dedicated generative-AI execution environment using Azure OpenAI and Amazon Bedrock to reference internal information",
+      "tool": "internal-build",
+      "names": [
+        "ESGインタビューアシスト",
+        "NAVIS検索システム"
+      ],
+      "built_on": "azure-openai",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Nissay Asset Management",
+      "date": "2025-06-19",
+      "source_url": "https://toushin.nam.co.jp/news/info/250619.html",
+      "source_note": "Own release: generative-AI platform NAM-GPT wins Celent's Model Buyside Award 2025 (Digital Transformation and Generative AI Application category), cited for early adoption, evangelists placed in every department alongside management, and major efficiency and productivity gains in ESG information collection and evaluation tasks",
+      "tool": "internal-build",
+      "names": [
+        "NAM-GPT"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Northern Trust Asset Management",
+      "date": "2025",
+      "source_url": "https://www.northerntrust.com/content/dam/northerntrust/corporate/global/en/documents/about-us/investor-relations/2025/annual-report-2025-message-to-shareholders.pdf",
+      "source_note": "In its 2025 Annual Report Message to Shareholders, Northern Trust reports that the Asset Management business spent the year exploring AI with its investment and distribution teams and names two projects ahead of “a broader rollout in the first quarter of 2026” — a Municipal Bond Transcription AI “designed to monitor issuer calls and distill key insights” that is “currently being refined through active testing”, and a Client Action Plan that “will soon empower those employees serving U.S. institutional clients”; at Corporation level the same letter says accelerated AI deployment “including use of our proprietary NT Byron platform” now handles document ingestion and reconciliation (company claims; the document carries no printed publication date)",
+      "tool": "internal-build",
+      "names": [
+        "Municipal Bond Transcription AI",
+        "NT Byron"
+      ],
+      "status": "piloting",
+      "voice": "own"
+    },
+    {
+      "institution": "OMERS",
+      "date": "2024-08-27",
+      "source_url": "https://www.uipath.com/blog/industry-solutions/omers-ai-success-insights-for-financial-leaders",
+      "source_note": "UiPath publishes a customer story on OMERS' Automation Centre of Excellence under the heading \"AI-powered use cases: from tax compliance to financial insights\", describing a robot that reviews a trial balance and checks T2 corporate income tax output against provincial regulations and 12 automated month-end and year-end processes, and quoting director Vipin Jain; OMERS is described as \"exploring ways to embed AI with automation\" via UiPath Autopilot",
+      "tool": "uipath",
+      "status": "evaluating",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Ontario Teachers' Pension Plan",
+      "date": "2025",
+      "source_url": "https://www.otpp.com/content/dam/otpp/documents/reports/2025-ar/otpp-2025-annual-report-eng.pdf",
+      "source_note": "Ontario Teachers' 2025 annual report discloses the launch of Clarity, a generative-AI internal virtual assistant for Member Services that provides a secure access point to knowledge sources and process support and helps team members onboard and resolve member inquiries more quickly (company claim); the same report says the fund \"continued to experiment with AI across the organization\"",
+      "tool": "internal-build",
+      "names": [
+        "Clarity"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Optiver",
+      "date": "2025-09-09",
+      "source_url": "https://www.optiver.com/working-at-optiver/career-hub/why-devex-matters/",
+      "source_note": "Own engineering post \"Why DevEx matters to Optiver\" states the firm has \"already invested in Cursor and GitHub Copilot to explore how AI can support writing and reviewing code\", that the aim \"isn't to adopt every new tool on the market, but to integrate the right ones across the development cycle\", and that this means \"tailoring AI models and workflows to Optiver's development lifecycle\" — while adding \"it's still early days\"",
+      "tool": "cursor",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "Optiver",
+      "date": "2025-09-09",
+      "source_url": "https://www.optiver.com/working-at-optiver/career-hub/why-devex-matters/",
+      "source_note": "Own engineering post \"Why DevEx matters to Optiver\" states the firm has \"already invested in Cursor and GitHub Copilot to explore how AI can support writing and reviewing code\", that the aim \"isn't to adopt every new tool on the market, but to integrate the right ones across the development cycle\", and that this means \"tailoring AI models and workflows to Optiver's development lifecycle\" — while adding \"it's still early days\"",
+      "tool": "github-copilot",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "PGGM",
+      "date": "2024-10",
+      "source_url": "https://www.ipe.com/pension-funds/how-two-pension-funds-are-already-using-ai/10075914.article",
+      "source_note": "IPE reports that PGGM is using large language models in ESG, generative AI in forecasting to improve on quant models, and ChatGPT to improve coding",
+      "tool": "chatgpt",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "PGGM",
+      "date": "2025-12-03",
+      "source_url": "https://pggm.nl/en/blogs/innovations-director-mladen-sancanin-on-the-ai-accelerator-and-the-future-of-ai-within-pggm",
+      "source_note": "PGGM's innovation director sets out the \"AI Accelerator\" programme and its adoption figures — over 70% of colleagues have worked with Microsoft Copilot, 20% use one or more of the 90-plus internal AI assistants, around 700 colleagues use the PGGM Intelligent Agent monthly, and customer contact centres apply speech-to-text with generative AI to summarise phone calls — while placing collaborative and autonomous AI in later phases",
+      "tool": "internal-build",
+      "names": [
+        "PGGM Intelligent Agent"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "PGGM",
+      "date": "2025-12-03",
+      "source_url": "https://pggm.nl/en/blogs/innovations-director-mladen-sancanin-on-the-ai-accelerator-and-the-future-of-ai-within-pggm",
+      "source_note": "PGGM's innovation director sets out the \"AI Accelerator\" programme and its adoption figures — over 70% of colleagues have worked with Microsoft Copilot, 20% use one or more of the 90-plus internal AI assistants, around 700 colleagues use the PGGM Intelligent Agent monthly, and customer contact centres apply speech-to-text with generative AI to summarise phone calls — while placing collaborative and autonomous AI in later phases",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "PSP Investments",
+      "date": "2024",
+      "source_url": "https://www.investpsp.com/media/filer_public/03-our-performance/annual-report-2024/pdf/PSP-2024-annual-report-en.pdf",
+      "source_note": "PSP's fiscal 2024 annual report states it is \"exploring ways to integrate these technologies into our business model\" and that \"In fiscal 2024, we held organization-wide GenAI learning sessions and rolled out Microsoft Copilot, an AI-powered productivity tool\" (company claim — no licence count or usage rate disclosed); the same report records external speakers on generative AI at Board director-education sessions",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Partners Group",
+      "date": "2024",
+      "source_url": "https://www.partnersgroup.com/~/media/files/p/partnersgroup/universal/shareholders/reports-and-presentations/2025/sustainability-report-2024.pdf",
+      "source_note": "Partners Group's Sustainability Report 2024 (calendar-2024 reporting period) reports internal AI in production firm-wide: \"Up to 75% of employees now use AI tools regularly\" (company claim) and names three deployed tools — PRIMERA GPT, a \"ringfenced internal GPT tool\" integrated as a standard inside the Edge browser for document analysis, ideation research and proposal development; Microsoft 365 Copilot; and a GenAI search reaching data across Partners Group's locations under each user's individual access rights",
+      "tool": "internal-build",
+      "names": [
+        "PRIMERA GPT"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Partners Group",
+      "date": "2024",
+      "source_url": "https://www.partnersgroup.com/~/media/files/p/partnersgroup/universal/shareholders/reports-and-presentations/2025/sustainability-report-2024.pdf",
+      "source_note": "Partners Group's Sustainability Report 2024 (calendar-2024 reporting period) reports internal AI in production firm-wide: \"Up to 75% of employees now use AI tools regularly\" (company claim) and names three deployed tools — PRIMERA GPT, a \"ringfenced internal GPT tool\" integrated as a standard inside the Edge browser for document analysis, ideation research and proposal development; Microsoft 365 Copilot; and a GenAI search reaching data across Partners Group's locations under each user's individual access rights",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Partners Group",
+      "date": "2025",
+      "source_url": "https://partnersgroup.com/~/media/Files/P/Partnersgroup/Universal/shareholders/reports-and-presentations/2026/2025-sustainability-report.pdf",
+      "source_note": "Partners Group's 2025 Corporate Sustainability Report (calendar-2025 reporting period, published 22 April 2026) describes an AI adoption program \"throughout the firm, systematically tracking a portfolio of AI initiatives across all business functions\": generative AI extended into its proprietary PG Alpha monitoring platform as \"Alpha Intelligence\", an uplifted search over decades of proprietary information, AI-assisted RFP responses and marketing-material review, the PRIMERA.ai internal LLM platform alongside Microsoft Copilot, AI literacy sessions that \"equipped more than 400 employees\", and AI embedded \"across the full investment lifecycle – from sourcing and diligence to investment committee processes, value creation, and exits\" (company claims)",
+      "tool": "internal-build",
+      "names": [
+        "Alpha Intelligence",
+        "PRIMERA.ai"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Partners Group",
+      "date": "2025",
+      "source_url": "https://partnersgroup.com/~/media/Files/P/Partnersgroup/Universal/shareholders/reports-and-presentations/2026/2025-sustainability-report.pdf",
+      "source_note": "Partners Group's 2025 Corporate Sustainability Report (calendar-2025 reporting period, published 22 April 2026) describes an AI adoption program \"throughout the firm, systematically tracking a portfolio of AI initiatives across all business functions\": generative AI extended into its proprietary PG Alpha monitoring platform as \"Alpha Intelligence\", an uplifted search over decades of proprietary information, AI-assisted RFP responses and marketing-material review, the PRIMERA.ai internal LLM platform alongside Microsoft Copilot, AI literacy sessions that \"equipped more than 400 employees\", and AI embedded \"across the full investment lifecycle – from sourcing and diligence to investment committee processes, value creation, and exits\" (company claims)",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Penghua Fund Management",
+      "date": "2026-11-16",
+      "source_url": "https://stock.stockstar.com/IG2026111600001836.shtml",
+      "source_note": "证券时报网: Penghua issued two tenders, for compute servers and a storage system, to buy AI compute hardware and build a storage-monitoring platform, and says it will build a 「商用+开源」 large-model matrix and AI plug-in library on models such as DeepSeek (procurement and plan)",
+      "tool": "deepseek",
+      "status": "evaluating",
+      "voice": "press"
+    },
+    {
+      "institution": "Permodalan Nasional Berhad (PNB)",
+      "date": "2024-12-03",
+      "source_url": "https://www.microsoft.com/en/customers/story/19148-permodalan-nasional-berhad-microsoft-365-copilot",
+      "source_note": "Microsoft publishes a PNB customer story: Microsoft 365 Copilot deployed to staff with prompt-engineering workshops — “among the first to deploy Microsoft 365 Copilot in Malaysia” — alongside “SuperApp”, an Azure OpenAI Service HR knowledge advisor in Teams answering employees' policy questions across departments",
+      "tool": "azure-openai",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Permodalan Nasional Berhad (PNB)",
+      "date": "2024-12-03",
+      "source_url": "https://www.microsoft.com/en/customers/story/19148-permodalan-nasional-berhad-microsoft-365-copilot",
+      "source_note": "Microsoft publishes a PNB customer story: Microsoft 365 Copilot deployed to staff with prompt-engineering workshops — “among the first to deploy Microsoft 365 Copilot in Malaysia” — alongside “SuperApp”, an Azure OpenAI Service HR knowledge advisor in Teams answering employees' policy questions across departments",
+      "tool": "internal-build",
+      "names": [
+        "SuperApp"
+      ],
+      "built_on": "azure-openai",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Permodalan Nasional Berhad (PNB)",
+      "date": "2024-12-03",
+      "source_url": "https://www.microsoft.com/en/customers/story/19148-permodalan-nasional-berhad-microsoft-365-copilot",
+      "source_note": "Microsoft publishes a PNB customer story: Microsoft 365 Copilot deployed to staff with prompt-engineering workshops — “among the first to deploy Microsoft 365 Copilot in Malaysia” — alongside “SuperApp”, an Azure OpenAI Service HR knowledge advisor in Teams answering employees' policy questions across departments",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Permodalan Nasional Berhad (PNB)",
+      "date": "2025-07-29",
+      "source_url": "https://news.microsoft.com/source/asia/features/ai-power-users-in-malaysia-are-working-smarter-and-achieving-more-with-microsoft-365-copilot/",
+      "source_note": "Microsoft Asia profiles a named PNB Technology Department employee as an active Microsoft 365 Copilot user — drafting documents, building slides, summarising emails and meetings — evidencing the rollout still in live use about eight months after launch",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Pictet Asset Management",
+      "date": "2023-07",
+      "source_url": "https://am.pictet.com/ch/en/investment-views/active-equity/2026/evolving-ai-model",
+      "source_note": "Pictet AM's Quest AI stock-selection model goes live; the firm's Quest technology and data-science team later dates the strategy's launch to July 2023",
+      "tool": "internal-build",
+      "names": [
+        "Quest"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Pictet Asset Management",
+      "date": "2023-12-19",
+      "source_url": "https://www.unique.ai/en/blog/pictet-launches-the-one.chat-platform-co-developed-with-unique",
+      "source_note": "Swiss AI vendor Unique announces the go-live of One.Chat, the GPT-powered internal platform it co-developed with Pictet on Azure OpenAI — rolled out to over 5,000 group employees, with 3,000 having used it and 1,200 using it weekly for internal information retrieval, regulatory-compliance lookups, drafting, summarising and translating; Steve Blanchet, Head of Technology and Innovation at Pictet Group, is on the record",
+      "tool": "azure-openai",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Pictet Asset Management",
+      "date": "2023-12-19",
+      "source_url": "https://www.unique.ai/en/blog/pictet-launches-the-one.chat-platform-co-developed-with-unique",
+      "source_note": "Swiss AI vendor Unique announces the go-live of One.Chat, the GPT-powered internal platform it co-developed with Pictet on Azure OpenAI — rolled out to over 5,000 group employees, with 3,000 having used it and 1,200 using it weekly for internal information retrieval, regulatory-compliance lookups, drafting, summarising and translating; Steve Blanchet, Head of Technology and Innovation at Pictet Group, is on the record",
+      "tool": "internal-build",
+      "names": [
+        "One.Chat"
+      ],
+      "built_on": "azure-openai",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Pictet Asset Management",
+      "date": "2025-10",
+      "source_url": "https://am.pictet.com/us/en/investment-views/active-equity/2025/alexandra-nagy-quest-ai-driven-investment",
+      "source_note": "Pictet publishes an interview with investment manager Alexandra Nagy on the Quest AI-Driven strategy: USD 1.7bn raised over 18 months, a boosted-tree model trained on ~400 features and retrained every three months under Stéphane Daul's quantitative team, and the stage-capping detail that “validation by investment managers is needed before any of the model's recommended trades are executed”",
+      "tool": "internal-build",
+      "names": [
+        "Quest"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Pictet Asset Management",
+      "date": "2026-02",
+      "source_url": "https://am.pictet.com/ch/en/investment-views/active-equity/2026/evolving-ai-model",
+      "source_note": "Pictet's Quest technology and data-science team publishes the model's build-out: engineered features roughly doubled from about 200, data observations up more than tenfold to several billions, and compute from under 100 CPUs to over 3,000, with corresponding growth in servers and GPUs",
+      "tool": "internal-build",
+      "names": [
+        "Quest"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Pictet Asset Management",
+      "date": "2026-04-09",
+      "source_url": "https://am.pictet.com/sg/en/investment-views/active-equity/2026/innovation-with-intent",
+      "source_note": "Pictet AM's own site (article by Fund Selector Asia's Andrew Crooke): “Internal generative AI tools and research copilots are available across investment, risk and distribution functions” under group-wide AI policies; Quest's market-neutral AI strategy has passed $1.3bn and Quest AI-Driven Global Equities $2.8bn; on weekly rebalancing, human oversight allows “targeted intervention only in exceptional cases” (company claims)",
+      "tool": "internal-build",
+      "names": [
+        "Quest"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Ping An Fund Management",
+      "date": "2025-03-04",
+      "source_url": "https://www.21jingji.com/article/20250304/herald/f0ea921ef44946aa1d0ce8895185b2b8.html",
+      "source_note": "Named in 21世纪经济报道's industry census among the ~20 public fund managers that 「已完成DeepSeek系列开源模型私有化部署」 — had completed private deployment of the DeepSeek open-source model series (list entry only; the census carries no 平安基金-specific paragraph)",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Ping An Fund Management",
+      "date": "2026-05-31",
+      "source_url": "https://www.chnfund.com/article/ARae630e7e-72d1-f00a-3da7-3a218b519b1b",
+      "source_note": "中国基金报 publishes 信息技术负责人 游自强's account of a 「一一四」 technology structure: the large-model platform 「AI青蚨」 live in 投研 with 「千人千面的Agent工具」 for 个股研究、行业研究、投顾分析, an 智能参会工具 generating meeting minutes without attendance, an 智能机器人 digesting WeChat groups 「每天定时」 by email, and an 「AI审核中台」 in compliance starting from 信息披露 (company claims)",
+      "tool": "internal-build",
+      "names": [
+        "AI青蚨"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Quilter",
+      "date": "2025",
+      "source_url": "https://plc.quilter.com/4957e8/siteassets/documents/reports/annual-report-2025.pdf",
+      "source_note": "Annual Report 2025 (Sustainability / people section): Quilter “accelerated enterprise-wide AI capability through a targeted rollout of Copilot, underpinned by a strong focus on responsible adoption” — “Over 160 Copilot Champions were upskilled to support peer learning and advocacy, alongside organisation-wide training delivered through a bespoke e-learning module”, with colleagues “embraced the training, with 92% completing the introductory module” (training completion, not a usage rate). Group AuMA £141.2bn at 31 December 2025",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Quilter",
+      "date": "2025-05-15",
+      "source_url": "https://www.microsoft.com/en/customers/story/23237-quilter-microsoft-365-copilot",
+      "source_note": "Microsoft's customer story documents a phased Microsoft 365 Copilot rollout — begun in the technology department under Microsoft's Early Adoption Programme and “extended to include marketing, investment, legal, HR, and finance teams” — with Group CIO David Reynolds, Head of Audit Alex Krupa (“we mapped AI to our internal audit lifecycle”) and Quilter Cheviot investment manager Freddie Collins (“with Copilot, the breakeven point is a month”) on the record",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Quilter",
+      "date": "2026-03-24",
+      "source_url": "https://aveni.ai/blog/aveni-selected-by-quilter-for-deployment-of-ai-powered-support-across-adviser-network/",
+      "source_note": "Aveni announces that Aveni Assist is “now live across its appointed representative firms” and “has been deployed to all advisers across the Quilter network” to record, transcribe and summarise client meetings, and that it “is being used internally across the business as well”; chief distribution officer Steve Gazard says increasing use of “AI in particular, is becoming essential to strengthening how advisers work with clients”",
+      "tool": "aveni",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Robeco",
+      "date": "2024",
+      "source_url": "https://www.robeco.com/files/docm/docu-robeco-integrated-annual-report-2024.pdf",
+      "source_note": "Integrated Annual Report 2024: Robeco rolled out AI tools, including Microsoft Copilot, across the company to automate everyday tasks",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Robeco",
+      "date": "2026-06",
+      "source_url": "https://www.robeco.com/files/docm/docu-202606-robeco-ace-in-credit-research.pdf",
+      "source_note": "Robeco describes ACE, its in-house AI platform for investments, generating structured preliminary F-score reports for credit analysts",
+      "tool": "internal-build",
+      "names": [
+        "ACE"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Schroders",
+      "date": "2024-06-26",
+      "source_url": "https://www.schroders.com/en-us/us/institutional/media-center/schroders-capital-launches-ai-analyst-for-private-equity/",
+      "source_note": "Schroders Capital launches GAiiA (Generative AI Investment Analyst), an internal-only platform used by its private-equity team for due diligence and draft investment memos, with \"continual and extensive human oversight and control\"",
+      "tool": "internal-build",
+      "names": [
+        "GAiiA"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Schroders",
+      "date": "2025",
+      "source_url": "https://www.schroders.com/en/global/individual/media-centre/schroders-unveils-new-ai-tools-to-enhance-active-investment-insights/",
+      "source_note": "Schroders discloses that First Cut, its custom GPT company-analysis tool, exceeds 80% adoption across investment desks and saves an average of 50 minutes per investor each day, and that ContextAI screens company reports against around 200 targeted sustainability questions (company claims)",
+      "tool": "internal-build",
+      "names": [
+        "ContextAI",
+        "First Cut"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Schroders",
+      "date": "2025-06-20",
+      "source_url": "https://www.schroders.com/nl-nl/nl/professionele/inzichten/how-we-re-using-ai-to-enhance-our-investment-edge-in-public-markets/",
+      "source_note": "Schroders states that “AI tools, including Genie, M365 Copilot and ChatGPTE are used by 3500 people in the business every week”, listing live use cases including private-equity deal assessment and investment-memo drafting at Schroders Capital and client onboarding (company claim)",
+      "tool": "chatgpt",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Schroders",
+      "date": "2025-06-20",
+      "source_url": "https://www.schroders.com/nl-nl/nl/professionele/inzichten/how-we-re-using-ai-to-enhance-our-investment-edge-in-public-markets/",
+      "source_note": "Schroders states that “AI tools, including Genie, M365 Copilot and ChatGPTE are used by 3500 people in the business every week”, listing live use cases including private-equity deal assessment and investment-memo drafting at Schroders Capital and client onboarding (company claim)",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Schroders",
+      "date": "2025-06-25",
+      "source_url": "https://cloud.google.com/blog/topics/customers/how-schroders-built-its-multi-agent-financial-analysis-research-assistant",
+      "source_note": "Google Cloud publishes how Schroders built a multi-agent equity-research assistant prototype on Vertex AI Agent Builder, with analysts reviewing every output for accuracy, relevance, completeness and conciseness",
+      "tool": "vertex-ai",
+      "status": "evaluating",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Schroders",
+      "date": "2025-07-02",
+      "source_url": "https://www.schroders.com/de-de/de/institutionelle/media-center/schroders-capital-erweitert-ki-toolkit-mit-virtuellem-investment-committee-agent-/",
+      "source_note": "Schroders Capital launches a virtual “Investment Committee Agent” and reports that GAiiA has been used on more than 40 investment cases and adopted by its primary and secondary teams, extending it to all types of private-equity investment; every investment decision remains with experienced professionals (company claim; German-language release)",
+      "tool": "internal-build",
+      "names": [
+        "GAiiA",
+        "Investment Committee Agent"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Schroders",
+      "date": "2026-03-16",
+      "source_url": "https://www.schroders.com/en-us/us/institutional/insights/beyond-productivity-ai-s-structural-shift-in-active-management/",
+      "source_note": "Schroders writes that its public-markets AI tools — ChatGPT Enterprise, Bloomberg DSX, a proprietary analyst co-pilot and ContextAI — “have since become embedded across our equity and credit desks” and that LLMs and its other tools are “part of the daily workflow for hundreds of analysts and portfolio managers” (company claim)",
+      "tool": "bloomberg-dsx",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Schroders",
+      "date": "2026-03-16",
+      "source_url": "https://www.schroders.com/en-us/us/institutional/insights/beyond-productivity-ai-s-structural-shift-in-active-management/",
+      "source_note": "Schroders writes that its public-markets AI tools — ChatGPT Enterprise, Bloomberg DSX, a proprietary analyst co-pilot and ContextAI — “have since become embedded across our equity and credit desks” and that LLMs and its other tools are “part of the daily workflow for hundreds of analysts and portfolio managers” (company claim)",
+      "tool": "chatgpt",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Sumitomo Mitsui DS Asset Management",
+      "date": "2025-10-22",
+      "source_url": "https://www.smd-am.co.jp/news/news/2025/NewsRelease_20251022/",
+      "source_note": "Own release: full-scale business use of the in-house-developed AI support tool \"Assistant For Investment Research (AIR)\" begins in the investment division — the macro research group for macro-news gathering and internal summarisation, the credit bond group for market analysis and issue evaluation — drawing on Azure, AWS and Google Cloud AI models over secure internal networks, with about 50,000 hours a year of efficiency projected in the investment division alone and company-wide rollout still in development (company claim)",
+      "tool": "internal-build",
+      "names": [
+        "Assistant For Investment Research"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "T. Rowe Price",
+      "date": "2026-04",
+      "source_url": "https://www.troweprice.com/institutional/us/en/insights/articles/2026/q2/ai-in-the-investing-process-na.html",
+      "source_note": "T. Rowe Price publishes its account of AI in the investing process: internal tools such as Investor Copilot, now Chat TRP, rolled out within months of the arrival of LLMs; predictive analytics and NLP applied to analyzing earnings calls; new \"AI Adoption Specialist\" roles introduced across Baltimore, London and Hong Kong; and a stated need for clear boundaries between full automation and human sign-off",
+      "tool": "internal-build",
+      "names": [
+        "Chat TRP",
+        "Investor Copilot"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "T. Rowe Price",
+      "date": "2026-09-10",
+      "source_url": "https://finviz.com/news/390948/t-rowe-price-works-with-anthropic-to-bring-claude-to-more-of-its-investment-process",
+      "source_note": "T. Rowe Price and Anthropic announce Claude's expansion across the investment organization: “Portfolio managers and analysts are using Claude to support and enhance the firm's research process, and its developers are adopting Claude Code to build investment tools that support the investment process” (company claim)",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "T. Rowe Price",
+      "date": "2026-09-10",
+      "source_url": "https://finviz.com/news/390948/t-rowe-price-works-with-anthropic-to-bring-claude-to-more-of-its-investment-process",
+      "source_note": "T. Rowe Price and Anthropic announce Claude's expansion across the investment organization: “Portfolio managers and analysts are using Claude to support and enhance the firm's research process, and its developers are adopting Claude Code to build investment tools that support the investment process” (company claim)",
+      "tool": "claude-code",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "T. Rowe Price",
+      "date": "2026-11-10",
+      "source_url": "https://www.thebanner.com/economy/t-rowe-rice-embraces-ai-M4MSNQ2RVVE73AZLH4QW5HQPKY/",
+      "source_note": "The Baltimore Banner reports that T. Rowe Price offers Claude to its workforce and “is retiring ChatTRP”, its in-house assistant, while some employees also have ChatGPT and Microsoft Copilot; employees receive token allowances, and the firm's AI lab, “The Lab”, has about 68 staff in New York plus eight at a Baltimore AI hub opened in September 2026",
+      "tool": "chatgpt",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "T. Rowe Price",
+      "date": "2026-11-10",
+      "source_url": "https://www.thebanner.com/economy/t-rowe-rice-embraces-ai-M4MSNQ2RVVE73AZLH4QW5HQPKY/",
+      "source_note": "The Baltimore Banner reports that T. Rowe Price offers Claude to its workforce and “is retiring ChatTRP”, its in-house assistant, while some employees also have ChatGPT and Microsoft Copilot; employees receive token allowances, and the firm's AI lab, “The Lab”, has about 68 staff in New York plus eight at a Baltimore AI hub opened in September 2026",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "T. Rowe Price",
+      "date": "2026-11-10",
+      "source_url": "https://www.thebanner.com/economy/t-rowe-rice-embraces-ai-M4MSNQ2RVVE73AZLH4QW5HQPKY/",
+      "source_note": "The Baltimore Banner reports that T. Rowe Price offers Claude to its workforce and “is retiring ChatTRP”, its in-house assistant, while some employees also have ChatGPT and Microsoft Copilot; employees receive token allowances, and the firm's AI lab, “The Lab”, has about 68 staff in New York plus eight at a Baltimore AI hub opened in September 2026",
+      "tool": "internal-build",
+      "names": [
+        "ChatTRP"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "T. Rowe Price",
+      "date": "2026-11-10",
+      "source_url": "https://www.thebanner.com/economy/t-rowe-rice-embraces-ai-M4MSNQ2RVVE73AZLH4QW5HQPKY/",
+      "source_note": "The Baltimore Banner reports that T. Rowe Price offers Claude to its workforce and “is retiring ChatTRP”, its in-house assistant, while some employees also have ChatGPT and Microsoft Copilot; employees receive token allowances, and the firm's AI lab, “The Lab”, has about 68 staff in New York plus eight at a Baltimore AI hub opened in September 2026",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "TPG Inc.",
+      "date": "2025-12",
+      "source_url": "https://www.tpg.com/news-and-insights/flywheel-in-focus-from-data-to-diligence-building-ai-enabled-edge-across-private-markets",
+      "source_note": "TPG's own Flywheel newsletter details the internal stack: Lab 39, an in-house AI team stood up in 2019, created “Samantha, which is our agentic platform or orchestrator” for interrogating research and diligence data, and has developed a purpose-built TPG AI assistant intended to give the investment committee a weekly risk/opportunity report; TPG states “the investment decision remains with the humans in the room”",
+      "tool": "internal-build",
+      "names": [
+        "Samantha"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "TPG Inc.",
+      "date": "2026-07-07",
+      "source_url": "https://www.youtube.com/watch?v=SRXJevuTnNI",
+      "source_note": "OpenAI publishes “How TPG Is Accelerating Investment Research with ChatGPT”, quoting TPG's David Bessel: “My team uses ChatGPT on a daily basis… for market studies and desktop information scrapes… It enables us to get smart on industries really, really quickly” (vendor-published; quote from the video's description)",
+      "tool": "chatgpt",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Temasek",
+      "date": "2025-10-10",
+      "source_url": "https://www.marketing-interactive.com/temasek-bets-on-human-ai-collaboration-to-transform-investment-decisions",
+      "source_note": "CDO Mark Lim details internal AI: Winnow super-app, Knowledge Graph, 'AI & digital fluency' program; frames AI as bias-reduction and pitfall-spotting under human oversight",
+      "tool": "internal-build",
+      "names": [
+        "Winnow"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Texas Teacher Retirement System",
+      "date": "2025",
+      "source_url": "https://www.pionline.com/institutional-investors/pension-funds/feature-pi-texas-teachers-emerging-manager-program-20-years/",
+      "source_note": "Texas TRS's $6.2 billion emerging manager programme adopts Microsoft Copilot in its own workflow — “The program has been using Microsoft Copilot… to help in manager evaluation, researching and even engaging with prospective firms largely with the help of the team's early career talent” — after integrating AI “to streamline internal processes” was set among the team's goals for 2025; head of programme Kirk Sims says he expects AI use “to continue to grow as TRS absorbs these capabilities more”",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "The Carlyle Group",
+      "date": "2024-05-14",
+      "source_url": "https://openai.com/index/collaborating-with-carlyle-to-chart-the-future-of-private-equity/",
+      "source_note": "OpenAI writes that “Carlyle was one of the first adopters of ChatGPT Enterprise” and that their partnership will focus on “testing and deploying advanced AI solutions both within Carlyle and across Carlyle’s investment portfolio” (vendor-published)",
+      "tool": "chatgpt",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "The Carlyle Group",
+      "date": "2025-07-07",
+      "source_url": "https://www.businessinsider.com/carlyle-group-lucia-soares-technology-chief-ai-playbook-jobs-chatgpt-2025-7",
+      "source_note": "Business Insider publishes an on-the-record Q&A with CIO and Head of Technology Transformation Lúcia Soares describing Carlyle's internal AI rollout across 2,300 employees: “90% of our employees use tools like ChatGPT, Perplexity, and Copilot”, AI training from an employee's first day, an AI champions' council, Project Catalyst workflow automation, credit investors assessing a company “in hours” rather than weeks, AI review of legal invoices with “real savings”, investment-committee memos required into an AI tool in some business lines, and a standing rule that “we never allow AI to make a final decision” (penetration and savings are company claims)",
+      "tool": "chatgpt",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "The Carlyle Group",
+      "date": "2025-07-07",
+      "source_url": "https://www.businessinsider.com/carlyle-group-lucia-soares-technology-chief-ai-playbook-jobs-chatgpt-2025-7",
+      "source_note": "Business Insider publishes an on-the-record Q&A with CIO and Head of Technology Transformation Lúcia Soares describing Carlyle's internal AI rollout across 2,300 employees: “90% of our employees use tools like ChatGPT, Perplexity, and Copilot”, AI training from an employee's first day, an AI champions' council, Project Catalyst workflow automation, credit investors assessing a company “in hours” rather than weeks, AI review of legal invoices with “real savings”, investment-committee memos required into an AI tool in some business lines, and a standing rule that “we never allow AI to make a final decision” (penetration and savings are company claims)",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "The Carlyle Group",
+      "date": "2025-07-07",
+      "source_url": "https://www.businessinsider.com/carlyle-group-lucia-soares-technology-chief-ai-playbook-jobs-chatgpt-2025-7",
+      "source_note": "Business Insider publishes an on-the-record Q&A with CIO and Head of Technology Transformation Lúcia Soares describing Carlyle's internal AI rollout across 2,300 employees: “90% of our employees use tools like ChatGPT, Perplexity, and Copilot”, AI training from an employee's first day, an AI champions' council, Project Catalyst workflow automation, credit investors assessing a company “in hours” rather than weeks, AI review of legal invoices with “real savings”, investment-committee memos required into an AI tool in some business lines, and a standing rule that “we never allow AI to make a final decision” (penetration and savings are company claims)",
+      "tool": "perplexity",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "The Carlyle Group",
+      "date": "2026-05-05",
+      "source_url": "https://www.anthropic.com/news/finance-agents",
+      "source_note": "Anthropic's “Agents for financial services” announcement quotes Carlyle Chief Digital Officer Matt Anderson: “Carlyle has adopted Claude as a key part of our AI technology stack because of its strong coding capabilities, agentic reasoning, and continual advances in both the underlying models and key features. Claude is a core tool for delivering value across our firm from investing to operations to portfolio management” (company claim, vendor-published; no penetration or use-case detail given)",
+      "tool": "claude",
+      "status": "in use",
+      "voice": "vendor-published"
+    },
+    {
+      "institution": "Tianhong Asset Management",
+      "date": "2024",
+      "source_url": "https://www.chnfund.com/article/AR20250706010413883",
+      "source_note": "TIRD (天弘智能研究及决策系统), the firm's integrated investment-research and decision platform, goes live; 中国基金报 reports that after several key iterations it 「已成为天弘权益投研工业化的重要基座」 — has become the base layer of Tianhong's industrialised equity research — closing the loop from research task to traceable decision, with deputy general manager 聂挺进 calling it the firm's 「投研压舱石」",
+      "tool": "internal-build",
+      "names": [
+        "TIRD"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Tianhong Asset Management",
+      "date": "2025-03-04",
+      "source_url": "https://www.21jingji.com/article/20250304/herald/f0ea921ef44946aa1d0ce8895185b2b8.html",
+      "source_note": "Named in 21世纪经济报道's industry census among the ~20 large and mid-size public fund managers that 「已完成DeepSeek系列开源模型私有化部署」 — had completed private deployment of the DeepSeek open-source model series (list entry only; the census carries no Tianhong-specific paragraph)",
+      "tool": "deepseek",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Tianhong Asset Management",
+      "date": "2026-10-26",
+      "source_url": "https://www.chnfund.com/article/AR20261025110750429",
+      "source_note": "中国基金报: Tianhong's “AI研究员”, an AI Challenge module embedded in its self-developed research platform 弘研智策TIRD, attends the research team's morning meeting and questions researchers' views (company account)",
+      "tool": "internal-build",
+      "names": [
+        "TIRD"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Tianhong Asset Management",
+      "date": "2026-12-04",
+      "source_url": "https://www.cls.cn/detail/2553449",
+      "source_note": "财联社 carries CIO 迟哲's account of Tianhong's AI stack: a MaaS + TaaS + AaaS engine privately deployed on the self-built THai platform, on which business teams build their own vertical agents; AI in research retrieval and writing and compliance Q&A, with a research-report agent said to cut researchers' manual work by 70%; and a firm rule that 「AI不直接产生决策，不直接面向终端客户」 (AI does not make decisions itself, does not facing end customer directly) (company claims)",
+      "tool": "internal-build",
+      "names": [
+        "THai"
+      ],
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "UTIMCO",
+      "date": "2025-03-13",
+      "source_url": "https://www.utimco.org/media/ncpkqecc/book-board-of-directors-march-13-2025.pdf",
+      "source_note": "UTIMCO's Hedge Funds and Fixed Income team presents its 2025 Action Plan to the Board of Directors; under “Systems” it commits to “explore how to incorporate AI into workflow” and to “Explore Copilot capabilities and test other forms of AI into workflow to enhance existing processes” — the only AI item in UTIMCO's own board materials since 2023",
+      "tool": "m365-copilot",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "UTIMCO",
+      "date": "2025-09-25",
+      "source_url": "https://www.utimco.org/media/52rhydfd/book-board-of-directors-september-25-2025.pdf",
+      "source_note": "Strategic-plan progress slide in UTIMCO's board book reports, under Technology, “Launched enterprise licenses for Copilot and ChatGPT” and “Support AI use cases across business and technology” (company claim).",
+      "tool": "chatgpt",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "UTIMCO",
+      "date": "2025-09-25",
+      "source_url": "https://www.utimco.org/media/52rhydfd/book-board-of-directors-september-25-2025.pdf",
+      "source_note": "Strategic-plan progress slide in UTIMCO's board book reports, under Technology, “Launched enterprise licenses for Copilot and ChatGPT” and “Support AI use cases across business and technology” (company claim).",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "UTIMCO",
+      "date": "2026-07-10",
+      "source_url": "https://recruiting2.ultipro.com/UNI1086TAMIM/JobBoard/36bde31a-2829-41f6-8302-00354faf172a/OpportunityDetail?opportunityId=a240574d-94a7-4407-bf69-d0ee38ba7bfc",
+      "source_note": "UTIMCO posts a Data & AI Solutions Engineer requisition (DATAA001161) scoping generative-AI work inside its own stack — “Integrate Azure OpenAI Service capabilities into enterprise applications within UTIMCO's secure Azure environment”, “Design and implement Retrieval-Augmented Generation (RAG) solutions using approved enterprise data sources”, and development of “evaluation, testing, and monitoring processes that support quality, traceability, and responsible AI deployment”",
+      "tool": "azure-openai",
+      "status": "evaluating",
+      "voice": "own"
+    },
+    {
+      "institution": "Vanguard",
+      "date": "2025-12-24",
+      "source_url": "https://fortune.com/2025/12/24/vanguards-cio-niti-tandon-ai-digital-advisor/",
+      "source_note": "Fortune interviews CIO Nitin Tandon: generative AI “touches every single employee” (Microsoft Copilot, coding assistants, content creation, meeting transcription), “97% of Vanguard’s employees are using AI tools, with weekly usage at 75% and daily usage at 50%”, and employees use Writer and Norm Ai internally (company claim; Tandon's own figures)",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Vanguard",
+      "date": "2025-12-24",
+      "source_url": "https://fortune.com/2025/12/24/vanguards-cio-niti-tandon-ai-digital-advisor/",
+      "source_note": "Fortune interviews CIO Nitin Tandon: generative AI “touches every single employee” (Microsoft Copilot, coding assistants, content creation, meeting transcription), “97% of Vanguard’s employees are using AI tools, with weekly usage at 75% and daily usage at 50%”, and employees use Writer and Norm Ai internally (company claim; Tandon's own figures)",
+      "tool": "norm-ai",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Vanguard",
+      "date": "2025-12-24",
+      "source_url": "https://fortune.com/2025/12/24/vanguards-cio-niti-tandon-ai-digital-advisor/",
+      "source_note": "Fortune interviews CIO Nitin Tandon: generative AI “touches every single employee” (Microsoft Copilot, coding assistants, content creation, meeting transcription), “97% of Vanguard’s employees are using AI tools, with weekly usage at 75% and daily usage at 50%”, and employees use Writer and Norm Ai internally (company claim; Tandon's own figures)",
+      "tool": "writer",
+      "status": "in use",
+      "voice": "press"
+    },
+    {
+      "institution": "Wellcome Trust",
+      "date": "2024-06-03",
+      "source_url": "https://web.archive.org/web/20240603095719/https://chatgpt.wellcome.org/",
+      "source_note": "Wellcome runs “Wellcome ChatGPT”, its own staff instance of a generative-AI assistant at chatgpt.wellcome.org, behind “Login with your Wellcome account” (Internet Archive capture; status-200 captures continue to March 2025).",
+      "tool": "internal-build",
+      "names": [
+        "Wellcome ChatGPT"
+      ],
+      "status": "in use",
+      "voice": "own"
+    },
+    {
+      "institution": "Wellcome Trust",
+      "date": "2026-04-02",
+      "source_url": "https://chatgpt.wellcome.org/",
+      "source_note": "Wellcome retires its staff ChatGPT instance: chatgpt.wellcome.org now reads “Wellcome ChatGPT has been shut down” and “has been replaced by Copilot Web — a more secure, capable, and up-to-date AI assistant for Wellcome staff” (date from the page's Last-Modified header).",
+      "tool": "m365-copilot",
+      "status": "in use",
+      "voice": "own"
+    }
+  ]
+}
