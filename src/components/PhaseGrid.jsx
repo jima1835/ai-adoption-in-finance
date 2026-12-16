@@ -8,15 +8,19 @@ import {
   aumUsdApprox,
   dateSortKey,
   latestActivity,
-  initials,
+  keyEventCount,
+  keyEventsLabel,
   stageDefinition,
   embeddedNote,
 } from '../data.js'
 import Lang from './Lang.jsx'
 
+// A card: name; type · assets · confidence; the newest dated item and the number
+// of key events (highlights.json). The stage is the column it sits in.
 function Card({ inst, onSelect }) {
   const activity = latestActivity(inst)
   const approx = aumUsdApprox(inst.aum)
+  const nKey = keyEventCount(inst)
   return (
     <button
       type="button"
@@ -27,9 +31,6 @@ function Card({ inst, onSelect }) {
       {/* No aria-label: it would replace the card's text, and with it the type,
           AUM, confidence and date that sighted readers see. The content is the
           name; the stage and the action are added at the end. */}
-      <span className="card-mark" aria-hidden="true">
-        {initials(inst.name)}
-      </span>
       <span className="card-body">
         <span className="card-name">
           <Lang>{inst.name}</Lang>
@@ -67,7 +68,7 @@ function Card({ inst, onSelect }) {
       {/* One date per card: the newest dated public item; a row with none
           falls back to the review date. Both dates stay in the table and the
           drill-down. */}
-      {(activity || inst.as_of_reviewed) && (
+      {(activity || inst.as_of_reviewed || nKey > 0) && (
         <span className="card-dates">
           {activity ? (
             <span className="card-date card-news">
@@ -75,11 +76,17 @@ function Card({ inst, onSelect }) {
               <span className="sr-only">Latest evidence </span>
               {activity.date}
             </span>
-          ) : (
+          ) : inst.as_of_reviewed ? (
             <span className="card-date card-reviewed">
               <span aria-hidden="true">✓</span>
               <span className="sr-only">Last reviewed </span>
               {inst.as_of_reviewed}
+            </span>
+          ) : null}
+          {nKey > 0 && (
+            <span className="card-key">
+              <span className="key-mark" aria-hidden="true" />
+              {keyEventsLabel(nKey)}
             </span>
           )}
         </span>

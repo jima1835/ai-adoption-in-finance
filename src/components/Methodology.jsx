@@ -197,7 +197,8 @@ export default function Methodology({ defs }) {
                 an AI research agent drafts every row and proposes a stage; a
                 human verifies every row before it publishes.
               </strong>{' '}
-              Neither half is decorative.
+              Neither half is decorative. Disclosure: this project uses Claude
+              (Anthropic) and ChatGPT (OpenAI) in its own research and tooling.
             </p>
             <ol className="prose-list">
               <li>

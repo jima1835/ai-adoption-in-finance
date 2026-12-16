@@ -1,8 +1,8 @@
 // About the author — its own page, parallel to the dashboard and the
 // methodology. Everything here is already public in the repository (README,
 // LICENSE, the comments/ folder); the page adds no new claim about the author.
-import { useState } from 'react'
-import AboutMap from './AboutMap.jsx'
+import { useEffect } from 'react'
+import './about-map.css'
 
 const REPO = 'https://github.com/jima1835/ai-adoption-in-finance'
 
@@ -14,7 +14,8 @@ const PAPER = {
 
 // Not posted yet, so no link: the entry gains one when SSRN posts it.
 const WORKING_PAPER = {
-  title: 'AI on the Public Record: Asset Owners and Managers Compared',
+  title:
+    'AI on the Public Record: What 132 institutional investors disclose about their own use of AI',
 }
 
 const COMMENTS = [
@@ -45,50 +46,51 @@ const COMMENTS = [
   },
 ]
 
-// The page's four sections, one open at a time; the map above them and each
-// section's own summary both open and close them.
-function Section({ id, title, open, onOpen, children }) {
+// The page's four sections, all open on arrival so the page reads as plain
+// text; each summary still folds its own section. (Until v1.6.0 the island
+// sat above them and kept one open at a time; it now lives on the home page.)
+function Section({ id, title, children }) {
   return (
-    <details
-      id={`about-${id}`}
-      className="about-sec"
-      open={open === id}
-      onToggle={(e) => {
-        if (e.currentTarget.open) onOpen(id)
-        else if (open === id) onOpen(null)
-      }}
-    >
+    <details id={`about-${id}`} className="about-sec" open>
       <summary>{title}</summary>
       <div className="about-sec-body">{children}</div>
     </details>
   )
 }
 
-export default function About() {
-  const [open, setOpen] = useState('author')
+// The section to show on arrival, set by the island on the home page when a
+// place's "Read more" leads here. Read once, on the next visit.
+let arrival = null
+export const openAboutAt = (key) => {
+  arrival = key
+}
 
-  // From the map's "Read more": open the section, bring it into view and put
-  // focus on its summary.
-  const select = (key) => {
-    setOpen(key)
-    if (!key) return
-    requestAnimationFrame(() => {
-      const el = document.getElementById(`about-${key}`)
-      if (!el) return
-      const still = window.matchMedia?.(
-        '(prefers-reduced-motion: reduce)',
-      ).matches
-      el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
-      el.querySelector('summary')?.focus({ preventScroll: true })
-    })
-  }
-  const sec = { open, onOpen: setOpen }
+// Bring a section into view and put focus on its summary.
+const reveal = (key) =>
+  requestAnimationFrame(() => {
+    const el = document.getElementById(`about-${key}`)
+    if (!el) return
+    el.open = true
+    const still = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+    el.querySelector('summary')?.focus({ preventScroll: true })
+  })
+
+export default function About() {
+  // Arriving from the island: bring that section into view and put focus on
+  // its summary.
+  useEffect(() => {
+    const key = arrival
+    arrival = null
+    if (key) reveal(key)
+  }, [])
 
   return (
     <article className="prose">
       <h2 className="prose-h1">About this project</h2>
-      <AboutMap selected={open} onSelect={select} />
-      <Section id="author" title="Author" {...sec}>
+      <Section id="author" title="Author">
         <p className="prose-lede">
           Built and maintained by <strong>Jiajun Ma</strong>, an investment
           professional working in institutional asset management, as independent
@@ -111,7 +113,7 @@ export default function About() {
         </p>
       </Section>
 
-      <Section id="independence" title="Independence statement" {...sec}>
+      <Section id="independence" title="Independence statement">
         <section>
           <h3 className="prose-h2">Independence statement</h3>
           <p>
@@ -173,7 +175,7 @@ export default function About() {
         </section>
       </Section>
 
-      <Section id="publications" title="Publications" {...sec}>
+      <Section id="publications" title="Publications">
         <section>
           <h3 className="prose-h2">Publications</h3>
           <ul className="prose-list">
@@ -223,7 +225,7 @@ export default function About() {
         </section>
       </Section>
 
-      <Section id="contact" title="Contact" {...sec}>
+      <Section id="contact" title="Contact">
         <section>
           <h3 className="prose-h2">Corrections and contact</h3>
           <p>

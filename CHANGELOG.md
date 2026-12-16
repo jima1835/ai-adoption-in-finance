@@ -7,6 +7,82 @@ agreement figures are those of the release they sit under, not industry rates.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-15
+
+Corpus at this release: unchanged from 1.5.0. 119 human-reviewed institutions, 547 dated
+events, 13 assessed-but-not-classified entries. No institution, stage, rationale or event
+changed; the corpus is still the snapshot frozen for the blind re-code. This release adds a
+home page, redesigns the institution cards and detail view, adds one presentation file
+and extends another.
+
+### Added
+- **A home page at `#/`.** A headline, then two findings. The first is from the forthcoming
+  working paper, with figures computed on release v1.5.0: 17 of 44 asset owners and 9 of 82
+  managers lack enough public evidence of an internal AI pilot or wider deployment, and 0 of
+  119 staged institutions meet Embedded. The second is counted from the live data: 79 of
+  119 name at least one AI tool in use or piloting. Below them sit the dashboard's stage
+  strip and region map. A click selects in place, and a panel splits the selection by
+  stage, region and group (asset owners, managers, trading firms); "Read the full record"
+  opens the dashboard with the same selection. Then the full tools chart, and the island.
+- **The island map moves to the home page and gains a seventh place, Limitations**: a
+  windmill still being built, with builders paving the road to it. Its pop-up says what the
+  figures are not and links to the Methodology page. Methodology and Releases open their
+  pages; the other four places open the About page at their section, with a "Back to home"
+  link.
+- **AI tools named on the public record.** `data/tools.json` tags every AI tool a reviewed
+  event names (in-house builds, Microsoft Copilot, ChatGPT, Claude, DeepSeek and others)
+  with what the event says about it (in use, piloting, evaluating, restricted) and who says
+  it, keyed on the exact event: 229 tags, 86 institutions, 32 tools, six chart groups.
+  An AI agent drafted the tags and checked each against its event; the maintainer set the
+  counting rules and approved the tags as a set. The home-page chart counts institutions per
+  group, solid for in use or piloting and dotted for evaluating only, as "N of 119 name it
+  on the public record". It is not a market share, and one institution can name several
+  tools. `schemas/tools.schema.json` and `tools/validate_data.py` check the file's shape
+  and that every tag still resolves to exactly one event.
+- **A disclosure** under the tools chart and on the Methodology page: "Disclosure: this
+  project uses Claude (Anthropic) and ChatGPT (OpenAI) in its own research and tooling."
+- **Dashboard addresses can carry a selection**, as in `#/dashboard?stage=piloting&region=Europe`.
+
+### Changed
+- **The dashboard moves to `#/dashboard`**, its layout unchanged. `#/institutions/<slug>/`
+  still opens it with that institution's detail view, and closing the view leaves the
+  address on `#/dashboard`. The nav reads Home, Dashboard, Methodology, Releases, About;
+  the static pages gain a Home link.
+- **Institution cards** show the name; type, assets and confidence; the latest date; and
+  the number of key events.
+- **The detail view** opens on the stage with its plain-language label, then the findings,
+  open, with the "stops short of" limit boxed and a row of links to the key events. Key
+  events are shown in full under their reviewed label; every other event is one line whose
+  title opens its digest and full source note. The timeline opens on the newest three
+  events plus every key event. The rationale stays folded. The static institution pages
+  match.
+- **Key events for almost every institution.** `data/highlights.json` goes from 99 to 186
+  markers (186 of the 547 events) and gains a fourth kind, `basis` ("Key evidence · stage
+  basis"): a reviewed event that the row's own rationale names as a ground for its stage,
+  where no tool, metric or capital marker applies. 116 of 119 institutions have at least
+  one. The 99 earlier markers are unchanged. An AI agent proposed the new ones from each row's
+  reviewed rationale; the maintainer approved them as a set, with corrections. A marker
+  never feeds the stage.
+- **The scope footnote is no longer shown in the dashboard's detail view.** It stays on
+  each institution's static page, folded; `tests/page_parity.test.mjs` names it as the one
+  allowed difference.
+- **About is a text page**: Author, Independence statement, Publications, Public comments
+  and submissions, and Corrections and contact, all open.
+- **The working paper's title** is now *AI on the Public Record: What 132 institutional
+  investors disclose about their own use of AI*. Still forthcoming, with no link; its
+  figures are computed on release v1.5.0.
+- **The Piloting and Scaling selection animations are swapped.**
+
+### Fixed
+- **Island sound in Safari** (on the home page): the music comes back after the tab
+  returns, a tap wakes a paused audio context, and on iPhone it plays with the ringer
+  switch on silent.
+
+### Removed
+- **The island map and its "View dashboard" button leave the About page.**
+- **The dot strip above each timeline**, replaced by the row of key-event links.
+- **The initials mark on stage-grid cards.**
+
 ## [1.5.0] - 2026-12-12
 
 Corpus at this release: 119 human-reviewed institutions, 547 dated events, 13
@@ -786,7 +862,8 @@ First release: 84 human-verified institutions across four adoption stages, the
 assessed-but-not-classified appendix, and the published human-vs-agent
 disagreement record (`data/agreement.json`).
 
-[Unreleased]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/jima1835/ai-adoption-in-finance/compare/v1.2.4...v1.3.0

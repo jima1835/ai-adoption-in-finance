@@ -1,5 +1,5 @@
 {
-  "_note": "Places on the About-page island (AboutMap.jsx). All positions are fractions of the picture (x of its width, y of its height); r is a fraction of its width. x/y: the landmark's anchor dot; focus: the centre the map zooms in on; r: the landmark's radius, which sizes the bright circle left outside the spotlight's shade; label: where its chip is centred, on open sea; lamp (releases): the lighthouse lamp, the only ambient glow; fx (author, methodology): where that place's focus effect sits (the campfire's embers, the hall's lantern glow). Generated with the pictures from the source illustration; edit by hand only to move a chip.",
+  "_note": "Places on the About-page island (AboutMap.jsx). All positions are fractions of the picture (x of its width, y of its height); r is a fraction of its width. x/y: the landmark's anchor dot; focus: the centre the map zooms in on; r: the landmark's radius, which sizes the bright circle left outside the spotlight's shade; label: where its chip is centred, on open sea; lamp (releases): the lighthouse lamp, the only ambient glow; fx (author, methodology, limitations): where that place's focus effect sits (the campfire's embers, the hall's lantern glow, the lantern light over the windmill site). Generated with the pictures from the source illustration; edit by hand only to move a chip.",
   "size": [3840, 2160],
   "places": {
     "author": {
@@ -90,6 +90,23 @@
       "lamp": {
         "x": 0.8745,
         "y": 0.4811
+      }
+    },
+    "limitations": {
+      "x": 0.5367,
+      "y": 0.5458,
+      "r": 0.048,
+      "focus": {
+        "x": 0.5234,
+        "y": 0.5787
+      },
+      "label": {
+        "x": 0.6771,
+        "y": 0.4074
+      },
+      "fx": {
+        "x": 0.5273,
+        "y": 0.5903
       }
     }
   }

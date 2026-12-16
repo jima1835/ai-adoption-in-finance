@@ -1,5 +1,5 @@
-// What a reader that does not run JavaScript sees. The dashboard is a React
-// page, so without this its HTML is an empty <div id="root">: Bing, link
+// What a reader that does not run JavaScript sees. The site (home page and
+// dashboard) is a React page, so without this its HTML is an empty <div id="root">: Bing, link
 // previews and most AI assistants fetching the page would see nothing about the
 // project or its author. At build this plugin writes, from data/ itself:
 //   - a static summary inside #root (React replaces it on mount), with the
@@ -248,9 +248,9 @@ export default function seo(rootDir, built) {
       // Vite fires this hook when a dev server closes as well. Only a
       // production build may write the pages, the 404 page and the sitemap.
       if (!isBuild) return
-      // Hash routes are not separate pages to a crawler, so the dashboard is
-      // one URL. The institution pages are real files: each is dated by the
-      // day a human last reviewed its row, the dashboard and index by the build.
+      // Hash routes are not separate pages to a crawler, so the home page and
+      // the dashboard are one URL. The institution pages are real files: each is dated by the
+      // day a human last reviewed its row, the home page and index by the build.
       const c = corpus(rootDir)
       const home = readFileSync(join(outDir, 'index.html'), 'utf8')
       // The dashboard's stylesheet, as the build just named it: the pages wear

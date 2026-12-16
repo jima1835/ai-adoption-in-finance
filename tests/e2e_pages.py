@@ -3,9 +3,11 @@
 
   1. every sitemap page loads with HTTP 200 and no console error, page error or
      failed sub-request; the 404 page answers 404;
-  2. the dashboard loads, a stage filter and the search narrow the list, the
-     drill-down opens, keeps focus inside (Tab and Shift+Tab wrap), closes on Escape
-     and returns focus to its opener;
+  2. the dashboard (/#/dashboard) loads, a stage filter and the search narrow the
+     list, the drill-down opens, keeps focus inside (Tab and Shift+Tab wrap), closes
+     on Escape, returns focus to its opener and leaves the address on #/dashboard;
+     the home page (/) has one h1 and its stage strip and region map open the
+     dashboard filtered;
   3. the drill-down's "Page for this institution" link lands on the right page for
      a sample of names (CJK, &, apostrophe, parentheses, diacritics, the longest);
   4. the 404 page suggests the intended institution for realistic typos and shows
@@ -172,7 +174,7 @@ def main():
 
         # 2. Dashboard filters and dialog.
         log.clear()
-        page.goto(BASE + "/")
+        page.goto(BASE + "/#/dashboard")
         page.wait_for_selector(".inst-card")
         rows = page.locator("tbody tr").count()
         check("dashboard rows", rows == 119, f"{rows} table rows")
@@ -218,11 +220,34 @@ def main():
         back = page.evaluate("document.activeElement.textContent")
         check("focus returns", "Open CalSTRS detail" in back, f"focus on {back!r}")
         check("dashboard console", not log, str(log[:3]))
+        hash_ = page.evaluate("location.hash")
+        check("close keeps the dashboard address", hash_ == "#/dashboard", hash_)
+
+        # 2b. Home page: one h1; the stage strip and region map select in
+        # place, and "Read the full record" carries the selection.
+        log.clear()
+        page.goto(BASE + "/")
+        page.wait_for_selector(".home .stage-panel")
+        h1s = page.locator("h1").all_inner_texts()
+        check("home h1", h1s == ["AI adoption in finance, on the public record."], str(h1s))
+        page.locator(".home .map-key", has_text="Europe").click()
+        page.locator(".home .stage-panel[data-stage='scaling']").click()
+        hash_ = page.evaluate("location.hash")
+        count = page.locator(".hp-count b").inner_text()
+        href = page.get_by_role("link", name="Read the full record").get_attribute("href")
+        check("home selects in place", hash_ in ("", "#/"), hash_)
+        check("home selection count", count == "9", f"Europe + Scaling: {count}")
+        check("home full-record link", href == "#/dashboard?stage=scaling&region=Europe", href)
+        page.get_by_role("link", name="Read the full record").click()
+        page.wait_for_selector(".inst-card")
+        hint = page.locator(".controls-hint").inner_text()
+        check("home full-record lands", hint.startswith("9 of 119"), f"{hint!r}")
+        check("home console", not log, str(log[:3]))
 
         # 3. The new link, for a sample of names.
         for name, want in SAMPLE.items():
             log.clear()
-            page.goto(BASE + "/")
+            page.goto(BASE + "/#/dashboard")
             open_dialog(page, name)
             link = page.locator("[role=dialog] a", has_text="Page for this institution")
             check(
@@ -254,7 +279,7 @@ def main():
         )
         mpage = mctx.new_page()
         mlog = watch(mpage)
-        mpage.goto(BASE + "/")
+        mpage.goto(BASE + "/#/dashboard")
         open_dialog(mpage, "CalSTRS")
         with mpage.expect_navigation():
             mpage.locator("[role=dialog] a", has_text="Page for this institution").tap()

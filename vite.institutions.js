@@ -11,6 +11,7 @@ import { join } from 'node:path'
 import {
   HIGHLIGHT_LABELS,
   STAGES,
+  STAGE_GLOSS,
   STAGE_LABELS,
   TYPE_LABELS,
   aumUsdApprox,
@@ -18,20 +19,20 @@ import {
   cleanHighlights,
   cleanPublishers,
   dateSortKey,
-  evidenceStripNote,
-  highlightIn,
+  emphasisSpan,
+  highlightsIn,
   jobPostingIn,
+  keyEventsLabel,
   langSegments,
   mediumLabel,
   publisherIn,
+  splitFindings,
   summaryParts,
+  timelineInView,
 } from './src/data.js'
 import { indexTimelineSummaries, timelineSummary } from './src/timeline.js'
 import { dashboardPath, institutionPath, institutionSlug } from './src/slug.js'
 
-// Events shown before the timeline's single "Show all" disclosure; keep equal
-// to TIMELINE_PREVIEW in src/components/DrillDown.jsx (page_parity checks it).
-const TIMELINE_PREVIEW = 3
 const SITE = 'https://ai-adoption-in-finance.org'
 const DOI = 'https://doi.org/10.5281/zenodo.22247885'
 const REPO = 'https://github.com/jima1835/ai-adoption-in-finance'
@@ -170,7 +171,8 @@ const PAGE_CSS = `
 `.trim()
 
 const NAV = [
-  ['Dashboard', '/'],
+  ['Home', '/'],
+  ['Dashboard', '/#/dashboard'],
   ['Institutions', '/institutions/'],
   ['Methodology', '/#/methodology'],
   ['Releases', '/#/releases'],
@@ -273,14 +275,26 @@ function sourceLink(href, context, p) {
 const latestBadge =
   '<span class="tl-badge"><span aria-hidden="true">⚡</span> latest<span class="sr-only"> signal</span></span>'
 
+// The dashboard's Emph (DrillDown.jsx) as HTML: the bolding rule, at most one
+// bold span per line (emphasisSpan in src/data.js).
+function emphHtml(text, L) {
+  const span = emphasisSpan(text)
+  if (!span) return L(text)
+  const [a, b] = span
+  return `${L(text.slice(0, a))}<b>${esc(text.slice(a, b))}</b>${L(text.slice(b))}`
+}
+
 // One page per row. Below the head, the sections are the drill-down's
 // (src/components/DrillDown.jsx), in its order, with its classes and from the
-// same lookups: use cases, timeline (digest title and bullets, highlight,
-// publisher, full source note), job postings, why this stage (labelled bullets,
-// full rationale, scope note). tests/page_parity.test.mjs renders both and
-// requires the same text, section by section. What the page adds is for readers
-// who arrive from search: a sentence that states the stage in words, the names
-// the institution is also known as, and the stage definition.
+// same lookups: Findings (labelled summary bullets, the boxed limit, links to the
+// key events), use cases, timeline (key events in full, the rest one line each,
+// "Show all N"), job postings, the full rationale folded.
+// tests/page_parity.test.mjs renders both and requires the same text, section by
+// section. What the page adds is for readers who arrive from search: a sentence
+// that states the stage in words, the names the institution is also known as,
+// the stage definition, and the row's footnote (the scope calls), folded — the
+// dashboard does not show it, so this page is where it stays public.
+// Everything is in the HTML; "Show all N" works without JavaScript.
 export function institutionPage(row, p) {
   const path = institutionPath(row.name)
   const stage = cap(row.stage)
@@ -294,9 +308,13 @@ export function institutionPage(row, p) {
   const isLatest = (e) =>
     e === latest ||
     (e?.date === latest?.date && e?.source_url === latest?.source_url)
-  const highlights = events.map((e) =>
-    highlightIn(p.highlights ?? [], row.name, e),
+  // All markers per event (kind order); the first is the event's primary kind.
+  const markers = events.map((e) =>
+    highlightsIn(p.highlights ?? [], row.name, e),
   )
+  const highlights = markers.map((m) => m[0] || null)
+  const inView = timelineInView(highlights)
+  const nKey = highlights.filter(Boolean).length
   const years = all
     .map((e) => String(e.date).slice(0, 4))
     .filter((y) => /^\d{4}$/.test(y))
@@ -334,6 +352,9 @@ export function institutionPage(row, p) {
       ? `<span><span class="conf-dot" data-conf="${esc(row.confidence)}" aria-hidden="true"></span> ${esc(row.confidence)} evidence confidence<span class="sr-only"> in the public evidence for this stage</span></span>`
       : '',
     `<span>Reviewed ${esc(row.as_of_reviewed || '—')}<span class="sr-only"> — date a human last reviewed this classification</span></span>`,
+    nKey
+      ? `<span class="key-count"><span class="key-mark" aria-hidden="true"></span>${esc(keyEventsLabel(nKey))}</span>`
+      : '',
     home
       ? `<a class="firm-link" href="${esc(home)}" target="_blank" rel="noreferrer">Official website<span class="firm-link-mark" aria-hidden="true">↗</span><span class="sr-only"> — opens in a new tab</span></a>`
       : '',
@@ -344,7 +365,7 @@ export function institutionPage(row, p) {
 
   const head = [
     '<div class="modal-head">',
-    `<div class="modal-title-row"><h1 class="modal-name">${nameHtml(row.name)} AI adoption</h1><span class="badge" data-stage="${esc(row.stage)}" data-size="lg">${esc(STAGE_LABELS[row.stage] || row.stage)}</span></div>`,
+    `<div class="modal-title-row"><h1 class="modal-name">${nameHtml(row.name)} AI adoption</h1><span class="badge" data-stage="${esc(row.stage)}" data-size="lg">${esc(STAGE_LABELS[row.stage] || row.stage)}</span>${STAGE_GLOSS[row.stage] ? `<span class="modal-gloss">${esc(STAGE_GLOSS[row.stage])}</span>` : ''}</div>`,
     native.length
       ? `<p class="modal-note aka">${native.map((n) => `<span lang="${cjkLang(n)}">${esc(n)}</span>`).join(' · ')}</p>`
       : '',
@@ -366,40 +387,51 @@ ${row.use_cases.map((u) => `<li>${L(u)}</li>`).join('\n')}
 </section>`
     : ''
 
+  // A key event in full; every other event one line whose title opens the
+  // digest and the full note. Held-back events carry data-more and show when
+  // the "Show all" disclosure after the list is open (CSS :has, no script).
   const renderItem = (e, i) => {
     const hl = highlights[i]
     const d = timelineSummary(p.eventSummaries ?? new Map(), row.name, e)
     const href = safeHref(e.source_url)
+    const points = `<ul class="tl-points">${d.bullets.map((b) => `<li>${emphHtml(b, L)}</li>`).join('')}</ul>`
+    const source = href ? sourceLink(href, e.date, p) : ''
+    const note = d.summarized ? `<p>${L(e.event)}</p>` : ''
+    const content = hl
+      ? [
+          '<div class="tl-content">',
+          ...markers[i].map(
+            (m) =>
+              `<span class="tl-tags"><span class="tl-kind">${esc(HIGHLIGHT_LABELS[m.kind] || m.kind)}</span></span>${m.label ? `<p class="tl-label">${L(m.label)}</p>` : ''}`,
+          ),
+          `<h3 class="tl-title">${L(d.title)}</h3>`,
+          points,
+          `<div class="tl-links">${source}${d.summarized ? `<details class="tl-full"><summary>Full source note</summary>${note}</details>` : ''}</div>`,
+          '</div>',
+        ]
+      : [
+          '<div class="tl-content">',
+          `<details class="tl-full"><summary><span class="tl-title">${L(d.title)}</span></summary>${points}${note}</details>`,
+          source,
+          '</div>',
+        ]
     return [
-      `<li class="tl-item"${isLatest(e) ? ' data-latest="true"' : ''}${hl ? ` data-highlight="${esc(hl.kind)}"` : ''} data-summarized="${d.summarized}">`,
+      `<li class="tl-item" id="tl-ev-${i}" tabindex="-1"${isLatest(e) ? ' data-latest="true"' : ''}${hl ? ` data-highlight="${esc(hl.kind)}"` : ' data-line="true"'}${inView[i] ? '' : ' data-more="true"'} data-summarized="${d.summarized}">`,
       `<span class="tl-when"><span class="tl-date">${esc(e.date)}</span>${isLatest(e) ? latestBadge : ''}</span>`,
       '<span class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></span>',
-      '<div class="tl-content">',
-      hl
-        ? `<span class="tl-tags"><span class="tl-kind">${esc(HIGHLIGHT_LABELS[hl.kind] || hl.kind)}</span></span>`
-        : '',
-      `<h3 class="tl-title">${L(d.title)}</h3>`,
-      href ? sourceLink(href, e.date, p) : '',
-      `<details class="tl-full"><summary>${d.summarized ? 'Summary and full source note' : 'Summary'}</summary><ul class="tl-points">${d.bullets.map((b) => `<li>${L(b)}</li>`).join('')}</ul>${d.summarized ? `<p>${L(e.event)}</p>` : ''}</details>`,
-      '</div>',
+      ...content,
       '</li>',
     ]
       .filter(Boolean)
       .join('\n')
   }
-  // The dashboard's drill-down opens on the newest three and holds the rest
-  // behind one disclosure; the page carries the same list in the same markup.
-  const preview = events.slice(0, TIMELINE_PREVIEW).map(renderItem).join('\n')
-  const older = events
-    .slice(TIMELINE_PREVIEW)
-    .map((e, k) => renderItem(e, k + TIMELINE_PREVIEW))
-    .join('\n')
-  const items = older
-    ? `${preview}\n<li class="tl-more"><details><summary>Show all ${events.length} events<span class="sr-only"> (${events.length - TIMELINE_PREVIEW} older)</span></summary><ol class="tl-older">\n${older}\n</ol></details></li>`
-    : preview
-  const timeline = `<section class="modal-section">
+  const nMore = inView.filter((v) => !v).length
+  const more = nMore
+    ? `\n<details class="tl-more"><summary>Show all ${events.length} events<span class="sr-only"> (${nMore} more)</span></summary></details>`
+    : ''
+  const timeline = `<section class="modal-section timeline-section">
 <h2 class="modal-label">Timeline <span class="modal-label-count">${events.length}</span></h2>
-${events.length ? `<div class="tl-strip"><span class="tl-strip-dots" aria-hidden="true">${events.map((_, i) => (highlights[events.length - 1 - i] ? '<i data-key="true"></i>' : '<i></i>')).join('')}</span><p class="modal-note">${esc(evidenceStripNote(highlights.filter(Boolean).length, events.length))}</p></div>\n` : ''}${events.length ? `<ol class="timeline">\n${items}\n</ol>` : '<p class="td-empty">No dated public events recorded yet.</p>'}
+${events.length ? `<ol class="timeline">\n${events.map(renderItem).join('\n')}\n</ol>${more}` : '<p class="td-empty">No dated public events recorded yet.</p>'}
 </section>`
 
   const jobs = postings.length
@@ -419,20 +451,32 @@ ${postings
     : ''
 
   const summary = p.summaries[row.name]
-  const bullets = (Array.isArray(summary) ? summary : [])
-    .map((b) => {
-      const { title: label, context } = summaryParts(b)
-      return `<li><strong>${esc(label)}</strong><span>${L(context)}</span></li>`
-    })
-    .join('\n')
-  const why = `<section class="modal-section">
-<h2 class="modal-label">Why this stage</h2>
-${bullets ? `<ul class="why-bullets">\n${bullets}\n</ul>\n` : ''}<details class="why-full"><summary>Full reviewed rationale</summary><p class="modal-rationale">${L(row.rationale)}</p></details>
-${row.footnote ? `<details class="why-full scope-full"><summary>Scope note</summary><div class="modal-footnote"><p>${L(row.footnote)}</p></div></details>\n` : ''}${def ? `<p class="modal-note">${esc(stage)}, as this classification defines it: ${esc(def)}</p>\n` : ''}</section>`
+  const bullets = Array.isArray(summary) ? summary : []
+  const { items: findingItems, limit } = splitFindings(bullets)
+  const keyLinks = events
+    .map((e, i) => ({ e, i }))
+    .filter(({ i }) => highlights[i])
+    .map(
+      ({ e, i }) =>
+        `<li><a class="key-jump" href="#tl-ev-${i}"><span class="key-mark" aria-hidden="true"></span><span class="key-jump-date">${esc(e.date)}</span> <span class="key-jump-title">${L(highlights[i].label || timelineSummary(p.eventSummaries ?? new Map(), row.name, e).title)}</span></a></li>`,
+    )
+    .join('')
+  const findings = bullets.length
+    ? `<section class="modal-section findings-section">
+<h2 class="modal-label">Findings <span class="modal-label-count">${bullets.length}</span></h2>
+<ul class="why-bullets">
+${findingItems.map((b) => `<li><span class="why-label">${esc(summaryParts(b).title)}</span> <span>${emphHtml(summaryParts(b).context, L)}</span></li>`).join('\n')}
+</ul>
+${limit ? `<p class="why-limit"><span class="why-label">${esc(summaryParts(limit).title)}</span> <span>${L(limit)}</span></p>\n` : ''}${keyLinks ? `<nav class="key-jumps" aria-label="Key events"><span class="key-jumps-label" aria-hidden="true">Key events</span><ul>${keyLinks}</ul></nav>\n` : ''}</section>`
+    : ''
+  const why = `<section class="modal-section why-section">
+<details class="why-full"><summary>Why this stage</summary><p class="modal-rationale">${L(row.rationale)}</p></details>
+${row.footnote ? `<details class="why-full scope-full"><summary>What was seen but not counted</summary><div class="modal-footnote"><p>${L(row.footnote)}</p></div></details>\n` : ''}${def ? `<p class="modal-note">${esc(stage)}, as this classification defines it: ${esc(def)}</p>\n` : ''}</section>`
 
   const body = [
     '<article class="modal page-panel">',
     ...head,
+    findings,
     useCases,
     timeline,
     jobs,
@@ -613,7 +657,7 @@ ${closestInstitutions.toString()}
 </div>
 <h2>Where to go instead</h2>
 <ul>
-<li><a href="/">The dashboard</a>: every classified institution on the four-stage bar</li>
+<li><a href="/#/dashboard">The dashboard</a>: every classified institution on the four-stage bar</li>
 <li><a href="/institutions/">AI adoption by institution</a>: one page per institution, grouped by stage</li>
 <li><a href="/data/institutions.json">institutions.json</a>: the data, with every source</li>
 <li><a href="${REPO}/blob/main/METHODOLOGY.md">Methodology</a></li>

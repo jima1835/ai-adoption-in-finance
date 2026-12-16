@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this corpus, please cite it as below."
 title: "AI Adoption in Finance: a human-reviewed, stage-classified corpus of institutional investors and its human-AI disagreement record"
 type: dataset
-version: 1.5.0
-date-released: "2026-12-12"
+version: 1.6.0
+date-released: "2026-12-15"
 authors:
   - family-names: Ma
     given-names: Jiajun
@@ -15,6 +15,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24769658
     description: "Version DOI — v1.4.0 (2026-12-03)"
+  - type: doi
+    value: 10.5281/zenodo.25136386
+    description: "Version DOI — v1.5.0 (2026-12-12)"
 license: CC-BY-4.0
 repository-code: "https://github.com/jima1835/ai-adoption-in-finance"
 url: "https://ai-adoption-in-finance.org/"

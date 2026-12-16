@@ -131,9 +131,12 @@ test('every reviewed block renders: summary bullets, use cases, stage definition
   for (const r of rows) {
     const h = mainOf(pageOf(r))
     const bullets = p.summaries[r.name] ?? []
+    // Every summary bullet renders: in the Findings list, or (the "stops short
+    // of" bullet) as the boxed limit under it.
     const summary = h.match(/<ul class="why-bullets">\n([\s\S]*?)\n<\/ul>/)
     assert.equal(
-      summary ? (summary[1].match(/<li>/g) ?? []).length : 0,
+      (summary ? (summary[1].match(/<li>/g) ?? []).length : 0) +
+        (h.match(/<p class="why-limit">/g) ?? []).length,
       bullets.length,
       `${r.name} bullets`,
     )
@@ -173,9 +176,16 @@ test('official-website link appears exactly when the homepage is verified', () =
 })
 
 test('every link on a row page is https or site-relative', () => {
-  for (const r of rows)
-    for (const [, href] of pageOf(r).matchAll(/href="([^"]*)"/g))
-      assert.match(href, /^(https:\/\/|\/|#main$)/, `${r.name}: ${href}`)
+  for (const r of rows) {
+    const h = pageOf(r)
+    for (const [, href] of h.matchAll(/href="([^"]*)"/g)) {
+      // The Findings' key-event links jump within the page: allowed only
+      // when the event they name is on it.
+      const jump = href.match(/^#(tl-ev-\d+)$/)
+      if (jump) assert.ok(h.includes(`id="${jump[1]}"`), `${r.name}: ${href}`)
+      else assert.match(href, /^(https:\/\/|\/|#main$)/, `${r.name}: ${href}`)
+    }
+  }
 })
 
 test('events are listed newest first, with dates verbatim', () => {

@@ -332,6 +332,22 @@ html {
   letter-spacing: -0.01em;
   margin: 0;
 }
+/* The brand links home (Header.jsx); it keeps the look of a title. */
+.brand-link {
+  color: inherit;
+  text-decoration: none;
+}
+.brand-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 639px) {
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
 .brand-sub {
   margin: 2px 0 0;
   color: var(--text-dim);
@@ -2797,42 +2813,6 @@ li a,
   color: var(--text-dim);
 }
 
-/* Drill-down: the timeline opens on the newest three events; the rest sit
-   behind one "Show all" disclosure, indented under the rail's content column. */
-.tl-more {
-  list-style: none;
-}
-.tl-more > details > summary {
-  cursor: pointer;
-  width: fit-content;
-  margin: 4px 0 14px 127px;
-  padding: 3px 2px;
-  font-size: var(--fs-small);
-  font-weight: 600;
-  color: var(--text-dim);
-}
-.tl-more > details > summary:hover {
-  color: var(--accent);
-}
-.tl-more > details > summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-.tl-older {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.tl-older .tl-item:first-child .tl-rail::before {
-  top: 0;
-}
-@media (max-width: 640px) {
-  .tl-more > details > summary {
-    margin-left: 23px;
-  }
-}
-
 /* Drill-down density: the evidence label runs in with its sentence instead of
    standing on a line of its own, and sections sit a little closer. */
 .why-bullets li strong,
@@ -2992,35 +2972,6 @@ li a,
   .tl-item {
     grid-template-columns: calc(var(--fs-small) * 6.9) 9px minmax(0, 1fr);
   }
-}
-
-/* Evidence strip above a timeline: one dot per dated event, oldest first.
-   Key evidence (highlights.json) is the larger amber dot. Decorative: the
-   sentence beside it carries the same count in words. */
-.tl-strip {
-  margin: 4px 0 16px;
-}
-.tl-strip-dots {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px;
-  min-height: 16px;
-  margin-bottom: 8px;
-}
-.tl-strip-dots i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--text-faint);
-}
-.tl-strip-dots i[data-key] {
-  width: 15px;
-  height: 15px;
-  background: var(--accent);
-}
-.tl-strip .modal-note {
-  margin: 0;
 }
 
 /* 1.4.12: a long unbreakable token ("OPERATIONAL/INTERNAL") in the lead-size

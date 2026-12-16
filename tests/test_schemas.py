@@ -115,3 +115,69 @@ def test_the_validator_refuses_a_schema_it_cannot_enforce():
     guarantee and is not one. Unknown keywords are an error, not a pass."""
     with pytest.raises(validate_data.SchemaUnsupported):
         validate_data.validate({"a": 1}, {"type": "object", "patternProperties": {}})
+
+
+# ---------------------------------------------------------------------------
+# data/tools.json (presentation layer, optional). The schema checks the shape;
+# check_tools() checks that every tag still resolves to exactly one event and
+# uses only declared tools, groups, statuses and voices — the same function
+# local/check_translations.py --check runs before a build.
+# ---------------------------------------------------------------------------
+
+TOOLS_FIXTURE_PATH = Path(__file__).resolve().parent / "fixtures" / "tools_fixture.json"
+TOOLS_FIXTURE = json.loads(TOOLS_FIXTURE_PATH.read_text(encoding="utf-8"))
+TOOLS_SCHEMA = validate_data._load_schema("tools.schema.json")
+
+
+def _tools_doc():
+    return json.loads(json.dumps(TOOLS_FIXTURE["tools"]))  # a fresh copy per test
+
+
+def test_tools_fixture_is_valid():
+    doc = _tools_doc()
+    assert validate_data.validate(doc, TOOLS_SCHEMA) == []
+    assert validate_data.check_tools(TOOLS_FIXTURE["institutions"], doc) == []
+
+
+def test_tools_orphaned_tag_fails():
+    """An edited event leaves its tag keyed on the old text: that tag must fail."""
+    doc = _tools_doc()
+    doc["tags"][0]["source_note"] += " (edited)"
+    errors = validate_data.check_tools(TOOLS_FIXTURE["institutions"], doc)
+    assert len(errors) == 1 and "orphan" in errors[0]
+
+
+def test_tools_undeclared_tool_fails():
+    doc = _tools_doc()
+    doc["tags"][2]["tool"] = "gemini"
+    errors = validate_data.check_tools(TOOLS_FIXTURE["institutions"], doc)
+    assert len(errors) == 1 and "not declared in tools" in errors[0]
+
+
+def test_tools_undeclared_group_status_and_voice_fail():
+    doc = _tools_doc()
+    doc["tools"]["claude"]["group"] = "anthropic"
+    doc["status_values"].remove("piloting")
+    doc["voice_values"].remove("own")
+    errors = validate_data.check_tools(TOOLS_FIXTURE["institutions"], doc)
+    assert any("not declared in groups" in e for e in errors)
+    assert any("not in status_values" in e for e in errors)
+    assert sum("not in voice_values" in e for e in errors) == 2
+
+
+def test_tools_schema_checks_map_values_and_vocabulary():
+    """additionalProperties as a schema: a tool entry missing its group, or a tag
+    with a stage word for a status, is a schema error, not a silent pass."""
+    doc = _tools_doc()
+    del doc["tools"]["claude"]["group"]
+    doc["tags"][0]["status"] = "scaling"
+    errors = validate_data.validate(doc, TOOLS_SCHEMA)
+    assert any("missing required 'group'" in e for e in errors)
+    assert any("'scaling' not in" in e for e in errors)
+
+
+def test_tools_file_is_optional(tmp_path, monkeypatch):
+    monkeypatch.setattr(validate_data, "DATA", tmp_path)
+    assert validate_data.validate_file("tools.json", "tools.schema.json", "json") == []
+    assert validate_data.validate_tools_references() == []
+    assert validate_data.validate_file("excluded.json", "excluded.schema.json", "json") != []

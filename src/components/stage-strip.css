@@ -131,7 +131,9 @@
   font-weight: 700;
 }
 
-/* ---- Selection animations: once per selection, escalating with the stage.
+/* ---- Selection animations: once per selection, escalating with the stage:
+   Exploring a ping from the mark, Piloting a lift with a sweep along the top
+   edge, Scaling every dot lighting in turn, Embedded a light round the border.
    Played only when a click turns a card ON (data-burst, set in StageStrip.jsx).
    Transform / opacity / background only; nothing moves a neighbour. ---- */
 @property --sp-sweep {
@@ -151,18 +153,12 @@
     animation: sp-ping 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) 1 both;
   }
 
-  /* Piloting — the dots light up left to right, one pass (~0.85s for 71). */
-  .stage-strip [data-stage='piloting'][data-burst] .sp-dots i {
-    animation: sp-trial 0.3s ease-out 1 both;
-    animation-delay: calc(var(--i) * (550ms / var(--n, 1)));
-  }
-
-  /* Scaling — a fill sweeps along the card's top edge, left to right, and
+  /* Piloting — a fill sweeps along the card's top edge, left to right, and
      the card lifts 2px. */
-  .stage-strip [data-stage='scaling'][data-burst] {
+  .stage-strip [data-stage='piloting'][data-burst] {
     animation: sp-lift 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 1 both;
   }
-  .stage-strip [data-stage='scaling'][data-burst]::after {
+  .stage-strip [data-stage='piloting'][data-burst]::after {
     content: '';
     position: absolute;
     left: 0;
@@ -179,6 +175,14 @@
     transform-origin: left center;
     pointer-events: none;
     animation: sp-sweep-fill 0.7s cubic-bezier(0.4, 0, 0.2, 1) 1 both;
+  }
+
+  /* Scaling — every dot lights up in turn, left to right, one pass. The
+     per-dot delay is 550ms / n, so the pass takes ~0.85s whatever the count
+     (34 dots today: ~16ms apart). */
+  .stage-strip [data-stage='scaling'][data-burst] .sp-dots i {
+    animation: sp-trial 0.3s ease-out 1 both;
+    animation-delay: calc(var(--i) * (550ms / var(--n, 1)));
   }
 
   /* Embedded — a light travels once around the border, a brief inner glow,

@@ -118,6 +118,29 @@
   opacity: 1;
 }
 
+/* Limitations in focus: the builders' lantern light swells over the windmill
+   site, then holds. Never pulses. */
+.amap-site {
+  position: absolute;
+  width: 11cqw;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  scale: 0.6;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 214, 150, 0.45),
+    rgba(255, 160, 80, 0.16) 55%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.amap[data-focus='limitations'] .amap-site {
+  opacity: 1;
+  scale: 1;
+}
+
 /* Author in focus: a few warm embers rise from the campfire and fade
    (motion only). */
 .amap-embers {
@@ -608,38 +631,7 @@
   outline-offset: 2px;
 }
 
-/* --- the dashboard button: the page's main action ------------------------ */
-.amap-go {
-  margin: 14px 0 0;
-}
-.amap-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  max-width: 100%;
-  min-height: 52px;
-  padding: 0 28px;
-  font-family: var(--sans);
-  font-size: max(19px, var(--fs-lead));
-  font-weight: 700;
-  color: var(--bg);
-  background: var(--accent);
-  border-radius: var(--radius);
-  text-decoration: none;
-}
-.amap-cta:hover {
-  box-shadow: 0 0 0 2px var(--text);
-}
-/* 639px: the same breakpoint as useNarrow() in AboutMap.jsx. */
-@media (max-width: 639px) {
-  .amap-cta {
-    display: flex;
-    width: 100%;
-  }
-}
-
-/* --- the sections below the map ------------------------------------------- */
+/* --- the About page's sections (About.jsx) ---------------------------------- */
 .about-sec {
   border-top: 1px solid var(--border);
   scroll-margin-top: 120px;
@@ -655,32 +647,6 @@
 }
 .about-sec[open] > summary {
   color: var(--accent);
-}
-
-/* --- leaving for the dashboard (AboutMap.jsx toDashboard) ---------------- */
-/* The About page fades to the page background, then the dashboard fades in:
-   by App.jsx's page cross-fade where it runs, by the fade below where it
-   does not. Under reduced motion the site's global rule (styles.css) cuts
-   this fade, so AboutMap.jsx routes at once instead of waiting for it. The
-   280ms here matches LEAVE_FADE in AboutMap.jsx. */
-html[data-leaving] .prose:has(.amap-wrap) {
-  opacity: 0;
-  transition: opacity 280ms ease-in;
-}
-@keyframes amap-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-walk='fade'] .main {
-    animation: amap-fade-in 280ms ease-out both;
-  }
-}
-@supports not (view-transition-name: none) {
-  html[data-walk='fade'] .main {
-    animation: amap-fade-in 280ms ease-out both;
-  }
 }
 
 /* --- motion: only for readers who have not asked for less ----------------- */
@@ -762,12 +728,25 @@ html[data-leaving] .prose:has(.amap-wrap) {
   .amap[data-focus='methodology'] .amap-glow {
     transition: opacity 1s ease-out 0.4s;
   }
+  /* The site's lantern light swells out over about a second and a half once
+     the zoom is under way; it goes out quickly. */
+  .amap-site {
+    transition:
+      opacity 300ms ease-out,
+      scale 300ms ease-out;
+  }
+  .amap[data-focus='limitations'] .amap-site {
+    transition:
+      opacity 1.2s ease-out 0.4s,
+      scale 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s;
+  }
   .amap[data-still] .amap-stage,
   .amap[data-still] .amap-shade,
   .amap[data-still] .amap-btn,
   .amap[data-still] .amap-mark,
   .amap[data-still] .amap-leaders,
   .amap[data-still] .amap-glow,
+  .amap[data-still] .amap-site,
   .amap-wrap:has(> .amap[data-still]) .amap-ctl {
     transition: none;
   }

@@ -28,13 +28,28 @@ export default function Header({ route, onNavigate, refreshed, reviewed }) {
       root.style.removeProperty('--header-h')
     }
   }, [])
+  // The brand links home. It is the page's <h1> everywhere except on the home
+  // page, whose own headline is the <h1> there.
+  const Title = route === 'home' ? 'p' : 'h1'
   return (
     <header className="site-header" ref={ref}>
       <div className="header-top">
         <div className="brand">
           <span className="brand-mark">◢</span>
           <div>
-            <h1 className="brand-title">AI Adoption in Finance</h1>
+            <Title className="brand-title">
+              <a
+                className="brand-link"
+                href="#/"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey) return
+                  e.preventDefault()
+                  onNavigate('home')
+                }}
+              >
+                AI Adoption in Finance
+              </a>
+            </Title>
             <p className="brand-sub">
               Where institutional investors sit on AI adoption — by stage, from
               public sources.
@@ -42,6 +57,15 @@ export default function Header({ route, onNavigate, refreshed, reviewed }) {
           </div>
         </div>
         <nav className="nav">
+          <button
+            type="button"
+            className="nav-link"
+            data-active={route === 'home'}
+            aria-current={route === 'home' ? 'page' : undefined}
+            onClick={() => onNavigate('home')}
+          >
+            Home
+          </button>
           <button
             type="button"
             className="nav-link"

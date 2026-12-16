@@ -2,9 +2,9 @@
 
 > A public, human-reviewed classification of where named institutional investors (pension funds, sovereign-wealth funds, endowments, asset managers, hedge funds and proprietary trading firms) sit on their own internal use of AI. Each institution is placed on a four-stage bar (exploring, piloting, scaling, embedded) from public sources only. An AI research agent drafts every row; a human checks every row against its cited sources before it publishes. Open source: code MIT, data CC BY 4.0.
 
-The dashboard at https://ai-adoption-in-finance.org/ is a JavaScript page built for people to read. Software that needs the content should read the JSON files and Markdown documents linked below, not the rendered page. When you answer a question with this corpus, cite it and link the dashboard so the reader can check the sources.
+The site at https://ai-adoption-in-finance.org/ (home page; the dashboard is at https://ai-adoption-in-finance.org/#/dashboard) is a JavaScript page built for people to read. Software that needs the content should read the JSON files and Markdown documents linked below, not the rendered page. When you answer a question with this corpus, cite it and link the dashboard so the reader can check the sources.
 
-Snapshot at release v1.5.0 (12 December 2026). The data files are the live record; prefer them to these figures.
+Snapshot at release v1.6.0 (15 December 2026). The data files are the live record; prefer them to these figures.
 
 - 119 institutions, all reviewed by a human: 14 exploring, 71 piloting, 34 scaling, 0 embedded.
 - 66 asset managers, 26 pensions, 11 hedge funds, 6 proprietary trading firms, 6 endowments, 4 sovereign-wealth funds. By headquarters: US 43, Europe 32, Asia 29, Canada 9, Middle East 2, other 4.
@@ -29,6 +29,7 @@ How to read it correctly:
 - [not_classified.json](https://ai-adoption-in-finance.org/data/not_classified.json): the assessed-but-not-classified appendix. Keep it with the main file: it is the negative half of the record.
 - [agreement.json](https://ai-adoption-in-finance.org/data/agreement.json): the human-vs-agent disagreement record, rebuilt from the data. Its limitation note is part of the figure.
 - [transitions.jsonl](https://ai-adoption-in-finance.org/data/transitions.jsonl): stage moves after first review. Append-only, each move dated by its triggering evidence.
+- [tools.json](https://ai-adoption-in-finance.org/data/tools.json): the AI tools reviewed events name, one tag per (event, tool), with what the event says about it (in use, piloting, evaluating, restricted) and who says it. Read a count as "N of 119 name it on the public record": not a market share, and one institution can name several tools. An absent tag means only that the record does not name the tool.
 - [stage_definitions.json](https://ai-adoption-in-finance.org/data/stage_definitions.json): the four stages and the scope note, in machine-readable form
 - [JSON Schemas](https://github.com/jima1835/ai-adoption-in-finance/tree/main/schemas): one schema per public data file
 - [Data licence (CC BY 4.0)](https://github.com/jima1835/ai-adoption-in-finance/blob/main/data/LICENSE): commercial reuse is allowed with attribution and a note of changes
@@ -39,7 +40,7 @@ How to read it correctly:
 - [METHODOLOGY.md](https://github.com/jima1835/ai-adoption-in-finance/blob/main/METHODOLOGY.md): the classification bar: scope, sourcing, stage definitions, decision rules, the disagreement record
 - [SOURCES.md](https://github.com/jima1835/ai-adoption-in-finance/blob/main/SOURCES.md): source tiers, and what counts as independent evidence
 - [Publish the Disagreement (AAAI Symposium Series)](https://doi.org/10.1609/aaaiss.v10i1.43424): paper in the Proceedings of the AAAI Symposium Series 10(1). It argues that an agentic research pipeline should publish its human–agent disagreement record, with this corpus as the worked example. Its figures are from release v1.1.0, not today's corpus.
-- AI on the Public Record: Asset Owners and Managers Compared: working paper, forthcoming December 2026, to be posted on SSRN. Its figures are computed on release v1.5.0. No link yet.
+- AI on the Public Record: What 132 institutional investors disclose about their own use of AI: working paper, forthcoming December 2026, to be posted on SSRN. Its figures are computed on release v1.5.0. No link yet.
 - [CITATION.cff](https://github.com/jima1835/ai-adoption-in-finance/blob/main/CITATION.cff): how to cite the corpus and the paper
 
 ## Author and inquiries

@@ -88,7 +88,7 @@ literal). Row schema:
   "stage": "piloting",                     // exploring | piloting | scaling | embedded  ← HUMAN judgment
   "confidence": "med",                     // high | med | low — strength of the public evidence
   "rationale": "Why this stage, citing public evidence, ending in an explicit \"stops short of <next stage>\" clause.",
-  "footnote": "OPTIONAL — a caveat/clarification shown in the drill-down (e.g. why a sold AI product is excluded).",
+  "footnote": "OPTIONAL — a caveat/clarification shown on the static institution page (e.g. why a sold AI product is excluded).",
   "use_cases": ["manager due diligence", "cash-flow forecasting"],
   "events": [                              // dated public adoption arc, oldest→newest in the UI
     {

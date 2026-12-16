@@ -111,9 +111,20 @@ def main():
                 results.append(
                     {"path": path, "scheme": scheme, "width": width, "violations": v, "cjk": cjk}
                 )
-                if path == "/":  # dashboard again with the drill-down dialog open
+                if path == "/":  # the dashboard, then with the drill-down dialog open
+                    page.goto(BASE + "/#/dashboard", wait_until="load")
+                    page.wait_for_selector("#institution-search:visible, .mobile-dashboard-nav")
+                    results.append(
+                        {
+                            "path": "/#/dashboard",
+                            "scheme": scheme,
+                            "width": width,
+                            "violations": run_axe(page),
+                            "cjk": page.evaluate(CJK_JS),
+                        }
+                    )
                     for name in ("CalSTRS", "High-Flyer"):
-                        page.goto(BASE + "/", wait_until="load")
+                        page.goto(BASE + "/#/dashboard", wait_until="load")
                         open_dialog(page, name)
                         v = run_axe(page)
                         cjk = page.evaluate(CJK_JS)
@@ -139,7 +150,9 @@ def main():
     base = json.loads(base_file.read_text()) if base_file.exists() else {}
     known = 0
     for r in results:
-        if r["path"] == "/" or r["path"].startswith("/ (dialog"):
+        # "/" is the home page since v1.6.0; it mounts the dashboard's stage
+        # strip and region map, so the same known findings apply to it.
+        if r["path"] in ("/", "/#/dashboard") or r["path"].startswith("/ (dialog"):
             keep = [
                 v for v in r["violations"] if v["id"] not in base.get("dashboard_axe_rules", [])
             ]

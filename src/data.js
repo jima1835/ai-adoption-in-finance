@@ -1,5 +1,6 @@
 // Shared constants + pure helpers for the dashboard.
 import { indexTimelineSummaries, timelineSummary } from './timeline.js'
+import { cleanTools } from './tools.js'
 
 // The classification bar, in adoption order. Order matters: the grid renders
 // columns left→right in this sequence and the table sorts stages by index.
@@ -164,26 +165,6 @@ export function maxDate(dates) {
     dates.filter(Boolean).sort((a, b) => dateSortKey(b) - dateSortKey(a))[0] ||
     ''
   )
-}
-
-// ~50-word executive summary, derived at render time from the hand-written
-// rationale (+ footnote). Whole sentences until the budget is spent; a single
-// over-budget sentence is hard-truncated. No stored field — always in sync.
-export function execSummary(inst) {
-  const text = [inst.rationale, inst.footnote].filter(Boolean).join(' ')
-  if (!text) return ''
-  const sentences = text.match(/[^.!?]+[.!?]+["')\]]*\s*/g) || [text]
-  const parts = []
-  let words = 0
-  for (const s of sentences) {
-    const w = s.trim().split(/\s+/).length
-    if (words > 0 && words + w > 50) break
-    parts.push(s.trim())
-    words += w
-    if (words >= 50) break
-  }
-  const all = parts.join(' ').split(/\s+/)
-  return all.length > 50 ? all.slice(0, 50).join(' ') + '…' : parts.join(' ')
 }
 
 // Newest dated public item for a row: the pipeline's latest_date, or — when
@@ -615,26 +596,73 @@ export async function loadDescriptions() {
   return DESCRIPTIONS
 }
 
-// Highlights: the entries in a timeline that disclose something concrete — a
-// named tool in production, hard numbers, or live capital. An entry is keyed by
-// the event's own identity (row name + verbatim date + verbatim source_url), so
-// the file never needs an event id that institutions.json does not have;
-// event_prefix disambiguates only when a row cites one source twice on one date.
+// Highlights: the entries in a timeline a reader should notice — a named tool in
+// production, hard numbers, live capital, or (basis) an event the row's reviewed
+// rationale names as a ground for its stage where none of the other three
+// applies. An entry is keyed by the event's own identity (row name + verbatim
+// date + verbatim source_url), so the file never needs an event id that
+// institutions.json does not have; event_prefix disambiguates only when a row
+// cites one source twice on one date. "Key evidence" is not a new judgement: it
+// is exactly the events flagged in highlights.json, a reviewed file.
 export const HIGHLIGHT_LABELS = {
   tool: 'Key evidence · new tool',
   metric: 'Key evidence · numbers disclosed',
   capital: 'Key evidence · live capital',
+  basis: 'Key evidence · stage basis',
 }
 
-// The one sentence under the timeline's evidence strip, shared by the drill-down
-// and the static page so they cannot drift. "Key evidence" is not a new
-// judgement: it is exactly the events flagged in highlights.json, a reviewed
-// file, so the count is reproducible from the public data.
-export function evidenceStripNote(nKey, nEvents) {
-  const events = `${nEvents} dated event${nEvents === 1 ? '' : 's'}`
-  if (!nKey) return `${events}, oldest on the left.`
-  const one = nKey === 1
-  return `${nKey} of ${events} ${one ? 'is' : 'are'} key evidence (the larger ${one ? 'dot' : 'dots'}, boxed in the timeline): a named tool in production, hard numbers, or live capital. Oldest on the left.`
+// "2 key events", shared by the stage-grid card, the drill-down's tag line and
+// the static page so the three cannot drift.
+export function keyEventsLabel(n) {
+  return `${n} key event${n === 1 ? '' : 's'}`
+}
+
+// The timeline opens on the newest TIMELINE_PREVIEW events plus every key event,
+// in date order; the rest wait behind one "Show all N" control. Takes the
+// highlight lookup per event (newest first) and answers, per event, whether it
+// is in view as the view opens. No key event is ever hidden.
+export const TIMELINE_PREVIEW = 3
+export function timelineInView(highlights, preview = TIMELINE_PREVIEW) {
+  return highlights.map((h, i) => i < preview || Boolean(h))
+}
+
+// The summary bullets as Findings: every bullet in order, except the first
+// "Stage boundary" bullet ("Stops short of …"), which is set apart as the limit.
+export function splitFindings(bullets) {
+  const list = Array.isArray(bullets) ? bullets : []
+  const at = list.findIndex((b) => summaryParts(b).title === 'Stage boundary')
+  return {
+    items: list.filter((_, i) => i !== at),
+    limit: at < 0 ? null : list[at],
+  }
+}
+
+// The bolding rule. Headings carry their own weight; inside running text at most
+// ONE span per line is bold: the first figure (a number with its currency or
+// unit, "25", "$415B", "50-plus"). Dates, years, names and evidence labels are
+// never bold — a name in a line cannot be told apart from a vendor's or a
+// company's by text alone, so names are not emphasised. A line with CJK text
+// gets no bold, so a translated run is never split.
+const MONTHS =
+  'January|February|March|April|May|June|July|August|September|October|November|December'
+const MONTH_AFTER = new RegExp(`^\\s+(${MONTHS})\\b`)
+const MONTH_BEFORE = new RegExp(`\\b(${MONTHS})\\s+$`)
+
+// [start, end) of the one span to bold in `text`, or null.
+export function emphasisSpan(text) {
+  const s = String(text ?? '')
+  if (!s || cjkLang(s)) return null
+  const fig =
+    /(?:US\$|[$£€])?\d[\d,.]*(?:[/–-]\d+)?(?:%|x\b|-plus|\+|[BMTK]\b| (?:billion|million|trillion)\b)?/g
+  for (let m; (m = fig.exec(s));) {
+    if (/[\w§/–-]/.test(s[m.index - 1] || '')) continue // inside a word or code
+    const tok = m[0].replace(/[.,]+$/, '')
+    if (/^(19|20)\d\d([/–-]\d+)?$/.test(tok)) continue // a year or financial year
+    if (MONTH_AFTER.test(s.slice(m.index + tok.length))) continue // "24 September"
+    if (MONTH_BEFORE.test(s.slice(0, m.index))) continue // "September 24"
+    return [m.index, m.index + tok.length]
+  }
+  return null
 }
 
 let HIGHLIGHTS = []
@@ -644,17 +672,43 @@ export function highlightFor(instName, ev) {
   return highlightIn(HIGHLIGHTS, instName, ev)
 }
 
-export function highlightIn(highlights, instName, ev) {
-  if (!ev) return null
-  return (
-    highlights.find(
+// Key events of a row as the drill-down counts them: highlighted timeline events
+// (job postings sit in their own section and are not counted).
+export function keyEventCount(inst) {
+  return (inst?.events || []).filter(
+    (ev) => !jobPostingFor(inst.name, ev) && highlightFor(inst.name, ev),
+  ).length
+}
+
+// Every marker on one event, in the order of HIGHLIGHT_LABELS (tool, metric,
+// capital, basis; an unknown kind last). One event can carry more than one
+// marker; the first is its primary kind (the box's data-highlight), and each
+// marker shows its own kind and label.
+const KIND_ORDER = Object.keys(HIGHLIGHT_LABELS)
+export function highlightsIn(highlights, instName, ev) {
+  if (!ev) return []
+  const rank = (k) => {
+    const i = KIND_ORDER.indexOf(k)
+    return i < 0 ? KIND_ORDER.length : i
+  }
+  return highlights
+    .filter(
       (h) =>
         h.institution === instName &&
         h.date === ev.date &&
         h.source_url === ev.source_url &&
         (!h.event_prefix || String(ev.event || '').startsWith(h.event_prefix)),
-    ) || null
-  )
+    )
+    .sort((a, b) => rank(a.kind) - rank(b.kind))
+}
+
+export function highlightsFor(instName, ev) {
+  return highlightsIn(HIGHLIGHTS, instName, ev)
+}
+
+// The primary marker of one event, or null.
+export function highlightIn(highlights, instName, ev) {
+  return highlightsIn(highlights, instName, ev)[0] || null
 }
 
 // An entry missing one of its match keys could only ever match by accident
@@ -826,3 +880,17 @@ export const REGION_INK = {
 // dashboard and the static pages link exactly the same URLs.
 export const safeHref = (u) =>
   /^https:\/\/[^\s"'<>]+$/i.test(String(u ?? '')) ? u : null
+
+// The tools chart on the home page reads data/tools.json, an optional
+// presentation file written only after human approval. Absent or malformed →
+// null, and the chart does not render. Fetched once per visit.
+let toolsPromise = null
+export function loadTools() {
+  toolsPromise ??= fetch(`${import.meta.env.BASE_URL}data/tools.json`, {
+    cache: 'no-store',
+  })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((j) => cleanTools(j))
+    .catch(() => null)
+  return toolsPromise
+}
